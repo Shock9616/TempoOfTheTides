@@ -25,12 +25,10 @@ public class UI extends JPanel implements KeyListener{
     private boolean isTyping = false;
     private String userInput = "";
 
-    //getter
+    //getter and setter
     public int getscore(){return this.score;}
     public Character getMainCharacter(){return this.mainCharacter;}
     public ArrayList<Character> getEnemies(){return this.enemies;}
-
-    //setter
     public void setScore(int score){this.score = score;}
 
     //position struct
@@ -45,11 +43,14 @@ public class UI extends JPanel implements KeyListener{
 
     //cell struct
     public static class cell {
-        //number of pixels on length
+        //number of pixels on length and width
         private static int length = 0; //default length
-        //number of pixels on width
         private static int width = 0;//default width
+
+        //cell position
         private final Position pos;
+
+        //type code describe which kind of cell it is. 0: normal, 1: wall, 2: door, 3:reward, 4: trap
         private int typeCode;
 
         public cell(int length, int width, int typeCode,  Position pos) {
@@ -59,6 +60,7 @@ public class UI extends JPanel implements KeyListener{
             this.pos = pos;
         }
 
+        //getter and setter
         public int getLength() { return length;}
         public int getWidth() { return width;}
         public int getTypeCode() { return typeCode;}
@@ -142,17 +144,43 @@ public class UI extends JPanel implements KeyListener{
     @Override
     protected void paintComponent(Graphics g){
         super.paintComponent(g);
+
+        //draw background
         if(this.background != null) g.drawImage(this.background, 0, 0, getWidth(), getHeight(), this);
 
         //map.draw(g);
-        //draw cells
 
+        //draw cells
+        if(cells != null){
+            for(cell c: cells){
+                switch(c.typeCode){
+                    case 0:
+                        //nothing for normal
+                        break;
+                    case 1:
+                        //wall
+                        break;
+                    case 2:
+                        //door
+                        break;
+                    case 3:
+                        //reward
+                        break;
+                    case 4:
+                        //trap
+                        break;
+                }
+            }
+        }
+
+        //draw main character
         if(mainCharacter != null){
             int x = mainCharacter.getPos().x * cell.length; // random set
             int y = mainCharacter.getPos().y * cell.width;
             g.drawImage(mainCharacter.getCharacterImage(), x, y, cell.length, cell.width, this);
         }
 
+        //draw enemies
         if(enemies != null){
             for(Character c : enemies){
                 if(c != null){
@@ -163,6 +191,7 @@ public class UI extends JPanel implements KeyListener{
             }
         }
 
+        //draw words
         if(isTyping){
             g.setColor(java.awt.Color.black);
             //setting words format
@@ -172,7 +201,7 @@ public class UI extends JPanel implements KeyListener{
         }
     }
 
-    //create cells in random order
+    //create cells
     public void cellsDeclare(int numOfNormal, int numOfTrap, int numOfReward){
 
     }
