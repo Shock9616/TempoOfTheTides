@@ -2,7 +2,7 @@ import java.util.Random;
 public class Movement {
     //in java swing, y-axis mark downward as positive
 
-    //move randomly
+    //move randomly (for enemies object)
     public static void moveRandomly(Character c){
         Random rand = new Random();
         int direction = rand.nextInt(4);
