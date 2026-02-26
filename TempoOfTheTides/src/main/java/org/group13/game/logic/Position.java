@@ -10,6 +10,39 @@ public class Position {
     private double y;
 
     /**
+     * Construct a new position at the origin
+     */
+    public Position() {
+        this.x = 0;
+        this.y = 0;
+    }
+
+    /**
+     * Construct a new position with the given screen coordinates
+     *
+     * @param x the x screen coordinate
+     * @param y the y screen coordinate
+     */
+    public Position(double x, double y) {
+        this.x = x;
+        this.y = y;
+    }
+
+    /**
+     * Construct a new position with the given tile coordinates
+     *
+     * <p>Scales the provided coordinates to convert from tile coordinates to screen coordinates</p>
+     *
+     * @param x the x tile coordinate
+     * @param y the y tile coordinate
+     */
+    public Position(int x, int y) {
+        // TODO: Scale coordinates based on tile size
+        this.x = x;
+        this.y = y;
+    }
+
+    /**
      * Get the x value of the position as a screen coordinate.
      *
      * @return the raw value of the x parameter
