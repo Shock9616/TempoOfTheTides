@@ -1,4 +1,35 @@
 package org.group13.game.logic.entities.player.playerState;
 
-public class MoveState {
+import org.group13.game.logic.entities.Barrier;
+import org.group13.game.logic.entities.Enemy;
+import org.group13.game.logic.entities.Trap;
+import org.group13.game.logic.entities.player.Player;
+
+/**
+ * Encapsulates logic that has to do with the {@link Player} moving between tiles
+ *
+ * <p>Assuming that there is no {@link Barrier} on the tile the {@link Player} tries to move to from the
+ * {@link IdleState}, they will enter this state. From here they can:
+ * <ul>
+ *     <li>successfully complete a move (transitioning back to the {@link IdleState}</li>
+ *     <li>take damage if moving onto the same tile as a {@link Trap} (transitioning to the {@link DamageState})</li>
+ *     <li>be captured if moving onto the same tile as an {@link Enemy} (transitioning to the {@link CaptureState})</li>
+ * </ul>
+ * </p>
+ */
+public class MoveState extends PlayerState {
+    @Override
+    public void enter(Player player) {
+
+    }
+
+    @Override
+    public void exit(Player player) {
+
+    }
+
+    @Override
+    public void process(Player player, float delta) {
+
+    }
 }
