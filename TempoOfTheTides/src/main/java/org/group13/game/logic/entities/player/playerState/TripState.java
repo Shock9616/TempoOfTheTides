@@ -1,4 +1,32 @@
 package org.group13.game.logic.entities.player.playerState;
 
-public class TripState {
+import org.group13.game.logic.entities.player.Player;
+import org.group13.game.logic.entities.Enemy;
+
+/**
+ * Encapsulates logic that has to do with the {@link Player} tripping (moving off the beat)
+ *
+ * <p>Tripping causes the player to be stuck on the tile for a few beats while getting back up. During this time, they
+ * can:
+ * <ul>
+ *     <li>be captured if an {@link Enemy} moves onto the tile (transitioning to the {@link CaptureState})</li>
+ *     <li>return to idling after the trip animation finishes (transitioning back to the {@link IdleState})</li>
+ * </ul>
+ * </p>
+ */
+public class TripState extends PlayerState {
+    @Override
+    public void enter(Player player) {
+
+    }
+
+    @Override
+    public void exit(Player player) {
+
+    }
+
+    @Override
+    public void process(Player player, float delta) {
+
+    }
 }
