@@ -1,6 +1,7 @@
 package org.group13.game.logic.entities.player;
 
 import org.group13.game.Direction;
+import org.group13.game.logic.Position;
 import org.group13.game.logic.entities.Entity;
 import org.group13.game.logic.entities.player.playerState.IdleState;
 import org.group13.game.logic.entities.player.playerState.PlayerState;
@@ -50,6 +51,6 @@ public class Player extends Entity {
      * @return a reference to the {@link Tile} in the provided {@link Direction}
      */
     protected Tile tileInDirection(Direction direction) {
-        return new Tile(); // TODO: Actually get the tile in the given direction
+        return new Tile(new Position()); // TODO: Actually get the tile in the given direction
     }
 }

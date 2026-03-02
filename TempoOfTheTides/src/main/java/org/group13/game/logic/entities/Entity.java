@@ -49,6 +49,6 @@ public abstract class Entity {
      * @return a reference to the {@link Tile} the entity is currently on
      */
     protected Tile currentTile() {
-        return new Tile(); // TODO: Actually get tile based on the position
+        return new Tile(this.position); // TODO: Actually get tile based on the position
     }
 }
