@@ -1,4 +1,16 @@
 package org.group13.game.logic.tiles;
 
-public class EndTile {
+import org.group13.game.logic.Position;
+import org.group13.game.logic.entities.Entity;
+
+public class EndTile extends Tile {
+
+    /**
+     * Constructs a new EndTile at the provided {@link Position} and with an empty list of {@linkplain Entity Entities}.
+     *
+     * @param position the {@link Position} of the tile
+     */
+    public EndTile(Position position) {
+        super(position);
+    }
 }
