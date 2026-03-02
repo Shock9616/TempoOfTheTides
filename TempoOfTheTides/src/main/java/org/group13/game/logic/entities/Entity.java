@@ -21,6 +21,17 @@ public abstract class Entity {
     }
 
     /**
+     * Construct a new entity and place it on the tile at the provided position.
+     *
+     * @param position the position the new entity should be placed
+     */
+    public Entity(Position position) {
+        this.id = UUID.randomUUID();
+        this.position = position;
+        // TODO: Add entity to tile at position
+    }
+
+    /**
      * Called when an entity is done being loaded into the game.
      */
     public abstract void ready();
