@@ -10,7 +10,7 @@ import org.group13.game.logic.tiles.Tile;
  * they are transitioned back to the {@link IdleState}.</p>
  */
 public class DamageState extends PlayerState {
-    private Tile target;
+    private final Tile target;
 
     public DamageState(Tile target) {
         this.target = target;

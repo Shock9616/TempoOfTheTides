@@ -20,8 +20,8 @@ import org.group13.game.logic.tiles.Tile;
  * </p>
  */
 public class MoveState extends PlayerState {
-    private Tile target;
-    private Tile previous;
+    private final Tile target;
+    private final Tile previous;
 
     public MoveState(Tile target, Tile previous) {
         this.target = target;
