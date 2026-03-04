@@ -1,4 +1,7 @@
 package org.group13.game;
 
-public class Drawable {
+import com.badlogic.gdx.graphics.g2d.Sprite;
+
+public interface Drawable {
+    public Sprite getSprite();
 }
