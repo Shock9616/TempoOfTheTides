@@ -1,5 +1,6 @@
 package org.group13.game.logic.entities;
 
+import org.group13.game.levels.Level;
 import org.group13.game.logic.Position;
 import org.group13.game.logic.tiles.Tile;
 
@@ -10,14 +11,28 @@ import java.util.UUID;
  */
 public abstract class Entity {
     private final UUID id;
-    protected Position position;
+    protected final Level level;
+    public Position position;
 
     /**
      * Construct a new entity and place it at the origin.
      */
-    public Entity() {
+    public Entity(Level level) {
         this.id = UUID.randomUUID();
         this.position = new Position();
+        this.level = level;
+    }
+
+    /**
+     * Construct a new entity and place it on the tile at the provided position.
+     *
+     * @param position the position the new entity should be placed
+     */
+    public Entity(Position position, Level level) {
+        this.id = UUID.randomUUID();
+        this.position = position;
+        this.level = level;
+        // TODO: Add entity to tile at position
     }
 
     /**
@@ -37,7 +52,7 @@ public abstract class Entity {
      *
      * @return a reference to the {@link Tile} the entity is currently on
      */
-    protected Tile currentTile() {
-        return new Tile(); // TODO: Actually get tile based on the position
+    public Tile currentTile() {
+        return new Tile(this.position); // TODO: Actually get tile based on the position
     }
 }
