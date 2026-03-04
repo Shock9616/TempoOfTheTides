@@ -18,7 +18,7 @@ import java.util.ArrayList;
  * can also move onto any tile not containing a {@link Barrier}.</p>
  */
 public class Tile {
-    protected Position position;
+    public Position position;
     protected ArrayList<Entity> entities;
 
     /**
@@ -36,7 +36,7 @@ public class Tile {
      *
      * @return a list of {@linkplain Entity Entities}
      */
-    public ArrayList<Entity> containsEntities() {
+    public ArrayList<Entity> getEntities() {
         return this.entities;
     }
 
