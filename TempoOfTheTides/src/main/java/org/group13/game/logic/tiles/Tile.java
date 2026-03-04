@@ -1,5 +1,7 @@
 package org.group13.game.logic.tiles;
 
+import com.badlogic.gdx.graphics.g2d.Sprite;
+import org.group13.game.Drawable;
 import org.group13.game.logic.Position;
 import org.group13.game.logic.entities.Barrier;
 import org.group13.game.logic.entities.Enemy;
@@ -17,18 +19,20 @@ import java.util.ArrayList;
  * nothing, a {@link Barrier}, a {@link Trap}, or a {@link Reward}. The {@link Player} and {@linkplain Enemy Enemies}
  * can also move onto any tile not containing a {@link Barrier}.</p>
  */
-public class Tile {
+public class Tile implements Drawable {
     public Position position;
     protected ArrayList<Entity> entities;
+    private Sprite sprite;
 
     /**
      * Constructs a new tile at the provided {@link Position} and with an empty list of {@linkplain Entity Entities}.
      *
      * @param position the {@link Position} of the tile
      */
-    public Tile(Position position) {
+    public Tile(Position position, Sprite sprite) {
         this.position = position;
         this.entities = new ArrayList<>();
+        this.sprite = sprite;
     }
 
     /**
@@ -56,5 +60,10 @@ public class Tile {
      */
     public void removeEntity(Entity entity) {
         this.entities.remove(entity);
+    }
+
+    @Override
+    public Sprite getSprite() {
+        return this.sprite;
     }
 }
