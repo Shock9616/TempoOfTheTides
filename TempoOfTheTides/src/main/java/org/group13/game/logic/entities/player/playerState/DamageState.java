@@ -12,6 +12,11 @@ import org.group13.game.logic.tiles.Tile;
 public class DamageState extends PlayerState {
     private final Tile target;
 
+    /**
+     * Construct a new damage state that damages the {@link Player} and moves then back to the target {@link Tile}
+     *
+     * @param target the {@link Tile} to move the {@link Player} back to
+     */
     public DamageState(Tile target) {
         this.target = target;
     }

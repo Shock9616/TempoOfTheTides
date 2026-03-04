@@ -12,28 +12,21 @@ import java.util.UUID;
  * Abstract base class for all entities in the game
  */
 public abstract class Entity implements Drawable {
-    private final UUID id;
     protected final Level level;
+    private final UUID id;
+    private final Sprite sprite;
     protected Position position;
-    private Sprite sprite;
 
     /**
-     * Construct a new entity and place it at the origin.
-     */
-    public Entity(Level level, Sprite sprite) {
-        this.id = UUID.randomUUID();
-        this.position = new Position();
-        this.level = level;
-        this.sprite = sprite;
-    }
-
-    /**
-     * Construct a new entity and place it on the tile at the provided position.
+     * Construct a new entity and place it on the {@link Tile} at the provided {@link Position}.
      *
-     * @param position the position the new entity should be placed
+     * @param sprite   the {@link Sprite} to use when drawing this entity
+     * @param position the {@link Position} the new entity should be placed
+     * @param level    a reference to the {@link Level} this entity is in
      */
-    public Entity(Position position, Level level) {
+    public Entity(Sprite sprite, Position position, Level level) {
         this.id = UUID.randomUUID();
+        this.sprite = sprite;
         this.position = position;
         this.level = level;
         // TODO: Add entity to tile at position
@@ -57,7 +50,7 @@ public abstract class Entity implements Drawable {
      * @return a reference to the {@link Tile} the entity is currently on
      */
     public Tile currentTile() {
-        return new Tile(this.position); // TODO: Actually get tile based on the position
+        return new Tile(this.getPosition(), new Sprite()); // TODO: Actually get tile based on the position
     }
 
     public Sprite getSprite() {

@@ -20,9 +20,9 @@ import java.util.ArrayList;
  * can also move onto any tile not containing a {@link Barrier}.</p>
  */
 public class Tile implements Drawable {
+    private final Sprite sprite;
     protected Position position;
     protected ArrayList<Entity> entities;
-    private Sprite sprite;
 
     /**
      * Constructs a new tile at the provided {@link Position} and with an empty list of {@linkplain Entity Entities}.
@@ -67,6 +67,11 @@ public class Tile implements Drawable {
         return this.sprite;
     }
 
+    /**
+     * Returns the {@link Position} of this tile
+     *
+     * @return the {@link Position} of this tile
+     */
     public Position getPosition() {
         return this.position;
     }

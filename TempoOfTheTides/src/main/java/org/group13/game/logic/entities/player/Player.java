@@ -4,6 +4,7 @@ import com.badlogic.gdx.graphics.g2d.Sprite;
 import org.group13.game.Direction;
 import org.group13.game.inputHandler.InputHandler;
 import org.group13.game.levels.Level;
+import org.group13.game.logic.Position;
 import org.group13.game.logic.entities.Entity;
 import org.group13.game.logic.entities.player.playerState.IdleState;
 import org.group13.game.logic.entities.player.playerState.PlayerState;
@@ -14,17 +15,21 @@ import org.group13.game.logic.tiles.Tile;
  * collision, taking damage, etc.
  */
 public class Player extends Entity {
-    private PlayerState state;
     private final InputHandler inputHandler;
+    private PlayerState state;
 
     /**
      * Construct a new player and place them in the {@link IdleState}.
+     *
+     * @param sprite       the {@link Sprite} to use when drawing the player
+     * @param position     the {@link Position} to place the player at
+     * @param level        a reference to the {@link Level} the player is in
+     * @param inputHandler a reference to the {@link InputHandler} to use to read player inputs
      */
-    public Player(Level level, Sprite sprite, InputHandler inputHandler) {
-        super(level, sprite);
+    public Player(Sprite sprite, Position position, Level level, InputHandler inputHandler) {
+        super(sprite, position, level);
         this.state = new IdleState();
         this.inputHandler = inputHandler;
-        // TODO: Set position to StartTile
     }
 
     @Override
@@ -94,6 +99,11 @@ public class Player extends Entity {
         }
     }
 
+    /**
+     * Return a reference to the player's {@link InputHandler}
+     *
+     * @return a reference to an {@link InputHandler}
+     */
     public InputHandler getInputHandler() {
         return this.inputHandler;
     }

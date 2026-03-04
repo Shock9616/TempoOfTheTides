@@ -23,6 +23,13 @@ public class MoveState extends PlayerState {
     private final Tile target;
     private final Tile previous;
 
+    /**
+     * Construct a new move state to handle moving the {@link Player} from the previous {@link Tile} to the target
+     * {@link Tile}
+     *
+     * @param target   the tile to move the {@link Player} to
+     * @param previous the tile to move the {@link Player} from
+     */
     public MoveState(Tile target, Tile previous) {
         this.target = target;
         this.previous = previous;
