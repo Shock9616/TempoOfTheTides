@@ -2,8 +2,10 @@ package org.group13.game.logic.entities.player.playerState;
 
 import org.group13.game.logic.entities.Barrier;
 import org.group13.game.logic.entities.Enemy;
+import org.group13.game.logic.entities.Entity;
 import org.group13.game.logic.entities.Trap;
 import org.group13.game.logic.entities.player.Player;
+import org.group13.game.logic.tiles.Tile;
 
 /**
  * Encapsulates logic that has to do with the {@link Player} moving between tiles
@@ -18,6 +20,14 @@ import org.group13.game.logic.entities.player.Player;
  * </p>
  */
 public class MoveState extends PlayerState {
+    private Tile target;
+    private Tile previous;
+
+    public MoveState(Tile target, Tile previous) {
+        this.target = target;
+        this.previous = previous;
+    }
+
     @Override
     public void enter(Player player) {
 
@@ -30,6 +40,18 @@ public class MoveState extends PlayerState {
 
     @Override
     public void process(Player player, float delta) {
-
+        if (player.position != this.target.position) {
+            // TODO: Animate moving between tiles
+        } else {
+            for (Entity e : target.getEntities()) {
+                if (e instanceof Trap) {
+                    player.changeState(new DamageState(previous));
+                } else if (e instanceof Enemy) {
+                    player.changeState(new CaptureState());
+                } else {
+                    player.changeState(new IdleState());
+                }
+            }
+        }
     }
 }
