@@ -1,5 +1,6 @@
 package org.group13.game.levels;
 
+import org.group13.game.inputHandler.InputHandler;
 import org.group13.game.logic.MusicHandler;
 import org.group13.game.logic.Position;
 import org.group13.game.logic.entities.Entity;
@@ -13,9 +14,9 @@ import java.util.List;
 
 /**
  * Base class for all levels in the game.
- * <p>
- * A level manages the tile grid, entities placed on the board,
- * and the start/end tiles for the player.
+ *
+ * <p>A level manages the tile grid, entities placed on the board,
+ * and the start/end tiles for the player.</p>
  */
 public abstract class Level {
 
@@ -63,48 +64,35 @@ public abstract class Level {
         spawnBarriers();
     }
 
-    /**
-     * Initializes the tile grid with default tiles.
-     */
+    /** Initializes the tile grid with default tiles. */
     private void initGrid() {
         grid = new Tile[width][height];
 
         for (int x = 0; x < width; x++) {
             for (int y = 0; y < height; y++) {
-                grid[x][y] = new Tile(new Position(x, y));
+                grid[x][y] = new Tile(new Position(x, y), null);
             }
         }
     }
 
     /**
      * Defines the layout of the level.
-     * Implementations should set start/end tiles and place entities.
+     *
+     * <p>Implementations should set start/end tiles and place entities.</p>
      */
     protected abstract void buildLayout();
 
-    /**
-     * Returns the current score of the level.
-     *
-     * @return the score
-     */
+    /** @return the current score */
     public int getScore() {
         return score;
     }
 
-    /**
-     * Returns all entities currently in the level.
-     *
-     * @return array of entities
-     */
+    /** @return all entities currently in the level */
     public Entity[] getEntities() {
         return entities.toArray(new Entity[0]);
     }
 
-    /**
-     * Returns all tiles in the level as a flat array.
-     *
-     * @return array of tiles
-     */
+    /** @return all tiles in the level as a flat array */
     public Tile[] getTiles() {
         Tile[] flat = new Tile[width * height];
         int i = 0;
@@ -125,7 +113,7 @@ public abstract class Level {
      * @param y tile y coordinate
      * @return the tile, or null if out of bounds
      */
-    protected Tile getTileAt(int x, int y) {
+    public Tile getTileAt(int x, int y) {
         if (x < 0 || x >= width || y < 0 || y >= height) {
             return null;
         }
@@ -184,46 +172,30 @@ public abstract class Level {
         entities.add(entity);
     }
 
-    /**
-     * Spawns the player on the start tile.
-     */
+    /** Spawns the player on the start tile. */
     protected void spawnPlayer() {
         if (startTile == null) {
             throw new IllegalStateException("StartTile not set.");
         }
 
-        Player player = new Player();
+        Player player = new Player(this, null, new InputHandler());
         startTile.addEntity(player);
         entities.add(player);
     }
 
-    /**
-     * Spawns enemies for the level.
-     * Subclasses should override this method.
-     */
+    /** Spawns enemies for the level. Subclasses should override. */
     protected void spawnEnemies() {}
 
-    /**
-     * Spawns rewards for the level.
-     * Subclasses should override this method.
-     */
+    /** Spawns rewards for the level. Subclasses should override. */
     protected void spawnRewards() {}
 
-    /**
-     * Spawns traps for the level.
-     * Subclasses should override this method.
-     */
+    /** Spawns traps for the level. Subclasses should override. */
     protected void spawnTraps() {}
 
-    /**
-     * Spawns barriers for the level.
-     * Subclasses should override this method.
-     */
+    /** Spawns barriers for the level. Subclasses should override. */
     protected void spawnBarriers() {}
 
-    /**
-     * Called when the player completes the level.
-     */
+    /** Called when the player completes the level. */
     protected void win() {
         System.out.println("Level complete!");
     }
