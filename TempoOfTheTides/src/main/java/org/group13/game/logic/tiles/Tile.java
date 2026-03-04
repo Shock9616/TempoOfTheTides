@@ -20,7 +20,7 @@ import java.util.ArrayList;
  * can also move onto any tile not containing a {@link Barrier}.</p>
  */
 public class Tile implements Drawable {
-    public Position position;
+    protected Position position;
     protected ArrayList<Entity> entities;
     private Sprite sprite;
 
@@ -65,5 +65,9 @@ public class Tile implements Drawable {
     @Override
     public Sprite getSprite() {
         return this.sprite;
+    }
+
+    public Position getPosition() {
+        return this.position;
     }
 }

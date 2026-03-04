@@ -40,7 +40,7 @@ public class MoveState extends PlayerState {
 
     @Override
     public void process(Player player, float delta) {
-        if (player.position != this.target.position) {
+        if (player.getPosition() != this.target.getPosition()) {
             // TODO: Animate moving between tiles
         } else {
             for (Entity e : target.getEntities()) {

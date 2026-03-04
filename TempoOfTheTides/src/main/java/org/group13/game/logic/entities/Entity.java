@@ -14,7 +14,7 @@ import java.util.UUID;
 public abstract class Entity implements Drawable {
     private final UUID id;
     protected final Level level;
-    public Position position;
+    protected Position position;
     private Sprite sprite;
 
     /**
@@ -62,5 +62,9 @@ public abstract class Entity implements Drawable {
 
     public Sprite getSprite() {
         return this.sprite;
+    }
+
+    public Position getPosition() {
+        return this.position;
     }
 }

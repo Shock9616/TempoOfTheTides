@@ -2,7 +2,6 @@ package org.group13.game.logic.entities.player;
 
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import org.group13.game.Direction;
-import org.group13.game.Drawable;
 import org.group13.game.inputHandler.InputHandler;
 import org.group13.game.levels.Level;
 import org.group13.game.logic.entities.Entity;
