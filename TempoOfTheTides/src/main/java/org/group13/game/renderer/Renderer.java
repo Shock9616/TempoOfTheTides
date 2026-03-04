@@ -2,6 +2,7 @@ package org.group13.game.renderer;
 
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
@@ -23,7 +24,7 @@ public class Renderer {
     /**
      * Constructs a new Renderer with specified world dimensions.
      *
-     * <p>Camera is intialized and positioned at center of world</p>
+     * <p>Camera is initialized and positioned at center of world</p>
      *
      * @param worldWidth The width of the game in world units.
      * @param worldHeight The height of the game in world units.
@@ -81,8 +82,8 @@ public class Renderer {
      * */
     private void drawTiles(Level level){
         //TODO: draw all sprites of tiles
-        for (Tile tile : level.getTiles()){
-            tile.draw(batch);
+        for (Tile tile : level.tiles){
+            tile.getSprite().draw(batch);
         }
     }
     /**
@@ -92,8 +93,8 @@ public class Renderer {
      * */
     private void drawEntities(Level level){
         //TODO: draw all sprites of entities
-        for (Entity entity : level.getEntities()) {
-            entity.draw(batch);
+        for (Entity entity : level.entities) {
+            entity.getSprite().draw(batch);
         }
     }
     /**
