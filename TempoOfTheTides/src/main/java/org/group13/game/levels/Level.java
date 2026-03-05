@@ -199,4 +199,50 @@ public abstract class Level {
     protected void win() {
         System.out.println("Level complete!");
     }
+
+    /**
+     * Returns the tracing radius (in tiles).
+     *
+     * <p>Enemies should start tracing when distance(player, enemy) <= this value.</p>
+     *
+     * <p>Scaled by map size so different levels feel consistent.</p>
+     */
+    public int getTraceDistance() {
+        int smallerSide = Math.min(width, height);
+
+        // Scale based on map size:
+        // 10x10 -> 4
+        // 12x12 -> 5
+        // 15x10 -> 4
+        int d = (int) Math.ceil(smallerSide / 2.5);
+
+        if (d < 3) d = 3;
+        if (d > 8) d = 8;
+
+        return d;
+    }
+
+    /**
+     * Returns the Manhattan distance between two tile coordinates.
+     *
+     * @param x1 tile x of first point
+     * @param y1 tile y of first point
+     * @param x2 tile x of second point
+     * @param y2 tile y of second point
+     * @return Manhattan distance in tiles
+     */
+    public int getDistance(int x1, int y1, int x2, int y2) {
+        return Math.abs(x1 - x2) + Math.abs(y1 - y2);
+    }
+
+    /**
+     * Returns the Manhattan distance between two Positions using their tile coordinates.
+     *
+     * @param a first position
+     * @param b second position
+     * @return Manhattan distance in tiles
+     */
+    public int getDistance(Position a, Position b) {
+        return getDistance(a.getTileX(), a.getTileY(), b.getTileX(), b.getTileY());
+    }
 }
