@@ -87,6 +87,24 @@ public abstract class Level {
         return score;
     }
 
+    /**
+     * Returns the width of the level in tiles.
+     *
+     * @return level width
+     */
+    public int getWidth() {
+        return width;
+    }
+
+    /**
+     * Returns the height of the level in tiles.
+     *
+     * @return level height
+     */
+    public int getHeight() {
+        return height;
+    }
+
     /** @return all entities currently in the level */
     public Entity[] getEntities() {
         return entities.toArray(new Entity[0]);
@@ -210,10 +228,6 @@ public abstract class Level {
     public int getTraceDistance() {
         int smallerSide = Math.min(width, height);
 
-        // Scale based on map size:
-        // 10x10 -> 4
-        // 12x12 -> 5
-        // 15x10 -> 4
         int d = (int) Math.ceil(smallerSide / 2.5);
 
         if (d < 3) d = 3;
