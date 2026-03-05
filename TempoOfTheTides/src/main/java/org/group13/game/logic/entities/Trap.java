@@ -11,13 +11,24 @@ public class Trap extends Entity {
         this.damage = damage;
     }
 
+    /**
+     * Called when an entity is done being loaded into the game.
+     */
     @Override
     public void ready() {}
 
+    /**
+     * Called before every frame of the game. Contains all logic related to the entity such as movement, collision, etc.
+     *
+     * @param delta the amount of time that has passed since the last frame
+     */
     @Override
     public void process(float delta) {}
-    public int dealDamage() {
 
-        return 0;
+    /**
+     * Called for I don't know.
+     */
+    public int dealDamage() {
+        return this.damage;
     }
 }
