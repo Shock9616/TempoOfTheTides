@@ -5,17 +5,19 @@ import org.group13.game.levels.Level;
 import org.group13.game.logic.Position;
 
 public class Trap extends Entity {
-    public Trap(Position position, Level level, Sprite sprite) {
+    int damage;
+    public Trap(Position position, Level level, Sprite sprite, int damage) {
         super(sprite, position, level);
+        this.damage = damage;
     }
 
     @Override
-    public void ready() {
-
-    }
+    public void ready() {}
 
     @Override
-    public void process(float delta) {
+    public void process(float delta) {}
+    public int dealDamage() {
 
+        return 0;
     }
 }
