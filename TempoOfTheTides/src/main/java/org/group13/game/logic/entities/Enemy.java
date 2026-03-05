@@ -39,6 +39,11 @@ public class Enemy extends Entity {
     }
 
     /**
+     * This is a private helper record to package the returned value.
+     */
+    private record storeSearchResult(int distance, Tile firstTile){}
+
+    /**
      * This is a global accessible helper function to find whether the barriers, traps, or enemies are on the tile or not.
      *
      * @param t The searched tile
@@ -46,8 +51,8 @@ public class Enemy extends Entity {
      */
     public static boolean containsUnmovableEntities(Tile t){
         ArrayList<Entity> entities = t.getEntities();
-        for(int i = 0; i < entities.size(); i++)
-            if(entities.get(i) instanceof Barrier || entities.get(i) instanceof Trap || entities.get(i) instanceof Enemy)
+        for (Entity entity : entities)
+            if (entity instanceof Barrier || entity instanceof Trap || entity instanceof Enemy)
                 return true;
         return false;
     }
@@ -60,8 +65,8 @@ public class Enemy extends Entity {
      */
     public static boolean containsPlayer(Tile t){
         ArrayList<Entity> entities = t.getEntities();
-        for(int i = 0; i < entities.size(); i++)
-            if(entities.get(i) instanceof Player)
+        for (Entity entity : entities)
+            if (entity instanceof Player)
                 return true;
         return false;
     }
@@ -70,10 +75,9 @@ public class Enemy extends Entity {
      * This is a helper function to find the distance from enemy to player.
      *
      * @param endTile   The tile where the player is
-     * @param firstTile To store the nextTile if needed
-     * @return          The shortest distance between enemy and player
+     * @return          The shortest distance between enemy and player and the tile enemy move to
      */
-    private int getDistance(Tile endTile, Tile firstTile){
+    private storeSearchResult getDistance(Tile endTile){
         //give the priority of searching direction
         Direction []searchingOrder = {null, null,  null, null};
         int x = endTile.getPosition().getTileX() - currentTile().getPosition().getTileX();
@@ -133,6 +137,7 @@ public class Enemy extends Entity {
         }
 
         //Use inverse BFS algorithm
+        Tile firstTile = null;
         Deque<Tile> waitingNodes = new ArrayDeque<>();
         waitingNodes.push(endTile);
         Deque<Tile> current = new ArrayDeque<>();
@@ -222,7 +227,7 @@ public class Enemy extends Entity {
 
         if(!found) throw new RuntimeException("Wrong map design. Enemy is blocked.");
 
-        return length;
+        return new storeSearchResult(length, firstTile);
     }
 
     /**
@@ -268,11 +273,12 @@ public class Enemy extends Entity {
 
         //get distance
         Tile playerTile = p.currentTile();
-        Tile firstTileInPath = null;
-        int distance = getDistance(playerTile, firstTileInPath);
+        //Tile firstTileInPath = null;
+        storeSearchResult result = getDistance(playerTile);
+        assert(result.firstTile != null);
 
         //check whether the distance reach the tracing point or not
-        if(distance > this.level.getTraceDistance()) {
+        if(result.distance > this.level.getTraceDistance()) {
             //if it's far away
             //random pick
             Random rand = new Random();
@@ -285,7 +291,7 @@ public class Enemy extends Entity {
                 i++;
             }
 
-            Tile nextT = null;
+            Tile nextT;
             switch (--i) {
                 case 0:
                     nextT = this.level.getTileAt(this.position.getTileX() + 1, this.position.getTileY());
@@ -294,17 +300,16 @@ public class Enemy extends Entity {
                     nextT = this.level.getTileAt(this.position.getTileX(), this.position.getTileY() - 1);
                     return nextT;
                 case 2:
-                    nextT = this.level.getTileAt(this.position.getTileX() + 1, this.position.getTileY());
+                    nextT = this.level.getTileAt(this.position.getTileX() - 1, this.position.getTileY());
                     return nextT;
                 case 3:
-                    nextT = this.level.getTileAt(this.position.getTileX() + 1, this.position.getTileY());
-                    return nextT;
                 default:
+                    nextT = this.level.getTileAt(this.position.getTileX(), this.position.getTileY() + 1);
                     return nextT;
             }
         }else{
             //if it's close
-            return firstTileInPath;
+            return result.firstTile;
         }
     }
 }
