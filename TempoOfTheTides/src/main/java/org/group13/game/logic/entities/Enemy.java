@@ -58,91 +58,159 @@ public class Enemy extends Entity {
                 return true;
         return false;
     }
+    //helper class node
+    //in order to reduce the elimination of algorithm
+    private class node{
+
+    }
 
     //helper functions:
     //get the steps from enemy to player
     private int getDistance(Tile endTile, Tile firstTile){
         Position pEnd = endTile.getPosition();
-        Deque<Tile> path = new ArrayDeque<>();
 
         //give the priority of searching direction
         Direction []searchingOrder = {null, null,  null, null};
-        if(pEnd.getCoordX() > currentTile().getPosition().getCoordX()){
-            searchingOrder[3] = Direction.RIGHT;
-            searchingOrder[0] = Direction.LEFT;
-            if(pEnd.getCoordY() > currentTile().getPosition().getCoordY()){
-                searchingOrder[2] = Direction.DOWN;
-                searchingOrder[1] = Direction.UP;
+        int x = pEnd.getTileX() - currentTile().getPosition().getTileX();
+        int y = pEnd.getTileY() - currentTile().getPosition().getTileY();
+        if(x > 0){
+            if(y > 0){
+                if(x > y) {
+                    searchingOrder[0] = Direction.RIGHT;
+                    searchingOrder[1] = Direction.DOWN;
+                    searchingOrder[2] = Direction.UP;
+                    searchingOrder[3] = Direction.LEFT;
+                }else{
+                    searchingOrder[1] = Direction.RIGHT;
+                    searchingOrder[0] = Direction.DOWN;
+                    searchingOrder[3] = Direction.UP;
+                    searchingOrder[2] = Direction.LEFT;
+                }
             }else{
-                searchingOrder[2] = Direction.UP;
-                searchingOrder[1] = Direction.DOWN;
+                if(x > -y) {
+                    searchingOrder[0] = Direction.RIGHT;
+                    searchingOrder[2] = Direction.DOWN;
+                    searchingOrder[1] = Direction.UP;
+                    searchingOrder[3] = Direction.LEFT;
+                }else{
+                    searchingOrder[1] = Direction.RIGHT;
+                    searchingOrder[3] = Direction.DOWN;
+                    searchingOrder[0] = Direction.UP;
+                    searchingOrder[2] = Direction.LEFT;
+                }
             }
         }else{
-            searchingOrder[3] = Direction.LEFT;
-            searchingOrder[0] = Direction.RIGHT;
+            if(y > 0){
+                if(-x > y) {
+                    searchingOrder[3] = Direction.RIGHT;
+                    searchingOrder[1] = Direction.DOWN;
+                    searchingOrder[2] = Direction.UP;
+                    searchingOrder[0] = Direction.LEFT;
+                }else{
+                    searchingOrder[2] = Direction.RIGHT;
+                    searchingOrder[0] = Direction.DOWN;
+                    searchingOrder[3] = Direction.UP;
+                    searchingOrder[1] = Direction.LEFT;
+                }
+            }else{
+                if(-x > -y) {
+                    searchingOrder[3] = Direction.RIGHT;
+                    searchingOrder[2] = Direction.DOWN;
+                    searchingOrder[1] = Direction.UP;
+                    searchingOrder[0] = Direction.LEFT;
+                }else{
+                    searchingOrder[2] = Direction.RIGHT;
+                    searchingOrder[3] = Direction.DOWN;
+                    searchingOrder[0] = Direction.UP;
+                    searchingOrder[1] = Direction.LEFT;
+                }
+            }
         }
 
-        //Use DFS algorithm
+        //Use inverse BFS algorithm
         Deque<Tile> waitingNodes = new ArrayDeque<>();
-        waitingNodes.push(currentTile());
+        waitingNodes.push(endTile);
+        Deque<Tile> current = new ArrayDeque<>();
         Deque<Tile> processedNodes = new ArrayDeque<>();
         boolean found = false;
+        int length = 0;
 
         while(!waitingNodes.isEmpty()){
-            Tile current = waitingNodes.pop();
-            path.push(current);
-            processedNodes.push(current);
-            int size = waitingNodes.size();
+            current.addAll(waitingNodes);
+            processedNodes.addAll(waitingNodes);
+            waitingNodes.clear();
 
-            Tile tNext;
-            for(Direction dir : searchingOrder){
-                switch (dir){
-                    case Direction.RIGHT:
-                        tNext = this.level.getTileAt(this.position.getTileX() + 1, this.position.getTileY());
-                        if(containsPlayer(tNext)){
-                            found = true;
-                            path.push(tNext);
+            while(!current.isEmpty()){
+                Tile currentTile = current.pop();
+                Tile tNext;
+                for(Direction dir : searchingOrder){
+                    switch (dir){
+                        case Direction.RIGHT:
+                            tNext = this.level.getTileAt(currentTile.getPosition().getTileX() + 1, currentTile.getPosition().getTileY());
+                            if(tNext == null) break;
+                            if(processedNodes.contains(tNext)) break;
+                            if(containsPlayer(tNext)){
+                                found = true;
+                                firstTile = currentTile;
+                                break;
+                            }
+                            if(!containsUnmovableEntities(tNext)) waitingNodes.push(tNext);
                             break;
-                        }
-                        if(tNext != null && !containsUnmovableEntities(tNext)) waitingNodes.push(tNext);
-                        break;
-                    case Direction.LEFT:
-                        tNext = this.level.getTileAt(this.position.getTileX() - 1, this.position.getTileY());
-                        if(containsPlayer(tNext)){
-                            found = true;
-                            path.push(tNext);
+
+                        case Direction.LEFT:
+                            tNext = this.level.getTileAt(currentTile.getPosition().getTileX() - 1, currentTile.getPosition().getTileY());
+                            if(tNext == null) break;
+                            if(processedNodes.contains(tNext)) break;
+                            if(containsPlayer(tNext)){
+                                found = true;
+                                firstTile = currentTile;
+                                break;
+                            }
+                            if(!containsUnmovableEntities(tNext)) waitingNodes.push(tNext);
                             break;
-                        }
-                        if(tNext != null && !containsUnmovableEntities(tNext)) waitingNodes.push(tNext);
-                        break;
-                    case Direction.UP:
-                        tNext = this.level.getTileAt(this.position.getTileX(), this.position.getTileY() - 1);
-                        if(containsPlayer(tNext)){
-                            found = true;
-                            path.push(tNext);
+
+                        case Direction.UP:
+                            tNext = this.level.getTileAt(currentTile.getPosition().getTileX(), currentTile.getPosition().getTileY() - 1);
+                            if(tNext == null) break;
+                            if(processedNodes.contains(tNext)) break;
+                            if(containsPlayer(tNext)){
+                                found = true;
+                                firstTile = currentTile;
+                                break;
+                            }
+                            if(!containsUnmovableEntities(tNext)) waitingNodes.push(tNext);
                             break;
-                        }
-                        if(tNext != null && !containsUnmovableEntities(tNext)) waitingNodes.push(tNext);
-                        break;
-                    case Direction.DOWN:
-                    default:
-                        tNext = this.level.getTileAt(this.position.getTileX(), this.position.getTileY() + 1);
-                        if(containsPlayer(tNext)){
-                            found = true;
-                            path.push(tNext);
+
+                        case Direction.DOWN:
+                        default:
+                            tNext = this.level.getTileAt(currentTile.getPosition().getTileX(), currentTile.getPosition().getTileY() + 1);
+                            if(tNext == null) break;
+                            if(processedNodes.contains(tNext)) break;
+                            if(containsPlayer(tNext)){
+                                found = true;
+                                firstTile = currentTile;
+                                break;
+                            }
+                            if(!containsUnmovableEntities(tNext)) waitingNodes.push(tNext);
                             break;
-                        }
-                        if(tNext != null && !containsUnmovableEntities(tNext)) waitingNodes.push(tNext);
-                        break;
+                    }
+
+                    if(found) break;
                 }
-
-                if(found) break;
             }
 
+            length++;
             if(found) break;
-            if(size == waitingNodes.size()) path.pop();
         }
-        return 0;
+
+        if(length == 0){
+            firstTile = null;
+            return 0;
+        }
+
+        if(!found) throw new RuntimeException("wrong map design");
+
+        return length;
     }
 
     /**
@@ -190,6 +258,7 @@ public class Enemy extends Entity {
         Tile playerTile = p.currentTile();
         Tile firstTileInPath = null;
         int distance = getDistance(playerTile, firstTileInPath);
+        assert(distance > 0);
 
         //check whether the distance reach the tracing point or not
         if(distance > this.level.getTraceDistance()) {
