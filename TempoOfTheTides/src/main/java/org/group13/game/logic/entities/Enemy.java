@@ -14,8 +14,8 @@ import java.util.Random;
 
 public class Enemy extends Entity {
 
-    public Enemy(Level level, Sprite sprite){
-        super(level, sprite);
+    public Enemy(Sprite sprite, Position position, Level level){
+        super(sprite, position, level);
     }
     /**
      * Called when an entity is done being loaded into the game.
@@ -36,7 +36,7 @@ public class Enemy extends Entity {
             current.removeEntity(this);
             newTile.addEntity(this);
         }
-        this.position = newTile.position;
+        this.position = newTile.getPosition();
     }
 
     //helper functions: containsUnmovedEntities
@@ -62,15 +62,15 @@ public class Enemy extends Entity {
     //helper functions:
     //get the steps from enemy to player
     private int getDistance(Tile endTile, Tile firstTile){
-        Position pEnd = endTile.position;
+        Position pEnd = endTile.getPosition();
         Deque<Tile> path = new ArrayDeque<>();
 
         //give the priority of searching direction
         Direction []searchingOrder = {null, null,  null, null};
-        if(pEnd.getCoordX() > currentTile().position.getCoordX()){
+        if(pEnd.getCoordX() > currentTile().getPosition().getCoordX()){
             searchingOrder[3] = Direction.RIGHT;
             searchingOrder[0] = Direction.LEFT;
-            if(pEnd.getCoordY() > currentTile().position.getCoordY()){
+            if(pEnd.getCoordY() > currentTile().getPosition().getCoordY()){
                 searchingOrder[2] = Direction.DOWN;
                 searchingOrder[1] = Direction.UP;
             }else{
@@ -141,7 +141,6 @@ public class Enemy extends Entity {
 
             if(found) break;
             if(size == waitingNodes.size()) path.pop();
-
         }
         return 0;
     }
