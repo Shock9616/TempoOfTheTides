@@ -1,4 +1,385 @@
 package org.group13.game.logic.entities;
 
-public class Enemy {
+import com.badlogic.gdx.graphics.g2d.Sprite;
+import org.group13.game.Direction;
+import org.group13.game.levels.Level;
+import org.group13.game.logic.Position;
+import org.group13.game.logic.entities.player.Player;
+import org.group13.game.logic.tiles.Tile;
+
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Deque;
+import java.util.Random;
+
+public class Enemy extends Entity {
+
+    public Enemy(Sprite sprite, Position position, Level level){ super(sprite, position, level);}
+
+    /**
+     * Called when an entity is done being loaded into the game.
+     */
+    @Override
+    public void ready() {}
+
+    /**
+     * Called before every frame of the game. Contains all logic related to the entity such as movement, collision, etc.
+     *
+     * @param delta the amount of time that has passed since the last frame
+     */
+    @Override
+    public void process(float delta) {
+        Tile newTile = nextTile();
+        Tile current = currentTile();
+        if (newTile != null) {
+            current.removeEntity(this);
+            newTile.addEntity(this);
+        }
+        this.position = newTile.getPosition();
+    }
+
+    /**
+     * This is a private helper record to package the returned value of getDistance function.
+     */
+    private record storeSearchResult(int distance, Tile firstTile){}
+
+    /**
+     * This is a global accessible helper function to find whether the barriers, traps, or enemies are on the tile or not.
+     *
+     * @param t The searched tile
+     * @param checkEnemy To know whether this function should check the enemy
+     * @return  If those entities exist, return true. If not, return false.
+     */
+    public static boolean containsUnmovableEntities(Tile t, boolean checkEnemy){
+        if(checkEnemy) {
+            ArrayList<Entity> entities = t.getEntities();
+            for (Entity entity : entities)
+                if (entity instanceof Barrier || entity instanceof Trap || entity instanceof Enemy)
+                    return true;
+            return false;
+        }else{
+            ArrayList<Entity> entities = t.getEntities();
+            for (Entity entity : entities)
+                if (entity instanceof Barrier || entity instanceof Trap)
+                    return true;
+            return false;
+        }
+    }
+
+    /**
+     * This is a global accessible helper function to find whether the player is on the tile or not.
+     *
+     * @param t The searched tile
+     * @return  If the player exists, return true. If not, return false.
+     */
+    public static boolean containsPlayer(Tile t){
+        ArrayList<Entity> entities = t.getEntities();
+        for (Entity entity : entities)
+            if (entity instanceof Player)
+                return true;
+        return false;
+    }
+
+    /**
+     * This is a helper function to find the distance from enemy to player.
+     *
+     * @param endTile   The tile where the player is
+     * @return          The shortest distance between enemy and player and the tile enemy move to
+     */
+    private storeSearchResult getDistance(Tile endTile){
+        //give the priority of moving direction
+        Direction []searchingOrder = {null, null,  null, null};
+        int x = endTile.getPosition().getTileX() - currentTile().getPosition().getTileX();
+        int y = endTile.getPosition().getTileY() - currentTile().getPosition().getTileY();
+        if(x > 0){
+            if(y > 0){
+                if(x > y) {
+                    searchingOrder[0] = Direction.RIGHT;
+                    searchingOrder[1] = Direction.DOWN;
+                    searchingOrder[2] = Direction.UP;
+                    searchingOrder[3] = Direction.LEFT;
+                }else{
+                    searchingOrder[1] = Direction.RIGHT;
+                    searchingOrder[0] = Direction.DOWN;
+                    searchingOrder[3] = Direction.UP;
+                    searchingOrder[2] = Direction.LEFT;
+                }
+            }else{
+                if(x > -y) {
+                    searchingOrder[0] = Direction.RIGHT;
+                    searchingOrder[2] = Direction.DOWN;
+                    searchingOrder[1] = Direction.UP;
+                    searchingOrder[3] = Direction.LEFT;
+                }else{
+                    searchingOrder[1] = Direction.RIGHT;
+                    searchingOrder[3] = Direction.DOWN;
+                    searchingOrder[0] = Direction.UP;
+                    searchingOrder[2] = Direction.LEFT;
+                }
+            }
+        }else{
+            if(y > 0){
+                if(-x > y) {
+                    searchingOrder[3] = Direction.RIGHT;
+                    searchingOrder[1] = Direction.DOWN;
+                    searchingOrder[2] = Direction.UP;
+                    searchingOrder[0] = Direction.LEFT;
+                }else{
+                    searchingOrder[2] = Direction.RIGHT;
+                    searchingOrder[0] = Direction.DOWN;
+                    searchingOrder[3] = Direction.UP;
+                    searchingOrder[1] = Direction.LEFT;
+                }
+            }else{
+                if(-x > -y) {
+                    searchingOrder[3] = Direction.RIGHT;
+                    searchingOrder[2] = Direction.DOWN;
+                    searchingOrder[1] = Direction.UP;
+                    searchingOrder[0] = Direction.LEFT;
+                }else{
+                    searchingOrder[2] = Direction.RIGHT;
+                    searchingOrder[3] = Direction.DOWN;
+                    searchingOrder[0] = Direction.UP;
+                    searchingOrder[1] = Direction.LEFT;
+                }
+            }
+        }
+
+        //Use inverse BFS algorithm: from endTile to startTile
+        Tile firstTile = null; //Create firstTile to store the nextTile enemy should move to
+        Deque<Tile> waitingNodes = new ArrayDeque<>();
+        waitingNodes.push(endTile);
+        Deque<Tile> current = new ArrayDeque<>();
+        boolean[][] checked = new boolean[this.level.getWidth()][this.level.getHeight()]; //Create the check map to improve the efficiency of checking the tiles searched or not
+        checked[endTile.getPosition().getTileX()][endTile.getPosition().getTileY()] = true;
+        boolean found = false;
+        int length = 0;
+
+        while(!waitingNodes.isEmpty()){
+            current.addAll(waitingNodes);
+            waitingNodes.clear();
+
+            while(!current.isEmpty()){
+                Tile currentTile = current.pop();
+                Tile tNext;
+                for(int i = searchingOrder.length - 1; i >= 0; i--){
+                    switch (searchingOrder[i]){
+                        case Direction.RIGHT:
+                            tNext = this.level.getTileAt(currentTile.getPosition().getTileX() + 1, currentTile.getPosition().getTileY());
+                            //if out of bound
+                            if(tNext == null) break;
+                            //if searched
+                            if(checked[tNext.getPosition().getTileX()][tNext.getPosition().getTileY()]) break;
+                            //if found
+                            if(containsPlayer(tNext)){
+                                found = true;
+                                //Because the path does not check the enemy, we should avoid the nextTile contains enemy.
+                                if(!containsUnmovableEntities(currentTile, true))
+                                    firstTile = currentTile;
+                                break;
+                            }
+                            //if not found, add to the path
+                            //We should not take enemies as barriers on the path
+                            if(!containsUnmovableEntities(tNext, false)) {
+                                waitingNodes.push(tNext);
+                                checked[tNext.getPosition().getTileX()][tNext.getPosition().getTileY()] = true;
+                            }
+                            break;
+
+                        case Direction.LEFT:
+                            tNext = this.level.getTileAt(currentTile.getPosition().getTileX() - 1, currentTile.getPosition().getTileY());
+                            if(tNext == null) break;
+                            if(checked[tNext.getPosition().getTileX()][tNext.getPosition().getTileY()]) break;
+                            if(containsPlayer(tNext)){
+                                found = true;
+                                if(!containsUnmovableEntities(currentTile, true))
+                                    firstTile = currentTile;
+                                break;
+                            }
+                            if(!containsUnmovableEntities(tNext, false)){
+                                waitingNodes.push(tNext);
+                                checked[tNext.getPosition().getTileX()][tNext.getPosition().getTileY()] = true;
+                            }
+                            break;
+
+                        case Direction.UP:
+                            tNext = this.level.getTileAt(currentTile.getPosition().getTileX(), currentTile.getPosition().getTileY() - 1);
+                            if(tNext == null) break;
+                            if(checked[tNext.getPosition().getTileX()][tNext.getPosition().getTileY()]) break;
+                            if(containsPlayer(tNext)){
+                                found = true;
+                                if(!containsUnmovableEntities(currentTile, true))
+                                    firstTile = currentTile;
+                                break;
+                            }
+                            if(!containsUnmovableEntities(tNext, false)){
+                                waitingNodes.push(tNext);
+                                checked[tNext.getPosition().getTileX()][tNext.getPosition().getTileY()] = true;
+                            }
+                            break;
+
+                        case Direction.DOWN:
+                        default:
+                            tNext = this.level.getTileAt(currentTile.getPosition().getTileX(), currentTile.getPosition().getTileY() + 1);
+                            if(tNext == null) break;
+                            if(checked[tNext.getPosition().getTileX()][tNext.getPosition().getTileY()]) break;
+                            if(containsPlayer(tNext)){
+                                found = true;
+                                if(!containsUnmovableEntities(currentTile, true))
+                                    firstTile = currentTile;
+                                break;
+                            }
+                            if(!containsUnmovableEntities(tNext, false)){
+                                waitingNodes.push(tNext);
+                                checked[tNext.getPosition().getTileX()][tNext.getPosition().getTileY()] = true;
+                            }
+                            break;
+                    }
+
+                    if(found) break;
+                }
+            }
+
+            length++;
+            if(found) break;
+        }
+
+        if(!found) throw new RuntimeException("Wrong map design. Enemy is blocked.");
+
+        //If the nextTile on the path contains enemy
+        if(firstTile == null){
+            Tile tNext;
+            //add 1 step
+            for(Direction dir : searchingOrder) {
+                switch (dir) {
+                    case Direction.RIGHT:
+                        tNext = this.level.getTileAt(currentTile().getPosition().getTileX() + 1, currentTile().getPosition().getTileY());
+                        if(tNext != null && checked[this.position.getTileX() + 1][this.position.getTileY()] && !containsUnmovableEntities(tNext, true))  return new storeSearchResult(length, this.level.getTileAt(this.position.getTileX() + 1, this.position.getTileY()));
+                        break;
+
+                    case Direction.LEFT:
+                        tNext = this.level.getTileAt(currentTile().getPosition().getTileX() - 1, currentTile().getPosition().getTileY());
+                        if(tNext != null && checked[this.position.getTileX() - 1][this.position.getTileY()] && !containsUnmovableEntities(tNext, true)) return new storeSearchResult(length, this.level.getTileAt(this.position.getTileX() - 1, this.position.getTileY()));
+                        break;
+
+                    case Direction.UP:
+                        tNext = this.level.getTileAt(currentTile().getPosition().getTileX(), currentTile().getPosition().getTileY() - 1);
+                        if(tNext != null && checked[this.position.getTileX()][this.position.getTileY() - 1] && !containsUnmovableEntities(tNext, true))  return new storeSearchResult(length, this.level.getTileAt(this.position.getTileX(), this.position.getTileY() - 1));
+                        break;
+
+                    case Direction.DOWN:
+                    default:
+                        tNext = this.level.getTileAt(currentTile().getPosition().getTileX(), currentTile().getPosition().getTileY() + 1);
+                        if(tNext != null && checked[this.position.getTileX()][this.position.getTileY() + 1] && !containsUnmovableEntities(tNext, true))  return new storeSearchResult(length, this.level.getTileAt(this.position.getTileX(), this.position.getTileY() + 1));
+                        break;
+                }
+            }
+
+            //If it should add more than 1 step, check which direction is movable in priority of moving direction
+            for(Direction dir : searchingOrder) {
+                switch (dir) {
+                    case Direction.RIGHT:
+                        tNext = this.level.getTileAt(currentTile().getPosition().getTileX() + 1, currentTile().getPosition().getTileY());
+                        if(tNext != null && !containsUnmovableEntities(tNext, true))  return new storeSearchResult(length, this.level.getTileAt(this.position.getTileX() + 1, this.position.getTileY()));
+                        break;
+
+                    case Direction.LEFT:
+                        tNext = this.level.getTileAt(currentTile().getPosition().getTileX() - 1, currentTile().getPosition().getTileY());
+                        if(tNext != null && !containsUnmovableEntities(tNext, true)) return new storeSearchResult(length, this.level.getTileAt(this.position.getTileX() - 1, this.position.getTileY()));
+                        break;
+
+                    case Direction.UP:
+                        tNext = this.level.getTileAt(currentTile().getPosition().getTileX(), currentTile().getPosition().getTileY() - 1);
+                        if(tNext != null && !containsUnmovableEntities(tNext, true))  return new storeSearchResult(length, this.level.getTileAt(this.position.getTileX(), this.position.getTileY() - 1));
+                        break;
+
+                    case Direction.DOWN:
+                    default:
+                        tNext = this.level.getTileAt(currentTile().getPosition().getTileX(), currentTile().getPosition().getTileY() + 1);
+                        if(tNext != null && !containsUnmovableEntities(tNext, true))  return new storeSearchResult(length, this.level.getTileAt(this.position.getTileX(), this.position.getTileY() + 1));
+                        break;
+                }
+            }
+        }
+
+        return new storeSearchResult(length, firstTile);
+    }
+
+    /**
+     * Called to find which tile enemy will move to
+     *
+     * @return      return the tile enemy will move to
+     */
+    private Tile nextTile() {
+        //compare p.position and enemy position
+        Entity []entities = this.level.getEntities();
+
+        //get player
+        Player p = null;
+        for(Entity entity : entities)
+            if(entity instanceof Player){
+                p = (Player)entity;
+                break;
+            }
+
+        //check which directions can move into (no barriers and traps)
+        //orger: right, up, left, down, total
+        int[] enableDir = {0, 0, 0, 0, 0};
+
+        //check if the barriers, trap, or enemy on the tile
+        //right tile
+        Tile tNext = this.level.getTileAt(this.position.getTileX() + 1, this.position.getTileY());
+        if(tNext != null && !containsUnmovableEntities(tNext, true)) {enableDir[0] = 1; enableDir[4]++;}
+
+        //up tile
+        tNext = this.level.getTileAt(this.position.getTileX(), this.position.getTileY() - 1);
+        if(tNext != null && !containsUnmovableEntities(tNext, true)) {enableDir[1] = 1; enableDir[4]++;}
+
+        //left tile
+        tNext = this.level.getTileAt(this.position.getTileX() - 1, this.position.getTileY());
+        if(tNext != null && !containsUnmovableEntities(tNext, true)) {enableDir[2] = 1; enableDir[4]++;}
+
+        //down tile
+        tNext = this.level.getTileAt(this.position.getTileX(), this.position.getTileY() + 1);
+        if(tNext != null && !containsUnmovableEntities(tNext, true)) {enableDir[3] = 1; enableDir[4]++;}
+
+        //check movable
+        if(enableDir[4] == 0) return this.currentTile();
+
+        //get distance
+        Tile playerTile = p.currentTile();
+        //Tile firstTileInPath = null;
+        storeSearchResult result = getDistance(playerTile);
+        assert(result.firstTile != null);
+
+        //check whether the distance reach the tracing point or not
+        if(result.distance > this.level.getTraceDistance()) {
+            //if it's far away
+            //random pick
+            Random rand = new Random();
+            int dir = rand.nextInt(enableDir[4]);
+            int count = 0, i = 0;
+
+            //get the exact direction
+            while (i < 4 && count < dir) {
+                if (enableDir[i] == 1) count++;
+                i++;
+            }
+
+            switch (--i) {
+                case 0:
+                    return this.level.getTileAt(this.position.getTileX() + 1, this.position.getTileY());
+                case 1:
+                    return this.level.getTileAt(this.position.getTileX(), this.position.getTileY() - 1);
+                case 2:
+                    return this.level.getTileAt(this.position.getTileX() - 1, this.position.getTileY());
+                case 3:
+                default:
+                    return this.level.getTileAt(this.position.getTileX(), this.position.getTileY() + 1);
+            }
+        }else{
+            //if it's close
+            return result.firstTile;
+        }
+    }
 }

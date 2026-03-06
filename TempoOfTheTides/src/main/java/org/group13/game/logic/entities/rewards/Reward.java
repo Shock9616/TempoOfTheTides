@@ -1,4 +1,34 @@
 package org.group13.game.logic.entities.rewards;
 
-public class Reward {
+import com.badlogic.gdx.graphics.g2d.Sprite;
+import org.group13.game.levels.Level;
+import org.group13.game.logic.Position;
+import org.group13.game.logic.entities.Entity;
+
+public abstract class Reward extends Entity {
+    protected int rewardAmount;
+
+    public Reward(Sprite sprite, Position position, Level level, int rewardAmount) {
+        super(sprite, position, level);
+        this.rewardAmount = rewardAmount;
+    }
+
+    /**
+     * Called when an entity is done being loaded into the game.
+     */
+    @Override
+    public abstract void ready();
+
+    /**
+     * Called before every frame of the game. Contains all logic related to the entity such as movement, collision, etc.
+     *
+     * @param delta the amount of time that has passed since the last frame
+     */
+    @Override
+    public abstract void process(float delta);
+
+    /**
+     * Called when the reward is a key.
+     */
+    public abstract void collect();
 }
