@@ -38,8 +38,8 @@ public class Position {
      */
     public Position(int x, int y) {
         // TODO: Scale coordinates based on tile size
-        this.x = x;
-        this.y = y;
+        this.x = x * 64;
+        this.y = y * 64;
     }
 
     /**
@@ -66,7 +66,7 @@ public class Position {
      * @return an int representing the x {@link Tile} coordinate of the position
      */
     public int getTileX() {
-        return (int) this.x; // TODO: Properly convert to tile x index
+        return (int) this.x / 64; // TODO: Account for tiles not starting at actual (0,0)
     }
 
     /**
@@ -75,6 +75,6 @@ public class Position {
      * @return an int representing the y {@link Tile} coordinate of the position
      */
     public int getTileY() {
-        return (int) this.y; // TODO: Properly convert to tile y index
+        return (int) this.y / 64; // TODO: Account for tiles not starting at actual (0,0)
     }
 }
