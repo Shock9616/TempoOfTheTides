@@ -101,7 +101,9 @@ public class Renderer {
     private void drawTiles(Level level){
         //TODO: draw all sprites of tiles
         Sprite sprite;
-        for (Tile tile : level.tiles){
+        Tile[] tiles = level.getTiles();
+
+        for (Tile tile : tiles){
             sprite = tile.getSprite();
             sprite.draw(batch);
         }
@@ -114,7 +116,9 @@ public class Renderer {
     private void drawEntities(Level level){
         //TODO: draw all sprites of entities
         Sprite sprite;
-        for (Entity entity : level.entities) {
+        Entity[] entities = level.getEntities();
+
+        for (Entity entity : entities) {
             sprite = entity.getSprite();
             sprite.draw(batch);
         }
