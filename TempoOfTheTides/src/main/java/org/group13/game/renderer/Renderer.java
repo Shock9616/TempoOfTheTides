@@ -1,6 +1,8 @@
 package org.group13.game.renderer;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.utils.ScreenUtils;
@@ -20,6 +22,10 @@ public class Renderer {
     private final OrthographicCamera camera;
     private final Viewport viewport;
     private final SpriteBatch batch;
+    private float worldWidth;
+    private float worldHeight;
+
+    private Texture backgroundTile;
 
     /**
      * Constructs a new Renderer with specified world dimensions.
@@ -30,9 +36,14 @@ public class Renderer {
      * @param worldHeight The height of the game in world units.
      * */
     public Renderer(float worldWidth, float worldHeight){
+        this.worldWidth = worldWidth;
+        this.worldHeight = worldHeight;
         camera = new OrthographicCamera();
         viewport = new FitViewport(worldWidth, worldHeight, camera);
         batch = new SpriteBatch();
+
+        //TODO: add real pathing to background
+        backgroundTile = new Texture(Gdx.files.internal("background tile location"));
 
         camera.position.set(worldWidth / 2f, worldHeight / 2f, 0);
         camera.update();
@@ -55,6 +66,7 @@ public class Renderer {
 
         batch.begin();
 
+        drawBackground(batch);
         drawTiles(level);
         drawEntities(level);
 
@@ -70,9 +82,15 @@ public class Renderer {
 
     /**
      * draws background of game world.
+     *
+     * @param batch contains the SpriteBatch used to draw all textures and sprites
      * */
-    private void drawBackground(){
-        //TODO: draw background art (texture)
+    private void drawBackground(SpriteBatch batch){
+            for(int x = 0; x < worldWidth; x++){
+                for(int y = 0; y < worldHeight; y++){
+                    batch.draw(backgroundTile, x, y, 1, 1);
+                }
+            }
     }
 
     /**
@@ -82,8 +100,12 @@ public class Renderer {
      * */
     private void drawTiles(Level level){
         //TODO: draw all sprites of tiles
-        for (Tile tile : level.tiles){
-            tile.getSprite().draw(batch);
+        Sprite sprite;
+        Tile[] tiles = level.getTiles();
+
+        for (Tile tile : tiles){
+            sprite = tile.getSprite();
+            sprite.draw(batch);
         }
     }
     /**
@@ -93,8 +115,12 @@ public class Renderer {
      * */
     private void drawEntities(Level level){
         //TODO: draw all sprites of entities
-        for (Entity entity : level.entities) {
-            entity.getSprite().draw(batch);
+        Sprite sprite;
+        Entity[] entities = level.getEntities();
+
+        for (Entity entity : entities) {
+            sprite = entity.getSprite();
+            sprite.draw(batch);
         }
     }
     /**
@@ -116,6 +142,6 @@ public class Renderer {
      * */
     public void dispose(){
         batch.dispose();
+        backgroundTile.dispose();
     }
-
 }
