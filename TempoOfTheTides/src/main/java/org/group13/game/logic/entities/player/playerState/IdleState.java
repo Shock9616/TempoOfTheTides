@@ -35,7 +35,6 @@ public class IdleState extends PlayerState {
     public void process(Player player, float delta) {
         // When player inputs a direction, attempt to move in that direction
         Direction d = player.getInputHandler().getInputDirection();
-
         Tile target = player.tileInDirection(d);
 
         boolean validMove = true;
@@ -53,19 +52,22 @@ public class IdleState extends PlayerState {
         // TODO: Check if player tripped
 
         if (validMove && !tripped) {
+            // Player successfully moved onto a tile with no barrier
             player.changeState(new MoveState(target, player.currentTile()));
         } else if (validMove && tripped) {
+            // Player tripped while moving onto a tile with no barrier
             player.changeState(new TripState());
         }
 
-        // If an enemy is on the same tile as the player, get captured (game over)
+        // Check for other entities on the current tile
         for (Entity e : player.currentTile().getEntities()) {
             if (e instanceof Enemy) {
+                // If an enemy is on the same tile as the player, get captured (game over)
                 player.changeState(new CaptureState());
+            } else if (e instanceof Reward r) {
+                // If a reward is on the same tile as the player, collect reward
+                r.collect();
             }
         }
-
-        // If a reward is on the same tile as the player collect reward
-        // TODO: Collect reward
     }
 }

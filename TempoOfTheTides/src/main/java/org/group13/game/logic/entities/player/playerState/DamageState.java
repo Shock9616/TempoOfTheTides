@@ -6,7 +6,7 @@ import org.group13.game.logic.tiles.Tile;
 /**
  * Encapsulates logic that has to do with the {@link Player} taking damage.
  *
- * <p>Upon taking damage, the score is reduced and the {@link Player} is moved back to the previous tile. Afterwards,
+ * <p>Upon taking damage, the score is reduced and the {@link Player} is moved back to the previous tile. Afterward,
  * they are transitioned back to the {@link IdleState}.</p>
  */
 public class DamageState extends PlayerState {
