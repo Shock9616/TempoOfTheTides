@@ -19,15 +19,11 @@ public class RegularReward extends Reward {
      * @param delta the amount of time that has passed since the last frame
      */
     @Override
-    public void process(float delta) {
-
-    }
+    public void process(float delta) {}
 
     /**
-     * Called when the reward is a key.
+     * Return the reward amount.
      */
     @Override
-    public void collect() {
-
-    }
+    public int collect() {return this.rewardAmount;}
 }

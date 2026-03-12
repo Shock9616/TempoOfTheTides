@@ -18,12 +18,13 @@ public class Level2 extends Level {
     }
 
     /**
-     * Defines start and end tiles for Level 2.
+     * Defines the playable area and start/end tiles for Level 2.
      */
     @Override
     protected void buildLayout() {
+        setPlayableArea(0, 0, width - 1, height - 1); // playable bounds
         setStartTile(0, 0);
-        setEndTile(11, 11);
+        setEndTile(width - 1, height - 1);
     }
 
     /**
