@@ -24,6 +24,12 @@ public abstract class Level {
     /** Current score for the level. */
     protected int score;
 
+    /** Indicates whether the player has completed the level. */
+    protected boolean won = false;
+
+    /** Indicates whether the player has lost the level. */
+    protected boolean lost = false;
+
     /** Width of the level in tiles. */
     protected final int width;
 
@@ -92,6 +98,24 @@ public abstract class Level {
     /** @return the current score */
     public int getScore() {
         return score;
+    }
+
+    /**
+     * Returns whether the player has completed the level.
+     *
+     * @return true if the player has won the level
+     */
+    public boolean isWon() {
+        return won;
+    }
+
+    /**
+     * Returns whether the player has lost the level.
+     *
+     * @return true if the player has lost the level
+     */
+    public boolean isLost() {
+        return lost;
     }
 
     /**
@@ -281,9 +305,26 @@ public abstract class Level {
     /** Spawns barriers for the level. Subclasses should override. */
     protected void spawnBarriers() {}
 
-    /** Called when the player completes the level. */
+    /**
+     * Called when the player completes the level.
+     *
+     * <p>This sets the level into a won state so the game
+     * can trigger the victory screen.</p>
+     */
     protected void win() {
+        won = true;
         System.out.println("Level complete!");
+    }
+
+    /**
+     * Called when the player loses the level.
+     *
+     * <p>This sets the level into a lost state so the game
+     * can trigger the Game Over screen.</p>
+     */
+    protected void lose() {
+        lost = true;
+        System.out.println("Game Over!");
     }
 
     /**
