@@ -8,6 +8,7 @@ import org.group13.game.logic.entities.player.Player;
 import org.group13.game.logic.tiles.EndTile;
 import org.group13.game.logic.tiles.StartTile;
 import org.group13.game.logic.tiles.Tile;
+import com.badlogic.gdx.graphics.g2d.Sprite;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -44,6 +45,12 @@ public abstract class Level {
     /** Tile that represents the level exit. */
     protected EndTile endTile;
 
+    /** Top-left position of the playable area within the level grid. */
+    protected Position playableAreaStart;
+
+    /** Bottom-right position of the playable area within the level grid. */
+    protected Position playableAreaEnd;
+
     /**
      * Constructs a new level with the specified dimensions.
      *
@@ -70,7 +77,7 @@ public abstract class Level {
 
         for (int x = 0; x < width; x++) {
             for (int y = 0; y < height; y++) {
-                grid[x][y] = new Tile(new Position(x, y), null);
+                grid[x][y] = new Tile(new Position(x, y), new Sprite());
             }
         }
     }
@@ -156,7 +163,7 @@ public abstract class Level {
      * @param y tile y coordinate
      */
     protected void setStartTile(int x, int y) {
-        StartTile t = new StartTile(new Position(x, y));
+        StartTile t = new StartTile(new Position(x, y), new Sprite());
         setTileAt(x, y, t);
         startTile = t;
     }
@@ -168,9 +175,70 @@ public abstract class Level {
      * @param y tile y coordinate
      */
     protected void setEndTile(int x, int y) {
-        EndTile t = new EndTile(new Position(x, y));
+        EndTile t = new EndTile(new Position(x, y), new Sprite());
         setTileAt(x, y, t);
         endTile = t;
+    }
+
+    /**
+     * Sets the rectangular playable area for this level.
+     *
+     * <p>The playable area is defined by its top-left and bottom-right tile
+     * coordinates, inclusive. This can be used to distinguish the active
+     * game board from decorative or non-playable regions.</p>
+     *
+     * @param startX x-coordinate of the top-left playable tile
+     * @param startY y-coordinate of the top-left playable tile
+     * @param endX   x-coordinate of the bottom-right playable tile
+     * @param endY   y-coordinate of the bottom-right playable tile
+     */
+    protected void setPlayableArea(int startX, int startY, int endX, int endY) {
+        playableAreaStart = new Position(startX, startY);
+        playableAreaEnd = new Position(endX, endY);
+    }
+
+    /**
+     * Returns the top-left position of the playable area.
+     *
+     * @return the top-left playable position, or {@code null} if not set
+     */
+    public Position getPlayableAreaStart() {
+        return playableAreaStart;
+    }
+
+    /**
+     * Returns the bottom-right position of the playable area.
+     *
+     * @return the bottom-right playable position, or {@code null} if not set
+     */
+    public Position getPlayableAreaEnd() {
+        return playableAreaEnd;
+    }
+
+    /**
+     * Returns the top-left tile of the playable area.
+     *
+     * @return the starting playable tile, or {@code null} if the playable area
+     *         has not been set
+     */
+    public Tile getPlayableAreaStartTile() {
+        if (playableAreaStart == null) {
+            return null;
+        }
+        return getTileAt(playableAreaStart.getTileX(), playableAreaStart.getTileY());
+    }
+
+    /**
+     * Returns the bottom-right tile of the playable area.
+     *
+     * @return the ending playable tile, or {@code null} if the playable area
+     *         has not been set
+     */
+    public Tile getPlayableAreaEndTile() {
+        if (playableAreaEnd == null) {
+            return null;
+        }
+        return getTileAt(playableAreaEnd.getTileX(), playableAreaEnd.getTileY());
     }
 
     /**
@@ -196,7 +264,7 @@ public abstract class Level {
             throw new IllegalStateException("StartTile not set.");
         }
 
-        Player player = new Player(this, null, new InputHandler());
+        Player player = new Player(new Sprite(), startTile.getPosition(), this, new InputHandler());
         startTile.addEntity(player);
         entities.add(player);
     }
