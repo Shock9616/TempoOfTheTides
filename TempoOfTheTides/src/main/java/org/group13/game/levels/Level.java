@@ -311,7 +311,7 @@ public abstract class Level {
      * <p>This sets the level into a won state so the game
      * can trigger the victory screen.</p>
      */
-    protected void win() {
+    public void win() {
         won = true;
         System.out.println("Level complete!");
     }
@@ -322,7 +322,7 @@ public abstract class Level {
      * <p>This sets the level into a lost state so the game
      * can trigger the Game Over screen.</p>
      */
-    protected void lose() {
+    public void lose() {
         lost = true;
         System.out.println("Game Over!");
     }
