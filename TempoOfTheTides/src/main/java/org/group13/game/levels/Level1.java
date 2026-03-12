@@ -15,9 +15,10 @@ public class Level1 extends Level {
         this.musicHandler = new MusicHandler();
     }
 
-    /** Defines start/end tile locations for Level 1. */
+    /** Defines start/end tile locations and playable area for Level 1. */
     @Override
     protected void buildLayout() {
+        setPlayableArea(0, 0, width - 1, height - 1); // playable grid bounds
         setStartTile(0, 0);
         setEndTile(9, 9);
     }
