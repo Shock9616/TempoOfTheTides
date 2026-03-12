@@ -30,5 +30,5 @@ public abstract class Reward extends Entity {
     /**
      * Called when the reward is a key.
      */
-    public abstract void collect();
+    public abstract int collect();
 }

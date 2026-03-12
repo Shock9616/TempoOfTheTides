@@ -5,7 +5,7 @@ import org.group13.game.levels.Level;
 import org.group13.game.logic.Position;
 
 public class Trap extends Entity {
-    int damage;
+    private int damage;
     public Trap(Position position, Level level, Sprite sprite, int damage) {
         super(sprite, position, level);
         this.damage = damage;
@@ -26,7 +26,9 @@ public class Trap extends Entity {
     public void process(float delta) {}
 
     /**
-     * Called for I don't know.
+     * Return the damage this trap should handle.
+     *
+     * @return the damage variable.
      */
     public int dealDamage() {
         return this.damage;

@@ -5,7 +5,11 @@ import org.group13.game.levels.Level;
 import org.group13.game.logic.Position;
 
 public class BonusReward extends Reward {
-    private int lifeTime;
+    private float lifeTime;
+
+    /**
+     * Constructor
+     */
     public BonusReward(Sprite sprite, Position position, Level level, int rewardAmount, int lifeTime) {
         super(sprite, position, level, rewardAmount);
         this.lifeTime = lifeTime;
@@ -23,22 +27,21 @@ public class BonusReward extends Reward {
      * @param delta the amount of time that has passed since the last frame
      */
     @Override
-    public void process(float delta) {
-
-    }
+    public void process(float delta) { this.lifeTime -= delta;}
 
     /**
-     * Called when the reward is a key.
+     * Return the reward amount.
      */
     @Override
-    public void collect() {
-
-    }
+    public int collect() { return this.rewardAmount;}
 
     /**
-     * Called for I don't know.
+     * Access method for lifeTime.
      */
-    public void destroy(){
+    public float getLifeTime() { return this.lifeTime;}
 
-    }
+    /**
+     * Rewrite method for lifeTime.
+     */
+    public void setLifeTime(int lifeTime) { this.lifeTime = lifeTime;}
 }
