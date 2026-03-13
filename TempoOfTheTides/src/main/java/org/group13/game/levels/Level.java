@@ -1,5 +1,6 @@
 package org.group13.game.levels;
 
+import com.badlogic.gdx.graphics.g2d.Sprite;
 import org.group13.game.inputHandler.InputHandler;
 import org.group13.game.logic.MusicHandler;
 import org.group13.game.logic.Position;
@@ -8,7 +9,6 @@ import org.group13.game.logic.entities.player.Player;
 import org.group13.game.logic.tiles.EndTile;
 import org.group13.game.logic.tiles.StartTile;
 import org.group13.game.logic.tiles.Tile;
-import com.badlogic.gdx.graphics.g2d.Sprite;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,6 +20,9 @@ import java.util.List;
  * and the start/end tiles for the player.</p>
  */
 public abstract class Level {
+
+    /** The globally accessible current level instance. */
+    protected static Level instance;
 
     /** Current score for the level. */
     protected int score;
@@ -75,6 +78,24 @@ public abstract class Level {
         spawnRewards();
         spawnTraps();
         spawnBarriers();
+    }
+
+    /**
+     * Returns the current level instance.
+     *
+     * @return the current level, or {@code null} if none has been created yet
+     */
+    public static Level getCurrentLevel() {
+        return instance;
+    }
+
+    /**
+     * Changes the current level to the provided level.
+     *
+     * @param level the new current level
+     */
+    protected static void changeLevel(Level level) {
+        instance = level;
     }
 
     /** Initializes the tile grid with default tiles. */
@@ -208,8 +229,7 @@ public abstract class Level {
      * Sets the rectangular playable area for this level.
      *
      * <p>The playable area is defined by its top-left and bottom-right tile
-     * coordinates, inclusive. This can be used to distinguish the active
-     * game board from decorative or non-playable regions.</p>
+     * coordinates, inclusive.</p>
      *
      * @param startX x-coordinate of the top-left playable tile
      * @param startY y-coordinate of the top-left playable tile
@@ -307,9 +327,6 @@ public abstract class Level {
 
     /**
      * Called when the player completes the level.
-     *
-     * <p>This sets the level into a won state so the game
-     * can trigger the victory screen.</p>
      */
     public void win() {
         won = true;
@@ -318,9 +335,6 @@ public abstract class Level {
 
     /**
      * Called when the player loses the level.
-     *
-     * <p>This sets the level into a lost state so the game
-     * can trigger the Game Over screen.</p>
      */
     public void lose() {
         lost = true;
