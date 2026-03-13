@@ -9,18 +9,32 @@ import org.group13.game.logic.MusicHandler;
  */
 public class Level1 extends Level {
 
-    /** Constructs Level 1. */
-    public Level1() {
+    /**
+     * Constructs Level 1.
+     */
+    private Level1() {
         super(10, 10);
         this.musicHandler = new MusicHandler();
     }
 
-    /** Defines start/end tile locations and playable area for Level 1. */
+    /**
+     * Returns the singleton instance as Level1.
+     *
+     * @return the current Level1 instance
+     */
+    public static Level1 getInstance() {
+        if (!(instance instanceof Level1)) {
+            changeLevel(new Level1());
+        }
+        return (Level1) instance;
+    }
+
+    /** Defines start/end tile locations for Level 1. */
     @Override
     protected void buildLayout() {
-        setPlayableArea(0, 0, width - 1, height - 1); // playable grid bounds
+        setPlayableArea(0, 0, width - 1, height - 1);
         setStartTile(0, 0);
-        setEndTile(9, 9);
+        setEndTile(width - 1, height - 1);
     }
 
     @Override
