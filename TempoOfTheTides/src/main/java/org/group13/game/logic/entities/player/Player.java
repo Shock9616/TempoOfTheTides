@@ -64,6 +64,9 @@ public class Player extends Entity {
         int x = this.position.getTileX();
         int y = this.position.getTileY();
 
+        int boardWidth = this.level.getPlayableAreaEnd().getTileX() - this.level.getPlayableAreaStart().getTileX();
+        int boardHeight = this.level.getPlayableAreaEnd().getTileY() - this.level.getPlayableAreaStart().getTileY();
+
         switch (direction) {
             case UP -> {
                 if (y > 0) {
@@ -73,7 +76,7 @@ public class Player extends Entity {
                 }
             }
             case DOWN -> {
-                if (y < 16) { // TODO: Don't know size of the board
+                if (y < boardHeight) {
                     return level.getTileAt(x, y + 1);
                 } else {
                     return this.currentTile();
@@ -87,7 +90,7 @@ public class Player extends Entity {
                 }
             }
             case RIGHT -> {
-                if (x < 16) { // TODO: Don't know size of the board
+                if (x < boardWidth) {
                     return level.getTileAt(x + 1, y);
                 } else {
                     return this.currentTile();
