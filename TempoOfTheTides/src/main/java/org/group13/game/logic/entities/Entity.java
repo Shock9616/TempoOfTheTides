@@ -29,7 +29,7 @@ public abstract class Entity implements Drawable {
         this.sprite = sprite;
         this.position = position;
         this.level = level;
-        this.level.getTileAt(this.position.getTileX(), this.position.getTileY()).addEntity(this);
+        this.level.getTileAt(this.position.getX(), this.position.getY()).addEntity(this);
     }
 
     /**
@@ -50,7 +50,7 @@ public abstract class Entity implements Drawable {
      * @return a reference to the {@link Tile} the entity is currently on
      */
     public Tile currentTile() {
-        return this.level.getTileAt(this.position.getTileX(), this.position.getTileY());
+        return this.level.getTileAt(this.position.getX(), this.position.getY());
     }
 
     public Sprite getSprite() {

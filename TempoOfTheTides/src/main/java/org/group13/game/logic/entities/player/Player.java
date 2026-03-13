@@ -61,11 +61,11 @@ public class Player extends Entity {
      * @return a reference to the {@link Tile} in the provided {@link Direction}
      */
     public Tile tileInDirection(Direction direction) {
-        int x = this.position.getTileX();
-        int y = this.position.getTileY();
+        int x = this.position.getX();
+        int y = this.position.getY();
 
-        int boardWidth = this.level.getPlayableAreaEnd().getTileX() - this.level.getPlayableAreaStart().getTileX();
-        int boardHeight = this.level.getPlayableAreaEnd().getTileY() - this.level.getPlayableAreaStart().getTileY();
+        int boardWidth = this.level.getPlayableAreaEnd().getX() - this.level.getPlayableAreaStart().getX();
+        int boardHeight = this.level.getPlayableAreaEnd().getY() - this.level.getPlayableAreaStart().getY();
 
         switch (direction) {
             case UP -> {

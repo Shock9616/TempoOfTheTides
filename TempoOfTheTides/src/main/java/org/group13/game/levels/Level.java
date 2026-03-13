@@ -83,7 +83,7 @@ public abstract class Level {
 
         for (int x = 0; x < width; x++) {
             for (int y = 0; y < height; y++) {
-                grid[x][y] = new Tile(new Position(x, y, this), new Sprite());
+                grid[x][y] = new Tile(new Position(x, y), new Sprite());
             }
         }
     }
@@ -187,7 +187,7 @@ public abstract class Level {
      * @param y tile y coordinate
      */
     protected void setStartTile(int x, int y) {
-        StartTile t = new StartTile(new Position(x, y, this), new Sprite());
+        StartTile t = new StartTile(new Position(x, y), new Sprite());
         setTileAt(x, y, t);
         startTile = t;
     }
@@ -199,7 +199,7 @@ public abstract class Level {
      * @param y tile y coordinate
      */
     protected void setEndTile(int x, int y) {
-        EndTile t = new EndTile(new Position(x, y, this), new Sprite());
+        EndTile t = new EndTile(new Position(x, y), new Sprite());
         setTileAt(x, y, t);
         endTile = t;
     }
@@ -217,8 +217,8 @@ public abstract class Level {
      * @param endY   y-coordinate of the bottom-right playable tile
      */
     protected void setPlayableArea(int startX, int startY, int endX, int endY) {
-        playableAreaStart = new Position(startX, startY, this);
-        playableAreaEnd = new Position(endX, endY, this);
+        playableAreaStart = new Position(startX, startY);
+        playableAreaEnd = new Position(endX, endY);
     }
 
     /**
@@ -249,7 +249,7 @@ public abstract class Level {
         if (playableAreaStart == null) {
             return null;
         }
-        return getTileAt(playableAreaStart.getTileX(), playableAreaStart.getTileY());
+        return getTileAt(playableAreaStart.getX(), playableAreaStart.getY());
     }
 
     /**
@@ -262,7 +262,7 @@ public abstract class Level {
         if (playableAreaEnd == null) {
             return null;
         }
-        return getTileAt(playableAreaEnd.getTileX(), playableAreaEnd.getTileY());
+        return getTileAt(playableAreaEnd.getX(), playableAreaEnd.getY());
     }
 
     /**
@@ -366,6 +366,6 @@ public abstract class Level {
      * @return Manhattan distance in tiles
      */
     public int getDistance(Position a, Position b) {
-        return getDistance(a.getTileX(), a.getTileY(), b.getTileX(), b.getTileY());
+        return getDistance(a.getX(), a.getY(), b.getX(), b.getY());
     }
 }
