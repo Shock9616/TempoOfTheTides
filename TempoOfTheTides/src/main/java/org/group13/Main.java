@@ -7,7 +7,11 @@ import org.group13.game.Game;
 
 public class Main {
     public static void main(String[] args) {
-        new Lwjgl3Application(new Game(), getDefaultConfiguration());
+        createApplication();
+    }
+
+    private static Lwjgl3Application createApplication() {
+        return new Lwjgl3Application(new Game(), getDefaultConfiguration());
     }
 
     private static Lwjgl3ApplicationConfiguration getDefaultConfiguration() {

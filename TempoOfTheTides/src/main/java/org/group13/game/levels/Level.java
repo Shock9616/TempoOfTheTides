@@ -1,4 +1,262 @@
 package org.group13.game.levels;
 
-public class Level {
+import org.group13.game.inputHandler.InputHandler;
+import org.group13.game.logic.MusicHandler;
+import org.group13.game.logic.Position;
+import org.group13.game.logic.entities.Entity;
+import org.group13.game.logic.entities.player.Player;
+import org.group13.game.logic.tiles.EndTile;
+import org.group13.game.logic.tiles.StartTile;
+import org.group13.game.logic.tiles.Tile;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Base class for all levels in the game.
+ *
+ * <p>A level manages the tile grid, entities placed on the board,
+ * and the start/end tiles for the player.</p>
+ */
+public abstract class Level {
+
+    /** Current score for the level. */
+    protected int score;
+
+    /** Width of the level in tiles. */
+    protected final int width;
+
+    /** Height of the level in tiles. */
+    protected final int height;
+
+    /** 2D grid representing the tiles in the level. */
+    protected Tile[][] grid;
+
+    /** List of all entities currently in the level. */
+    protected final List<Entity> entities;
+
+    /** Music handler used by the level. */
+    protected MusicHandler musicHandler;
+
+    /** Tile where the player begins. */
+    protected StartTile startTile;
+
+    /** Tile that represents the level exit. */
+    protected EndTile endTile;
+
+    /**
+     * Constructs a new level with the specified dimensions.
+     *
+     * @param width  number of tiles horizontally
+     * @param height number of tiles vertically
+     */
+    protected Level(int width, int height) {
+        this.width = width;
+        this.height = height;
+        this.entities = new ArrayList<>();
+
+        initGrid();
+        buildLayout();
+        spawnPlayer();
+        spawnEnemies();
+        spawnRewards();
+        spawnTraps();
+        spawnBarriers();
+    }
+
+    /** Initializes the tile grid with default tiles. */
+    private void initGrid() {
+        grid = new Tile[width][height];
+
+        for (int x = 0; x < width; x++) {
+            for (int y = 0; y < height; y++) {
+                grid[x][y] = new Tile(new Position(x, y), null);
+            }
+        }
+    }
+
+    /**
+     * Defines the layout of the level.
+     *
+     * <p>Implementations should set start/end tiles and place entities.</p>
+     */
+    protected abstract void buildLayout();
+
+    /** @return the current score */
+    public int getScore() {
+        return score;
+    }
+
+    /**
+     * Returns the width of the level in tiles.
+     *
+     * @return level width
+     */
+    public int getWidth() {
+        return width;
+    }
+
+    /**
+     * Returns the height of the level in tiles.
+     *
+     * @return level height
+     */
+    public int getHeight() {
+        return height;
+    }
+
+    /** @return all entities currently in the level */
+    public Entity[] getEntities() {
+        return entities.toArray(new Entity[0]);
+    }
+
+    /** @return all tiles in the level as a flat array */
+    public Tile[] getTiles() {
+        Tile[] flat = new Tile[width * height];
+        int i = 0;
+
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                flat[i++] = grid[x][y];
+            }
+        }
+
+        return flat;
+    }
+
+    /**
+     * Returns the tile at the specified grid coordinates.
+     *
+     * @param x tile x coordinate
+     * @param y tile y coordinate
+     * @return the tile, or null if out of bounds
+     */
+    public Tile getTileAt(int x, int y) {
+        if (x < 0 || x >= width || y < 0 || y >= height) {
+            return null;
+        }
+        return grid[x][y];
+    }
+
+    /**
+     * Replaces the tile at the specified coordinates.
+     *
+     * @param x    tile x coordinate
+     * @param y    tile y coordinate
+     * @param tile tile to place
+     */
+    protected void setTileAt(int x, int y, Tile tile) {
+        grid[x][y] = tile;
+    }
+
+    /**
+     * Sets the start tile for the level.
+     *
+     * @param x tile x coordinate
+     * @param y tile y coordinate
+     */
+    protected void setStartTile(int x, int y) {
+        StartTile t = new StartTile(new Position(x, y));
+        setTileAt(x, y, t);
+        startTile = t;
+    }
+
+    /**
+     * Sets the end tile for the level.
+     *
+     * @param x tile x coordinate
+     * @param y tile y coordinate
+     */
+    protected void setEndTile(int x, int y) {
+        EndTile t = new EndTile(new Position(x, y));
+        setTileAt(x, y, t);
+        endTile = t;
+    }
+
+    /**
+     * Places an entity onto a tile and registers it in the level.
+     *
+     * @param entity entity to place
+     * @param x      tile x coordinate
+     * @param y      tile y coordinate
+     */
+    protected void placeEntity(Entity entity, int x, int y) {
+        Tile tile = getTileAt(x, y);
+        if (tile == null) {
+            return;
+        }
+
+        tile.addEntity(entity);
+        entities.add(entity);
+    }
+
+    /** Spawns the player on the start tile. */
+    protected void spawnPlayer() {
+        if (startTile == null) {
+            throw new IllegalStateException("StartTile not set.");
+        }
+
+        Player player = new Player(this, null, new InputHandler());
+        startTile.addEntity(player);
+        entities.add(player);
+    }
+
+    /** Spawns enemies for the level. Subclasses should override. */
+    protected void spawnEnemies() {}
+
+    /** Spawns rewards for the level. Subclasses should override. */
+    protected void spawnRewards() {}
+
+    /** Spawns traps for the level. Subclasses should override. */
+    protected void spawnTraps() {}
+
+    /** Spawns barriers for the level. Subclasses should override. */
+    protected void spawnBarriers() {}
+
+    /** Called when the player completes the level. */
+    protected void win() {
+        System.out.println("Level complete!");
+    }
+
+    /**
+     * Returns the tracing radius (in tiles).
+     *
+     * <p>Enemies should start tracing when distance(player, enemy) <= this value.</p>
+     *
+     * <p>Scaled by map size so different levels feel consistent.</p>
+     */
+    public int getTraceDistance() {
+        int smallerSide = Math.min(width, height);
+
+        int d = (int) Math.ceil(smallerSide / 2.5);
+
+        if (d < 3) d = 3;
+        if (d > 8) d = 8;
+
+        return d;
+    }
+
+    /**
+     * Returns the Manhattan distance between two tile coordinates.
+     *
+     * @param x1 tile x of first point
+     * @param y1 tile y of first point
+     * @param x2 tile x of second point
+     * @param y2 tile y of second point
+     * @return Manhattan distance in tiles
+     */
+    public int getDistance(int x1, int y1, int x2, int y2) {
+        return Math.abs(x1 - x2) + Math.abs(y1 - y2);
+    }
+
+    /**
+     * Returns the Manhattan distance between two Positions using their tile coordinates.
+     *
+     * @param a first position
+     * @param b second position
+     * @return Manhattan distance in tiles
+     */
+    public int getDistance(Position a, Position b) {
+        return getDistance(a.getTileX(), a.getTileY(), b.getTileX(), b.getTileY());
+    }
 }
