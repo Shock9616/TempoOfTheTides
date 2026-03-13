@@ -60,4 +60,13 @@ public abstract class Entity implements Drawable {
     public Position getPosition() {
         return this.position;
     }
+
+    /**
+     * Return a reference to the {@link Level} this entity is in
+     *
+     * @return a reference to the entity's {@link Level}
+     */
+    public Level getLevel() {
+        return this.level;
+    }
 }
