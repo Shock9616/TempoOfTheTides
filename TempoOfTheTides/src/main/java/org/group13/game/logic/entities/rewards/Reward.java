@@ -1,13 +1,20 @@
 package org.group13.game.logic.entities.rewards;
 
 import com.badlogic.gdx.graphics.g2d.Sprite;
-import org.group13.game.levels.Level;
 import org.group13.game.logic.Position;
 import org.group13.game.logic.entities.Entity;
+import org.group13.game.logic.tiles.Tile;
 
 public abstract class Reward extends Entity {
     protected int rewardAmount;
 
+    /**
+     * Construct a new entity and place it on the {@link Tile} at the provided {@link Position}.
+     *
+     * @param sprite   the {@link Sprite} to use when drawing this entity
+     * @param position the {@link Position} the new entity should be placed
+     * @param rewardAmount the amount of score this reward would give
+     */
     public Reward(Sprite sprite, Position position, int rewardAmount) {
         super(sprite, position);
         this.rewardAmount = rewardAmount;

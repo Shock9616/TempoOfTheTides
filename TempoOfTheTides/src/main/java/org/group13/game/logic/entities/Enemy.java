@@ -14,6 +14,12 @@ import java.util.Random;
 
 public class Enemy extends Entity {
 
+    /**
+     * Construct a new enemy and place it on the {@link Tile} at the provided {@link Position}.
+     *
+     * @param sprite   the {@link Sprite} to use when drawing this entity
+     * @param position the {@link Position} the new entity should be placed
+     */
     public Enemy(Sprite sprite, Position position){ super(sprite, position);}
 
     /**
@@ -348,14 +354,13 @@ public class Enemy extends Entity {
         //check movable
         if(enableDir[4] == 0) return this.currentTile();
 
-        //get distance
+        //get distance if the virtual distance is smaller or equal to the setting of trace distance
         Tile playerTile = p.currentTile();
-        //Tile firstTileInPath = null;
-        storeSearchResult result = getDistance(playerTile);
-        assert(result.firstTile != null);
+        storeSearchResult result = null;
+        if(l.getDistance(this.position, p.getPosition()) > l.getTraceDistance()) result = getDistance(playerTile);
 
         //check whether the distance reach the tracing point or not
-        if(result.distance > l.getTraceDistance()) {
+        if(result != null && result.distance > l.getTraceDistance()) {
             //if it's far away
             //random pick
             Random rand = new Random();
