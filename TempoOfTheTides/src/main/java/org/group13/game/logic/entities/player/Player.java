@@ -23,11 +23,10 @@ public class Player extends Entity {
      *
      * @param sprite       the {@link Sprite} to use when drawing the player
      * @param position     the {@link Position} to place the player at
-     * @param level        a reference to the {@link Level} the player is in
      * @param inputHandler a reference to the {@link InputHandler} to use to read player inputs
      */
-    public Player(Sprite sprite, Position position, Level level, InputHandler inputHandler) {
-        super(sprite, position, level);
+    public Player(Sprite sprite, Position position, InputHandler inputHandler) {
+        super(sprite, position);
         this.state = new IdleState();
         this.inputHandler = inputHandler;
     }
@@ -61,34 +60,35 @@ public class Player extends Entity {
      * @return a reference to the {@link Tile} in the provided {@link Direction}
      */
     public Tile tileInDirection(Direction direction) {
+        Level l = Level.getCurrentLevel();
         int x = this.position.getTileX();
         int y = this.position.getTileY();
 
         switch (direction) {
             case UP -> {
                 if (y > 0) {
-                    return level.getTileAt(x, y - 1);
+                    return l.getTileAt(x, y - 1);
                 } else {
                     return this.currentTile();
                 }
             }
             case DOWN -> {
                 if (y < 16) { // TODO: Don't know size of the board
-                    return level.getTileAt(x, y + 1);
+                    return l.getTileAt(x, y + 1);
                 } else {
                     return this.currentTile();
                 }
             }
             case LEFT -> {
                 if (x > 0) {
-                    return level.getTileAt(x - 1, y);
+                    return l.getTileAt(x - 1, y);
                 } else {
                     return this.currentTile();
                 }
             }
             case RIGHT -> {
                 if (x < 16) { // TODO: Don't know size of the board
-                    return level.getTileAt(x + 1, y);
+                    return l.getTileAt(x + 1, y);
                 } else {
                     return this.currentTile();
                 }

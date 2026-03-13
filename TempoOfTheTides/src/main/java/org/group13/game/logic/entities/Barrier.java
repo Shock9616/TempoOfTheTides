@@ -5,7 +5,7 @@ import org.group13.game.levels.Level;
 import org.group13.game.logic.Position;
 
 public class Barrier extends Entity {
-    public Barrier(Position position, Level level, Sprite sprite) { super(sprite, position, level);}
+    public Barrier(Position position, Sprite sprite) { super(sprite, position);}
 
     /**
      * Called when an entity is done being loaded into the game.

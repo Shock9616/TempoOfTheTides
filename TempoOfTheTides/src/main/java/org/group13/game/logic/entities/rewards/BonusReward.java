@@ -10,8 +10,8 @@ public class BonusReward extends Reward {
     /**
      * Constructor
      */
-    public BonusReward(Sprite sprite, Position position, Level level, int rewardAmount, int lifeTime) {
-        super(sprite, position, level, rewardAmount);
+    public BonusReward(Sprite sprite, Position position, int rewardAmount, int lifeTime) {
+        super(sprite, position, rewardAmount);
         this.lifeTime = lifeTime;
     }
 

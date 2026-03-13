@@ -5,7 +5,7 @@ import org.group13.game.levels.Level;
 import org.group13.game.logic.Position;
 
 public class RegularReward extends Reward {
-    public RegularReward(Sprite sprite, Position position, Level level, int rewardAmount) { super(sprite, position, level, rewardAmount);}
+    public RegularReward(Sprite sprite, Position position, int rewardAmount) { super(sprite, position, rewardAmount);}
 
     /**
      * Called when an entity is done being loaded into the game.

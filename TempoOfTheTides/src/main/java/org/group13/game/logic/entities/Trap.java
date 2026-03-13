@@ -6,8 +6,8 @@ import org.group13.game.logic.Position;
 
 public class Trap extends Entity {
     private int damage;
-    public Trap(Position position, Level level, Sprite sprite, int damage) {
-        super(sprite, position, level);
+    public Trap(Position position, Sprite sprite, int damage) {
+        super(sprite, position);
         this.damage = damage;
     }
 

@@ -8,8 +8,8 @@ import org.group13.game.logic.entities.Entity;
 public abstract class Reward extends Entity {
     protected int rewardAmount;
 
-    public Reward(Sprite sprite, Position position, Level level, int rewardAmount) {
-        super(sprite, position, level);
+    public Reward(Sprite sprite, Position position, int rewardAmount) {
+        super(sprite, position);
         this.rewardAmount = rewardAmount;
     }
 
