@@ -66,9 +66,6 @@ public class Renderer {
      * @param level The current Level to be rendered
      * */
     public void renderFrame(Level level){
-        System.out.println("Camera: " + camera.position.x + "," + camera.position.y);
-        System.out.println("World: " + worldWidth + "x" + worldHeight);
-
         clearScreen();
         batch.begin();
 
