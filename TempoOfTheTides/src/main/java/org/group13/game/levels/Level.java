@@ -83,7 +83,7 @@ public abstract class Level {
 
         for (int x = 0; x < width; x++) {
             for (int y = 0; y < height; y++) {
-                grid[x][y] = new Tile(new Position(x, y), new Sprite());
+                grid[x][y] = new Tile(new Position(x, y, this), new Sprite());
             }
         }
     }
@@ -187,7 +187,7 @@ public abstract class Level {
      * @param y tile y coordinate
      */
     protected void setStartTile(int x, int y) {
-        StartTile t = new StartTile(new Position(x, y), new Sprite());
+        StartTile t = new StartTile(new Position(x, y, this), new Sprite());
         setTileAt(x, y, t);
         startTile = t;
     }
@@ -199,7 +199,7 @@ public abstract class Level {
      * @param y tile y coordinate
      */
     protected void setEndTile(int x, int y) {
-        EndTile t = new EndTile(new Position(x, y), new Sprite());
+        EndTile t = new EndTile(new Position(x, y, this), new Sprite());
         setTileAt(x, y, t);
         endTile = t;
     }
@@ -217,8 +217,8 @@ public abstract class Level {
      * @param endY   y-coordinate of the bottom-right playable tile
      */
     protected void setPlayableArea(int startX, int startY, int endX, int endY) {
-        playableAreaStart = new Position(startX, startY);
-        playableAreaEnd = new Position(endX, endY);
+        playableAreaStart = new Position(startX, startY, this);
+        playableAreaEnd = new Position(endX, endY, this);
     }
 
     /**

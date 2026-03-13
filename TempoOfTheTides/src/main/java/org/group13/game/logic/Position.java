@@ -1,5 +1,6 @@
 package org.group13.game.logic;
 
+import org.group13.game.levels.Level;
 import org.group13.game.logic.tiles.Tile;
 
 /**
@@ -8,13 +9,15 @@ import org.group13.game.logic.tiles.Tile;
 public class Position {
     private double x;
     private double y;
+    private final Level level;
 
     /**
      * Construct a new position at the origin
      */
-    public Position() {
+    public Position(Level level) {
         this.x = 0;
         this.y = 0;
+        this.level = level;
     }
 
     /**
@@ -23,9 +26,10 @@ public class Position {
      * @param x the x screen coordinate
      * @param y the y screen coordinate
      */
-    public Position(double x, double y) {
+    public Position(double x, double y, Level level) {
         this.x = x;
         this.y = y;
+        this.level = level;
     }
 
     /**
@@ -36,10 +40,10 @@ public class Position {
      * @param x the x tile coordinate
      * @param y the y tile coordinate
      */
-    public Position(int x, int y) {
-        // TODO: Scale coordinates based on tile size
-        this.x = x * 64;
-        this.y = y * 64;
+    public Position(int x, int y, Level level) {
+        this.level = level;
+        this.x = (x * 64) + level.getPlayableAreaStart().getTileX();
+        this.y = (y * 64) + level.getPlayableAreaStart().getTileY();
     }
 
     /**
@@ -66,7 +70,7 @@ public class Position {
      * @return an int representing the x {@link Tile} coordinate of the position
      */
     public int getTileX() {
-        return (int) this.x / 64; // TODO: Account for tiles not starting at actual (0,0)
+        return ((int) this.x / 64) - this.level.getPlayableAreaStart().getTileX();
     }
 
     /**
@@ -75,6 +79,6 @@ public class Position {
      * @return an int representing the y {@link Tile} coordinate of the position
      */
     public int getTileY() {
-        return (int) this.y / 64; // TODO: Account for tiles not starting at actual (0,0)
+        return ((int) this.y / 64) - this.level.getPlayableAreaStart().getTileY();
     }
 }
