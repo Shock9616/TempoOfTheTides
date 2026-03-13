@@ -1,6 +1,5 @@
 package org.group13.game.renderer;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -20,12 +19,13 @@ import org.group13.game.logic.tiles.Tile;
 
 public class Renderer {
     private final OrthographicCamera camera;
-    private final Viewport viewport;
+    private final FitViewport viewport;
     private final SpriteBatch batch;
     private float worldWidth;
     private float worldHeight;
 
-    private Texture backgroundTile;
+    //changed to public for debug
+    public Texture backgroundTile;
 
     /**
      * Constructs a new Renderer with specified world dimensions.
@@ -39,16 +39,25 @@ public class Renderer {
         this.worldWidth = worldWidth;
         this.worldHeight = worldHeight;
         camera = new OrthographicCamera();
+        camera.setToOrtho(false, worldWidth, worldHeight);
         viewport = new FitViewport(worldWidth, worldHeight, camera);
         batch = new SpriteBatch();
-
-        //TODO: add real pathing to background
-        backgroundTile = new Texture(Gdx.files.internal("background tile location"));
-
+        backgroundTile = new Texture("textures/background.png");
         camera.position.set(worldWidth / 2f, worldHeight / 2f, 0);
         camera.update();
     }
 
+    public void test(SpriteBatch batch){
+        clearScreen();
+        //viewport.apply();
+        //batch.setProjectionMatrix(viewport.getCamera().combined);
+        //batch.setProjectionMatrix(camera.combined);
+        //camera.update();
+        //batch.setProjectionMatrix(camera.combined);
+
+        batch.draw(backgroundTile, 0*64, 1*64);
+
+    }
     /**
      * Renders a single frame of the game world
      *
@@ -59,16 +68,19 @@ public class Renderer {
      * @param level The current Level to be rendered
      * */
     public void renderFrame(Level level){
+        System.out.println("Camera: " + camera.position.x + "," + camera.position.y);
+        System.out.println("World: " + worldWidth + "x" + worldHeight);
+
         clearScreen();
 
-        camera.update();
-        batch.setProjectionMatrix(camera.combined);
+        //camera.update();
+        //batch.setProjectionMatrix(camera.combined);
 
         batch.begin();
 
         drawBackground(batch);
-        drawTiles(level);
-        drawEntities(level);
+        //drawTiles(level);
+        //drawEntities(level);
 
         batch.end();
     }
@@ -86,11 +98,11 @@ public class Renderer {
      * @param batch contains the SpriteBatch used to draw all textures and sprites
      * */
     private void drawBackground(SpriteBatch batch){
-            for(int x = 0; x < worldWidth; x++){
-                for(int y = 0; y < worldHeight; y++){
-                    batch.draw(backgroundTile, x, y, 1, 1);
-                }
+        for(int x = 0; x < worldWidth; x++){
+            for(int y = 0; y < worldHeight; y++){
+                batch.draw(backgroundTile, x*64, y*64);
             }
+        }
     }
 
     /**
