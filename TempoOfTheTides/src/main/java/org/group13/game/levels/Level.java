@@ -21,6 +21,9 @@ import java.util.List;
  */
 public abstract class Level {
 
+    /** Singleton instance of the current level. */
+    private static Level instance;
+
     /** Current score for the level. */
     protected int score;
 
@@ -64,6 +67,8 @@ public abstract class Level {
      * @param height number of tiles vertically
      */
     protected Level(int width, int height) {
+        instance = this;
+
         this.width = width;
         this.height = height;
         this.entities = new ArrayList<>();
@@ -75,6 +80,15 @@ public abstract class Level {
         spawnRewards();
         spawnTraps();
         spawnBarriers();
+    }
+
+    /**
+     * Returns the current active level instance.
+     *
+     * @return the singleton Level instance
+     */
+    public static Level getInstance() {
+        return instance;
     }
 
     /** Initializes the tile grid with default tiles. */
