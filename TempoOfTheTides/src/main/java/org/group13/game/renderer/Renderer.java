@@ -23,9 +23,7 @@ public class Renderer {
     private final SpriteBatch batch;
     private float worldWidth;
     private float worldHeight;
-
-    //changed to public for debug
-    public Texture backgroundTile;
+    private Texture backgroundTile;
 
     /**
      * Constructs a new Renderer with specified world dimensions.
@@ -46,7 +44,7 @@ public class Renderer {
         camera.position.set(worldWidth / 2f, worldHeight / 2f, 0);
         camera.update();
     }
-
+    //testing method, will delete once drawTiles() and drawEntities() are working
     public void test(SpriteBatch batch){
         clearScreen();
         //viewport.apply();
@@ -72,10 +70,6 @@ public class Renderer {
         System.out.println("World: " + worldWidth + "x" + worldHeight);
 
         clearScreen();
-
-        //camera.update();
-        //batch.setProjectionMatrix(camera.combined);
-
         batch.begin();
 
         drawBackground(batch);
