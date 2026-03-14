@@ -20,7 +20,7 @@ public class Enemy extends Entity {
      * @param sprite   the {@link Sprite} to use when drawing this entity
      * @param position the {@link Position} the new entity should be placed
      */
-    public Enemy(Sprite sprite, Position position){ super(sprite, position);}
+    public Enemy(Sprite sprite, Position position, Level level){ super(sprite, position, level);}
 
     /**
      * Called when an entity is done being loaded into the game.
@@ -287,7 +287,7 @@ public class Enemy extends Entity {
                 switch (dir) {
                     case Direction.RIGHT:
                         tNext = l.getTileAt(currentTile().getPosition().getX() + 1, currentTile().getPosition().getY());
-                        if(tNext != null && !containsUnmovableEntities(tNext, true))  return new storeSearchResult(length, l.getAt(this.position.getX() + 1, this.position.getY()));
+                        if(tNext != null && !containsUnmovableEntities(tNext, true))  return new storeSearchResult(length, l.getTileAt(this.position.getX() + 1, this.position.getY()));
                         break;
 
                     case Direction.LEFT:

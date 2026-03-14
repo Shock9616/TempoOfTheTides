@@ -1,6 +1,7 @@
 package org.group13.game.logic.entities.rewards;
 
 import com.badlogic.gdx.graphics.g2d.Sprite;
+import org.group13.game.levels.Level;
 import org.group13.game.logic.Position;
 import org.group13.game.logic.tiles.Tile;
 
@@ -13,7 +14,7 @@ public class RegularReward extends Reward {
      * @param position the {@link Position} the new entity should be placed
      * @param rewardAmount the amount of score this reward would give
      */
-    public RegularReward(Sprite sprite, Position position, int rewardAmount) { super(sprite, position, rewardAmount);}
+    public RegularReward(Sprite sprite, Position position, Level level, int rewardAmount) { super(sprite, position, level, rewardAmount);}
 
     /**
      * Called when an entity is done being loaded into the game.

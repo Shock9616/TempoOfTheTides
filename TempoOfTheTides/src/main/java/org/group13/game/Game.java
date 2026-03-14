@@ -47,7 +47,7 @@ public class Game implements ApplicationListener {
         screenWidth = Gdx.graphics.getWidth();
         screenHeight = Gdx.graphics.getHeight();
 
-        currentLevel = new Level1();
+        currentLevel = Level1.getInstance();
 
 
         inputHandler = new InputHandler();

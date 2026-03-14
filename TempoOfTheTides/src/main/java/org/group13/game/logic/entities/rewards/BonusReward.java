@@ -1,6 +1,7 @@
 package org.group13.game.logic.entities.rewards;
 
 import com.badlogic.gdx.graphics.g2d.Sprite;
+import org.group13.game.levels.Level;
 import org.group13.game.logic.Position;
 import org.group13.game.logic.tiles.Tile;
 
@@ -15,8 +16,8 @@ public class BonusReward extends Reward {
      * @param rewardAmount the amount of score this reward would give
      * @param lifeTime the remaining exists time of this reward
      */
-    public BonusReward(Sprite sprite, Position position, int rewardAmount, int lifeTime) {
-        super(sprite, position, rewardAmount);
+    public BonusReward(Sprite sprite, Position position, Level level, int rewardAmount, int lifeTime) {
+        super(sprite, position, level, rewardAmount);
         this.lifeTime = lifeTime;
     }
 
