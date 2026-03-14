@@ -10,6 +10,7 @@ import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.graphics.Color;
 
 import org.group13.game.levels.Level;
+import org.group13.game.logic.Position;
 import org.group13.game.logic.entities.Entity;
 import org.group13.game.logic.tiles.Tile;
 
@@ -200,10 +201,18 @@ public class Renderer {
     private void drawTiles(Level level){
         //TODO: draw all sprites of tiles
         Sprite sprite;
+        Position pos;
+        float x;
+        float y;
         Tile[] tiles = level.getTiles();
 
         for (Tile tile : tiles){
+            pos = tile.getPosition();
+            x = pos.getX();
+            y = pos.getY();
+
             sprite = tile.getSprite();
+            sprite.setPosition(x + marginLeftRight, y + marginTop);
             sprite.draw(batch);
         }
     }
