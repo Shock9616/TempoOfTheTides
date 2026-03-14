@@ -14,7 +14,13 @@ import java.util.Random;
 
 public class Enemy extends Entity {
 
-    public Enemy(Sprite sprite, Position position, Level level){ super(sprite, position, level);}
+    /**
+     * Construct a new enemy and place it on the {@link Tile} at the provided {@link Position}.
+     *
+     * @param sprite   the {@link Sprite} to use when drawing this entity
+     * @param position the {@link Position} the new entity should be placed
+     */
+    public Enemy(Sprite sprite, Position position){ super(sprite, position);}
 
     /**
      * Called when an entity is done being loaded into the game.
@@ -87,6 +93,7 @@ public class Enemy extends Entity {
      * @return          The shortest distance between enemy and player and the tile enemy move to
      */
     private storeSearchResult getDistance(Tile endTile){
+        Level l = Level.getCurrentLevel();
         //give the priority of moving direction
         Direction []searchingOrder = {null, null,  null, null};
         int x = endTile.getPosition().getX() - currentTile().getPosition().getX();
@@ -150,7 +157,7 @@ public class Enemy extends Entity {
         Deque<Tile> waitingNodes = new ArrayDeque<>();
         waitingNodes.push(endTile);
         Deque<Tile> current = new ArrayDeque<>();
-        boolean[][] checked = new boolean[this.level.getWidth()][this.level.getHeight()]; //Create the check map to improve the efficiency of checking the tiles searched or not
+        boolean[][] checked = new boolean[l.getWidth()][l.getHeight()]; //Create the check map to improve the efficiency of checking the tiles searched or not
         checked[endTile.getPosition().getX()][endTile.getPosition().getY()] = true;
         boolean found = false;
         int length = 0;
@@ -165,7 +172,7 @@ public class Enemy extends Entity {
                 for(int i = searchingOrder.length - 1; i >= 0; i--){
                     switch (searchingOrder[i]){
                         case Direction.RIGHT:
-                            tNext = this.level.getTileAt(currentTile.getPosition().getX() + 1, currentTile.getPosition().getY());
+                            tNext = l.getTileAt(currentTile.getPosition().getX() + 1, currentTile.getPosition().getY());
                             //if out of bound
                             if(tNext == null) break;
                             //if searched
@@ -187,7 +194,7 @@ public class Enemy extends Entity {
                             break;
 
                         case Direction.LEFT:
-                            tNext = this.level.getTileAt(currentTile.getPosition().getX() - 1, currentTile.getPosition().getY());
+                            tNext = l.getTileAt(currentTile.getPosition().getX() - 1, currentTile.getPosition().getY());
                             if(tNext == null) break;
                             if(checked[tNext.getPosition().getX()][tNext.getPosition().getY()]) break;
                             if(containsPlayer(tNext)){
@@ -203,7 +210,7 @@ public class Enemy extends Entity {
                             break;
 
                         case Direction.UP:
-                            tNext = this.level.getTileAt(currentTile.getPosition().getX(), currentTile.getPosition().getY() - 1);
+                            tNext =l.getTileAt(currentTile.getPosition().getX(), currentTile.getPosition().getY() - 1);
                             if(tNext == null) break;
                             if(checked[tNext.getPosition().getX()][tNext.getPosition().getY()]) break;
                             if(containsPlayer(tNext)){
@@ -220,7 +227,7 @@ public class Enemy extends Entity {
 
                         case Direction.DOWN:
                         default:
-                            tNext = this.level.getTileAt(currentTile.getPosition().getX(), currentTile.getPosition().getY() + 1);
+                            tNext = l.getTileAt(currentTile.getPosition().getX(), currentTile.getPosition().getY() + 1);
                             if(tNext == null) break;
                             if(checked[tNext.getPosition().getX()][tNext.getPosition().getY()]) break;
                             if(containsPlayer(tNext)){
@@ -253,24 +260,24 @@ public class Enemy extends Entity {
             for(Direction dir : searchingOrder) {
                 switch (dir) {
                     case Direction.RIGHT:
-                        tNext = this.level.getTileAt(currentTile().getPosition().getX() + 1, currentTile().getPosition().getY());
-                        if(tNext != null && checked[this.position.getX() + 1][this.position.getY()] && !containsUnmovableEntities(tNext, true))  return new storeSearchResult(length, this.level.getTileAt(this.position.getX() + 1, this.position.getY()));
+                        tNext =l.getTileAt(currentTile().getPosition().getX() + 1, currentTile().getPosition().getY());
+                        if(tNext != null && checked[this.position.getX() + 1][this.position.getY()] && !containsUnmovableEntities(tNext, true))  return new storeSearchResult(length, l.getTileAt(this.position.getX() + 1, this.position.getY()));
                         break;
 
                     case Direction.LEFT:
-                        tNext = this.level.getTileAt(currentTile().getPosition().getX() - 1, currentTile().getPosition().getY());
-                        if(tNext != null && checked[this.position.getX() - 1][this.position.getY()] && !containsUnmovableEntities(tNext, true)) return new storeSearchResult(length, this.level.getTileAt(this.position.getX() - 1, this.position.getY()));
+                        tNext = l.getTileAt(currentTile().getPosition().getX() - 1, currentTile().getPosition().getY());
+                        if(tNext != null && checked[this.position.getX() - 1][this.position.getY()] && !containsUnmovableEntities(tNext, true)) return new storeSearchResult(length, l.getTileAt(this.position.getX() - 1, this.position.getY()));
                         break;
 
                     case Direction.UP:
-                        tNext = this.level.getTileAt(currentTile().getPosition().getX(), currentTile().getPosition().getY() - 1);
-                        if(tNext != null && checked[this.position.getX()][this.position.getY() - 1] && !containsUnmovableEntities(tNext, true))  return new storeSearchResult(length, this.level.getTileAt(this.position.getX(), this.position.getY() - 1));
+                        tNext = l.getTileAt(currentTile().getPosition().getX(), currentTile().getPosition().getY() - 1);
+                        if(tNext != null && checked[this.position.getX()][this.position.getY() - 1] && !containsUnmovableEntities(tNext, true))  return new storeSearchResult(length, l.getTileAt(this.position.getX(), this.position.getY() - 1));
                         break;
 
                     case Direction.DOWN:
                     default:
-                        tNext = this.level.getTileAt(currentTile().getPosition().getX(), currentTile().getPosition().getY() + 1);
-                        if(tNext != null && checked[this.position.getX()][this.position.getY() + 1] && !containsUnmovableEntities(tNext, true))  return new storeSearchResult(length, this.level.getTileAt(this.position.getX(), this.position.getY() + 1));
+                        tNext = l.getTileAt(currentTile().getPosition().getX(), currentTile().getPosition().getY() + 1);
+                        if(tNext != null && checked[this.position.getX()][this.position.getY() + 1] && !containsUnmovableEntities(tNext, true))  return new storeSearchResult(length, l.getTileAt(this.position.getX(), this.position.getY() + 1));
                         break;
                 }
             }
@@ -279,24 +286,24 @@ public class Enemy extends Entity {
             for(Direction dir : searchingOrder) {
                 switch (dir) {
                     case Direction.RIGHT:
-                        tNext = this.level.getTileAt(currentTile().getPosition().getX() + 1, currentTile().getPosition().getY());
-                        if(tNext != null && !containsUnmovableEntities(tNext, true))  return new storeSearchResult(length, this.level.getTileAt(this.position.getX() + 1, this.position.getY()));
+                        tNext = l.getTileAt(currentTile().getPosition().getX() + 1, currentTile().getPosition().getY());
+                        if(tNext != null && !containsUnmovableEntities(tNext, true))  return new storeSearchResult(length, l.getAt(this.position.getX() + 1, this.position.getY()));
                         break;
 
                     case Direction.LEFT:
-                        tNext = this.level.getTileAt(currentTile().getPosition().getX() - 1, currentTile().getPosition().getY());
-                        if(tNext != null && !containsUnmovableEntities(tNext, true)) return new storeSearchResult(length, this.level.getTileAt(this.position.getX() - 1, this.position.getY()));
+                        tNext = l.getTileAt(currentTile().getPosition().getX() - 1, currentTile().getPosition().getY());
+                        if(tNext != null && !containsUnmovableEntities(tNext, true)) return new storeSearchResult(length, l.getTileAt(this.position.getX() - 1, this.position.getY()));
                         break;
 
                     case Direction.UP:
-                        tNext = this.level.getTileAt(currentTile().getPosition().getX(), currentTile().getPosition().getY() - 1);
-                        if(tNext != null && !containsUnmovableEntities(tNext, true))  return new storeSearchResult(length, this.level.getTileAt(this.position.getX(), this.position.getY() - 1));
+                        tNext = l.getTileAt(currentTile().getPosition().getX(), currentTile().getPosition().getY() - 1);
+                        if(tNext != null && !containsUnmovableEntities(tNext, true))  return new storeSearchResult(length, l.getTileAt(this.position.getX(), this.position.getY() - 1));
                         break;
 
                     case Direction.DOWN:
                     default:
-                        tNext = this.level.getTileAt(currentTile().getPosition().getX(), currentTile().getPosition().getY() + 1);
-                        if(tNext != null && !containsUnmovableEntities(tNext, true))  return new storeSearchResult(length, this.level.getTileAt(this.position.getX(), this.position.getY() + 1));
+                        tNext = l.getTileAt(currentTile().getPosition().getX(), currentTile().getPosition().getY() + 1);
+                        if(tNext != null && !containsUnmovableEntities(tNext, true))  return new storeSearchResult(length,l.getTileAt(this.position.getX(), this.position.getY() + 1));
                         break;
                 }
             }
@@ -312,7 +319,8 @@ public class Enemy extends Entity {
      */
     private Tile nextTile() {
         //compare p.position and enemy position
-        Entity []entities = this.level.getEntities();
+        Level l = Level.getCurrentLevel();
+        Entity []entities = l.getEntities();
 
         //get player
         Player p = null;
@@ -328,32 +336,31 @@ public class Enemy extends Entity {
 
         //check if the barriers, trap, or enemy on the tile
         //right tile
-        Tile tNext = this.level.getTileAt(this.position.getX() + 1, this.position.getY());
+        Tile tNext = l.getTileAt(this.position.getX() + 1, this.position.getY());
         if(tNext != null && !containsUnmovableEntities(tNext, true)) {enableDir[0] = 1; enableDir[4]++;}
 
         //up tile
-        tNext = this.level.getTileAt(this.position.getX(), this.position.getY() - 1);
+        tNext = l.getTileAt(this.position.getX(), this.position.getY() - 1);
         if(tNext != null && !containsUnmovableEntities(tNext, true)) {enableDir[1] = 1; enableDir[4]++;}
 
         //left tile
-        tNext = this.level.getTileAt(this.position.getX() - 1, this.position.getY());
+        tNext = l.getTileAt(this.position.getX() - 1, this.position.getY());
         if(tNext != null && !containsUnmovableEntities(tNext, true)) {enableDir[2] = 1; enableDir[4]++;}
 
         //down tile
-        tNext = this.level.getTileAt(this.position.getX(), this.position.getY() + 1);
+        tNext = l.getTileAt(this.position.getX(), this.position.getY() + 1);
         if(tNext != null && !containsUnmovableEntities(tNext, true)) {enableDir[3] = 1; enableDir[4]++;}
 
         //check movable
         if(enableDir[4] == 0) return this.currentTile();
 
-        //get distance
+        //get distance if the virtual distance is smaller or equal to the setting of trace distance
         Tile playerTile = p.currentTile();
-        //Tile firstTileInPath = null;
-        storeSearchResult result = getDistance(playerTile);
-        assert(result.firstTile != null);
+        storeSearchResult result = null;
+        if(l.getDistance(this.position, p.getPosition()) > l.getTraceDistance()) result = getDistance(playerTile);
 
         //check whether the distance reach the tracing point or not
-        if(result.distance > this.level.getTraceDistance()) {
+        if(result != null && result.distance > l.getTraceDistance()) {
             //if it's far away
             //random pick
             Random rand = new Random();
@@ -368,14 +375,14 @@ public class Enemy extends Entity {
 
             switch (--i) {
                 case 0:
-                    return this.level.getTileAt(this.position.getX() + 1, this.position.getY());
+                    return l.getTileAt(this.position.getX() + 1, this.position.getY());
                 case 1:
-                    return this.level.getTileAt(this.position.getX(), this.position.getY() - 1);
+                    return l.getTileAt(this.position.getX(), this.position.getY() - 1);
                 case 2:
-                    return this.level.getTileAt(this.position.getX() - 1, this.position.getY());
+                    return l.getTileAt(this.position.getX() - 1, this.position.getY());
                 case 3:
                 default:
-                    return this.level.getTileAt(this.position.getX(), this.position.getY() + 1);
+                    return l.getTileAt(this.position.getX(), this.position.getY() + 1);
             }
         }else{
             //if it's close

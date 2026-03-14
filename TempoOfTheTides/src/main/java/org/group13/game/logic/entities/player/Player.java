@@ -23,11 +23,10 @@ public class Player extends Entity {
      *
      * @param sprite       the {@link Sprite} to use when drawing the player
      * @param position     the {@link Position} to place the player at
-     * @param level        a reference to the {@link Level} the player is in
      * @param inputHandler a reference to the {@link InputHandler} to use to read player inputs
      */
-    public Player(Sprite sprite, Position position, Level level, InputHandler inputHandler) {
-        super(sprite, position, level);
+    public Player(Sprite sprite, Position position, InputHandler inputHandler) {
+        super(sprite, position);
         this.state = new IdleState();
         this.inputHandler = inputHandler;
     }
@@ -70,7 +69,7 @@ public class Player extends Entity {
         switch (direction) {
             case UP -> {
                 if (y > 0) {
-                    return level.getTileAt(x, y - 1);
+                    return l.getTileAt(x, y - 1);
                 } else {
                     return this.currentTile();
                 }
@@ -84,7 +83,7 @@ public class Player extends Entity {
             }
             case LEFT -> {
                 if (x > 0) {
-                    return level.getTileAt(x - 1, y);
+                    return l.getTileAt(x - 1, y);
                 } else {
                     return this.currentTile();
                 }
