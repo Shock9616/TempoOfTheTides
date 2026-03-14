@@ -12,6 +12,7 @@ import java.util.UUID;
  * Abstract base class for all entities in the game
  */
 public abstract class Entity implements Drawable {
+    protected final Level level;
     private final UUID id;
     private final Sprite sprite;
     protected Position position;
@@ -22,7 +23,7 @@ public abstract class Entity implements Drawable {
      * @param sprite   the {@link Sprite} to use when drawing this entity
      * @param position the {@link Position} the new entity should be placed
      */
-    public Entity(Sprite sprite, Position position) {
+    public Entity(Sprite sprite, Position position, Level level) {
         this.id = UUID.randomUUID();
         this.sprite = sprite;
         this.position = position;
