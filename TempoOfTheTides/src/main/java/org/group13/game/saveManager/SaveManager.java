@@ -12,7 +12,8 @@ public class SaveManager {
     Save save;
 
     /**
-     * Constructs a new SaveManager with a save file
+     * Constructs a new SaveManager with a default {@link Save}
+     * and a path {@link File}
      * */
     public SaveManager(){
         save = new Save();
@@ -20,10 +21,10 @@ public class SaveManager {
     }
 
     /**
-     * reads a save.csv file and returns results as {@link Save} object
+     * reads save.csv file and returns results as {@link Save} object
      * if unable to open, creates a new save.csv with default attributes
      * */
-    public Save readSave(Save save){
+    public Save readSave(){
         if (!saveFile.exists()){
             System.out.println("saveFile not found: "
                     + this.save.getHighScore() + ", "
