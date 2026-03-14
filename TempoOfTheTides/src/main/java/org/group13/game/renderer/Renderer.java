@@ -9,6 +9,7 @@ import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.graphics.Color;
 
+import org.group13.game.Drawable;
 import org.group13.game.levels.Level;
 import org.group13.game.logic.Position;
 import org.group13.game.logic.entities.Entity;
@@ -135,7 +136,7 @@ public class Renderer {
         //drawSingle(1.5f,2f);
         //drawSingle(11,11);
 
-        drawBackground(batch);
+        drawBackground();
         //test(batch); //draws tiles
         //drawTiles(level);
         //drawEntities(level);
@@ -178,9 +179,8 @@ public class Renderer {
      * draws background of game world without overlapping with playable area,
      * allowing for more optimized performance.
      *
-     * @param batch contains the SpriteBatch used to draw all textures and sprites
      * */
-    private void drawBackground(SpriteBatch batch){
+    private void drawBackground(){
         for(int x = 0; x < worldWidth; x++){
             for(int y = 0; y < worldHeight; y++){
                 if(x == 0 || x == worldWidth-1 || y == 0 || y == 1 ||
@@ -224,13 +224,23 @@ public class Renderer {
     private void drawEntities(Level level){
         //TODO: draw all sprites of entities
         Sprite sprite;
+        Position pos;
+        float x;
+        float y;
         Entity[] entities = level.getEntities();
 
-        for (Entity entity : entities) {
+        for (Entity entity : entities){
+            pos = entity.getPosition();
+            x = pos.getX();
+            y = pos.getY();
+
             sprite = entity.getSprite();
+            sprite.setPosition(x + marginLeftRight, y + marginTop);
             sprite.draw(batch);
         }
     }
+    
+
     /**
      * Resizes the viewport
      *
