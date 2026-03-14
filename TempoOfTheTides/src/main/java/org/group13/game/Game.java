@@ -6,18 +6,25 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import org.group13.game.inputHandler.InputHandler;
 import org.group13.game.levels.Level;
+import org.group13.game.levels.Level1;
 import org.group13.game.logic.entities.player.Player;
 import org.group13.game.renderer.Renderer;
 import org.group13.game.saveManager.Save;
 import org.group13.game.saveManager.SaveManager;
 
 
-
+/**
+ * Main game class responsible for managing the application lifecycle
+ *
+ * <p>Implements {@link ApplicationListener} to coordinate between draw calls,
+ * logic processes and save file management and initializes primary game objects. </p>
+ * */
 public class Game implements ApplicationListener {
     private float screenWidth;
     private float screenHeight;
 
     private Level currentLevel;
+
     private Level[] levels;
     private InputHandler inputHandler;
     private Renderer renderer;
@@ -27,29 +34,63 @@ public class Game implements ApplicationListener {
 
     private SpriteBatch batch;
 
+    /**
+     * Initializes the core objects and variables.
+     *
+     * <p>This method is called once when the application is created. It retrieves
+     * the current screen dimensions initializes key components of the application
+     * such as {@link InputHandler} for input processing and the {@link Renderer}
+     * for rendering game elements.</p>
+     * */
     @Override
     public void create() {
         screenWidth = Gdx.graphics.getWidth();
         screenHeight = Gdx.graphics.getHeight();
-        System.out.println(screenWidth);
+
+        currentLevel = new Level1();
+
 
         inputHandler = new InputHandler();
-        renderer = new Renderer(screenWidth/64, screenHeight/64);
+        renderer = new Renderer(15, 10);
         //save = saveManager.readSave(save);
         batch = new SpriteBatch();
 
+
+
+
     }
 
+    /**
+     * Called when the application window is resized.
+     *
+     * @param x the new width of the window in pixels
+     * @param y the new height of the window in pixels
+     *  */
     @Override
-    public void resize(int i, int i1) {
-
+    public void resize(int x, int y) {
+        renderer.resize(x,y);
     }
 
+    /**
+     * Updates and processes all actions and events for the current frame.
+     *
+     * <p>This method is called once per frame by the game loop and is responsible
+     * for coordinating the logic and rendering of the frame.</p>
+     */
     @Override
     public void render() {
+        draw();
+    }
+    /**
+     * Renders all drawable elements to the screen.
+     *
+     * <p>This method begins a {@link SpriteBatch}, using the {@link Renderer}
+     * for drawing all drawables, and then ends the batch to submit the draw calls
+     * to the GPU.</p>
+     */
+    private void draw(){
         batch.begin();
         renderer.renderFrame(currentLevel);
-        //renderer.test(batch);
         batch.end();
     }
 
