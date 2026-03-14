@@ -49,10 +49,14 @@ public class Game implements ApplicationListener {
 
         currentLevel = Level1.getInstance();
 
-
         inputHandler = new InputHandler();
         renderer = new Renderer(15, 10);
-        //save = saveManager.readSave(save);
+
+        saveManager = new SaveManager();
+        save = saveManager.readSave();
+        //note: to change hi-score, level lock, use save.set___()
+        //only use saveManager.writeSave(save) to write to save.csv
+
         batch = new SpriteBatch();
 
 

@@ -29,14 +29,14 @@ public class Save {
      * Checks if level 2 is locked.
      * @return true if level 2 is locked, false otherwise
      */
-    public boolean Level2isLocked(){
+    public boolean getLevel2(){
         return level2Locked;
     }
     /**
      * Checks if level 3 is locked.
      * @return true if level 3 is locked, false otherwise
      */
-    public boolean Level3isLocked(){
+    public boolean getLevel3(){
         return level3Locked;
     }
     /**
