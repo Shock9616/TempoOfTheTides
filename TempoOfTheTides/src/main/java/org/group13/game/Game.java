@@ -53,7 +53,9 @@ public class Game implements ApplicationListener {
         renderer = new Renderer(15, 10);
 
         saveManager = new SaveManager();
-        save = saveManager.readSave(save);
+        save = saveManager.readSave();
+        //note: to change hi-score, level lock, use save.set___()
+        //only use saveManager.writeSave(save) to write to save.csv
 
         batch = new SpriteBatch();
 
