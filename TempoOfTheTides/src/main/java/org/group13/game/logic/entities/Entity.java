@@ -26,7 +26,8 @@ public abstract class Entity implements Drawable {
         this.id = UUID.randomUUID();
         this.sprite = sprite;
         this.position = position;
-        // TODO: Add entity to tile at position
+        this.level = level;
+        this.level.getTileAt(this.position.getX(), this.position.getY()).addEntity(this);
     }
 
     /**
@@ -47,7 +48,7 @@ public abstract class Entity implements Drawable {
      * @return a reference to the {@link Tile} the entity is currently on
      */
     public Tile currentTile() {
-        return new Tile(this.getPosition(), new Sprite()); // TODO: Actually get tile based on the position
+        return this.level.getTileAt(this.position.getX(), this.position.getY());
     }
 
     public Sprite getSprite() {
@@ -56,5 +57,14 @@ public abstract class Entity implements Drawable {
 
     public Position getPosition() {
         return this.position;
+    }
+
+    /**
+     * Return a reference to the {@link Level} this entity is in
+     *
+     * @return a reference to the entity's {@link Level}
+     */
+    public Level getLevel() {
+        return this.level;
     }
 }

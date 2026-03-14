@@ -18,6 +18,6 @@ public class CaptureState extends PlayerState {
 
     @Override
     public void process(Player player, float delta) {
-
+        player.getLevel().lose();
     }
 }

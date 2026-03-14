@@ -1,16 +1,17 @@
 package org.group13.game.logic;
 
+import org.group13.game.logic.entities.Entity;
 import org.group13.game.logic.tiles.Tile;
 
 /**
- * Represents the position of an object in space, both as a screen coordinate and as a {@link Tile} index.
+ * Represents the coordinates of an {@link Entity} or {@link Tile}.
  */
 public class Position {
-    private double x;
-    private double y;
+    private int x;
+    private int y;
 
     /**
-     * Construct a new position at the origin
+     * Construct a new position at the origin.
      */
     public Position() {
         this.x = 0;
@@ -18,63 +19,49 @@ public class Position {
     }
 
     /**
-     * Construct a new position with the given screen coordinates
+     * Construct a new position with the given coordinates.
      *
-     * @param x the x screen coordinate
-     * @param y the y screen coordinate
+     * @param x the x coordinate
+     * @param y the y coordinate
      */
-    public Position(double x, double y) {
+    public Position(int x, int y) {
         this.x = x;
         this.y = y;
     }
 
     /**
-     * Construct a new position with the given tile coordinates
+     * Get the x coordinate of the position.
      *
-     * <p>Scales the provided coordinates to convert from tile coordinates to screen coordinates</p>
-     *
-     * @param x the x tile coordinate
-     * @param y the y tile coordinate
+     * @return an int for the x coordinate of the position
      */
-    public Position(int x, int y) {
-        // TODO: Scale coordinates based on tile size
-        this.x = x * 64;
-        this.y = y * 64;
-    }
-
-    /**
-     * Get the x value of the position as a screen coordinate.
-     *
-     * @return the raw value of the x parameter
-     */
-    public double getCoordX() {
+    public int getX() {
         return this.x;
     }
 
     /**
-     * Get the y value of the position as a screen coordinate.
+     * Set a new x coordinate for this position.
      *
-     * @return the raw value of the y parameter
+     * @param x the new x coordinate to use
      */
-    public double getCoordY() {
+    public void setX(int x) {
+        this.x = x;
+    }
+
+    /**
+     * Get the y coordinate of the position.
+     *
+     * @return an int for the y coordinate of the position
+     */
+    public int getY() {
         return this.y;
     }
 
     /**
-     * Get the x {@link Tile} coordinate (index) of the position.
+     * Set a new y coordinate for this position.
      *
-     * @return an int representing the x {@link Tile} coordinate of the position
+     * @param y the new y coordinate to use
      */
-    public int getTileX() {
-        return (int) this.x / 64; // TODO: Account for tiles not starting at actual (0,0)
-    }
-
-    /**
-     * Get the y {@link Tile} coordinate (index) of the position.
-     *
-     * @return an int representing the y {@link Tile} coordinate of the position
-     */
-    public int getTileY() {
-        return (int) this.y / 64; // TODO: Account for tiles not starting at actual (0,0)
+    public void setY(int y) {
+        this.y = y;
     }
 }

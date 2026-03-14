@@ -60,9 +60,11 @@ public class Player extends Entity {
      * @return a reference to the {@link Tile} in the provided {@link Direction}
      */
     public Tile tileInDirection(Direction direction) {
-        Level l = Level.getCurrentLevel();
-        int x = this.position.getTileX();
-        int y = this.position.getTileY();
+        int x = this.position.getX();
+        int y = this.position.getY();
+
+        int boardWidth = this.level.getPlayableAreaEnd().getX() - this.level.getPlayableAreaStart().getX();
+        int boardHeight = this.level.getPlayableAreaEnd().getY() - this.level.getPlayableAreaStart().getY();
 
         switch (direction) {
             case UP -> {
@@ -73,8 +75,8 @@ public class Player extends Entity {
                 }
             }
             case DOWN -> {
-                if (y < 16) { // TODO: Don't know size of the board
-                    return l.getTileAt(x, y + 1);
+                if (y < boardHeight) {
+                    return level.getTileAt(x, y + 1);
                 } else {
                     return this.currentTile();
                 }
@@ -87,8 +89,8 @@ public class Player extends Entity {
                 }
             }
             case RIGHT -> {
-                if (x < 16) { // TODO: Don't know size of the board
-                    return l.getTileAt(x + 1, y);
+                if (x < boardWidth) {
+                    return level.getTileAt(x + 1, y);
                 } else {
                     return this.currentTile();
                 }

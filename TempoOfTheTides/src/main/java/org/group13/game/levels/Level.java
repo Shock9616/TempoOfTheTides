@@ -269,7 +269,7 @@ public abstract class Level {
         if (playableAreaStart == null) {
             return null;
         }
-        return getTileAt(playableAreaStart.getTileX(), playableAreaStart.getTileY());
+        return getTileAt(playableAreaStart.getX(), playableAreaStart.getY());
     }
 
     /**
@@ -282,7 +282,7 @@ public abstract class Level {
         if (playableAreaEnd == null) {
             return null;
         }
-        return getTileAt(playableAreaEnd.getTileX(), playableAreaEnd.getTileY());
+        return getTileAt(playableAreaEnd.getX(), playableAreaEnd.getY());
     }
 
     /**
@@ -380,6 +380,6 @@ public abstract class Level {
      * @return Manhattan distance in tiles
      */
     public int getDistance(Position a, Position b) {
-        return getDistance(a.getTileX(), a.getTileY(), b.getTileX(), b.getTileY());
+        return getDistance(a.getX(), a.getY(), b.getX(), b.getY());
     }
 }
