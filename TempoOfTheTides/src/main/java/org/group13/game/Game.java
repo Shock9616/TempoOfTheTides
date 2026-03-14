@@ -49,10 +49,12 @@ public class Game implements ApplicationListener {
 
         currentLevel = new Level1();
 
-
         inputHandler = new InputHandler();
         renderer = new Renderer(15, 10);
-        //save = saveManager.readSave(save);
+
+        saveManager = new SaveManager();
+        save = saveManager.readSave(save);
+
         batch = new SpriteBatch();
 
 
