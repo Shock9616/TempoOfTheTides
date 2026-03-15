@@ -360,7 +360,7 @@ public class Enemy extends Entity {
         if(l.getDistance(this.position, p.getPosition()) > l.getTraceDistance()) result = getDistance(playerTile);
 
         //check whether the distance reach the tracing point or not
-        if(result != null && result.distance > l.getTraceDistance()) {
+        if(result == null || result.distance > l.getTraceDistance()) {
             //if it's far away
             //random pick
             Random rand = new Random();
