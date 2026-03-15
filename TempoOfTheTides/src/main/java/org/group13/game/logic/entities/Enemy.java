@@ -368,7 +368,7 @@ public class Enemy extends Entity {
             int count = 0, i = 0;
 
             //get the exact direction
-            while (i < 4 && count < dir) {
+            while (i < 4 && count <= dir) {
                 if (enableDir[i] == 1) count++;
                 i++;
             }
