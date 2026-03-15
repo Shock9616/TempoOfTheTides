@@ -1,27 +1,26 @@
 package org.group13.game.levels;
 
+import com.badlogic.gdx.graphics.g2d.Sprite;
 import org.group13.game.logic.MusicHandler;
+import org.group13.game.logic.Position;
+import org.group13.game.logic.entities.Barrier;
+import org.group13.game.logic.entities.Enemy;
+import org.group13.game.logic.entities.Trap;
+import org.group13.game.logic.entities.rewards.BonusReward;
+import org.group13.game.logic.entities.rewards.RegularReward;
 
 /**
  * Level 1.
  *
- * <p>Sets up the grid size and places the start/end tiles.</p>
+ * <p>Basic level with enemies, traps, barriers, and rewards.</p>
  */
 public class Level1 extends Level {
 
-    /**
-     * Constructs Level 1.
-     */
     private Level1() {
         super(10, 10);
         this.musicHandler = new MusicHandler();
     }
 
-    /**
-     * Returns the singleton instance as Level1.
-     *
-     * @return the current Level1 instance
-     */
     public static Level1 getInstance() {
         if (!(instance instanceof Level1)) {
             changeLevel(new Level1());
@@ -29,7 +28,6 @@ public class Level1 extends Level {
         return (Level1) instance;
     }
 
-    /** Defines start/end tile locations for Level 1. */
     @Override
     protected void buildLayout() {
         setPlayableArea(0, 0, width - 1, height - 1);
@@ -39,21 +37,106 @@ public class Level1 extends Level {
 
     @Override
     protected void spawnEnemies() {
-        // TODO: Add enemy placements once Enemy extends Entity
+        // Enemy positions
+        placeEnemy(2, 3);
+        placeEnemy(8, 3);
+        placeEnemy(6, 5);
     }
 
     @Override
     protected void spawnRewards() {
-        // TODO: Add reward placements once Reward extends Entity
+        // Regular rewards
+        placeRegularReward(4, 5, 10);
+        placeRegularReward(8, 1, 10);
+
+        // Bonus reward
+        placeBonusReward(6, 2, 25, 10);
     }
 
     @Override
     protected void spawnTraps() {
-        // TODO: Add trap placements once Trap extends Entity
+        // Trap positions
+        placeTrap(2, 7, 1);
+        placeTrap(5, 5, 1);
     }
 
     @Override
     protected void spawnBarriers() {
-        // TODO: Add barrier placements once Barrier extends Entity
+        // Row 0
+        placeBarrier(3, 0);
+        placeBarrier(4, 0);
+        placeBarrier(7, 0);
+        placeBarrier(8, 0);
+
+        // Row 1
+        placeBarrier(3, 1);
+        placeBarrier(7, 1);
+
+        // Row 2
+        placeBarrier(1, 2);
+        placeBarrier(2, 2);
+        placeBarrier(3, 2);
+        placeBarrier(5, 2);
+        placeBarrier(7, 2);
+        placeBarrier(8, 2);
+
+        // Row 3
+        placeBarrier(1, 3);
+        placeBarrier(5, 3);
+        placeBarrier(7, 3);
+
+        // Row 4
+        placeBarrier(3, 4);
+        placeBarrier(5, 4);
+        placeBarrier(7, 4);
+
+        // Row 5
+        placeBarrier(1, 5);
+        placeBarrier(7, 5);
+
+        // Row 6
+        placeBarrier(1, 6);
+        placeBarrier(3, 6);
+        placeBarrier(4, 6);
+        placeBarrier(5, 6);
+        placeBarrier(6, 6);
+        placeBarrier(7, 6);
+        placeBarrier(8, 6);
+
+        // Row 7
+        placeBarrier(3, 7);
+        placeBarrier(7, 7);
+
+        // Row 8
+        placeBarrier(3, 8);
+        placeBarrier(4, 8);
+        placeBarrier(7, 8);
+        placeBarrier(8, 8);
+
+        // Row 9
+        placeBarrier(1, 9);
+        placeBarrier(2, 9);
+        placeBarrier(5, 9);
+        placeBarrier(6, 9);
+    }
+
+    private void placeEnemy(int x, int y) {
+        placeEntity(new Enemy(new Sprite(), new Position(x, y), this), x, y);
+    }
+
+    private void placeTrap(int x, int y, int damage) {
+        placeEntity(new Trap(new Position(x, y), new Sprite(), this, damage), x, y);
+    }
+
+    private void placeBarrier(int x, int y) {
+        placeEntity(new Barrier(new Position(x, y), new Sprite(), this), x, y);
+    }
+
+    private void placeRegularReward(int x, int y, int amount) {
+        placeEntity(new RegularReward(new Sprite(), new Position(x, y), this, amount), x, y);
+    }
+
+    private void placeBonusReward(int x, int y, int amount, int lifeTime) {
+        placeEntity(new BonusReward(new Sprite(), new Position(x, y), this, amount, lifeTime), x, y);
     }
 }
