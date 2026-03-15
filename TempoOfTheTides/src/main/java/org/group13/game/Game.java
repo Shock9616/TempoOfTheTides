@@ -3,14 +3,20 @@ package org.group13.game;
 
 import com.badlogic.gdx.ApplicationListener;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import org.group13.game.inputHandler.InputHandler;
 import org.group13.game.levels.Level;
 import org.group13.game.levels.Level1;
+import org.group13.game.logic.Position;
+import org.group13.game.logic.entities.Enemy;
+import org.group13.game.logic.entities.Entity;
 import org.group13.game.logic.entities.player.Player;
 import org.group13.game.renderer.Renderer;
 import org.group13.game.saveManager.Save;
 import org.group13.game.saveManager.SaveManager;
+
+import java.util.ArrayList;
 
 
 /**
@@ -28,6 +34,9 @@ public class Game implements ApplicationListener {
     private Level[] levels;
     private InputHandler inputHandler;
     private Renderer renderer;
+
+    private Player player;
+    private ArrayList<Entity> enemies;
 
     private Save save;
     private SaveManager saveManager;
@@ -52,16 +61,29 @@ public class Game implements ApplicationListener {
         inputHandler = new InputHandler();
         renderer = new Renderer(15, 10);
 
+        player = null;
+        enemies = new ArrayList<>();
+
+        for (Entity e : currentLevel.getEntities()){
+            if (e instanceof Player){
+                player = (Player) e;
+                System.out.println("Player found");
+                break;
+            }
+            else if (e instanceof Enemy){
+                enemies.add(e);
+
+            }
+        }
+        //player = new Player(new Sprite(), new Position(0,0), currentLevel, inputHandler);
+
+
         saveManager = new SaveManager();
         save = saveManager.readSave();
         //note: to change hi-score, level lock, use save.set___()
         //only use saveManager.writeSave(save) to write to save.csv
 
         batch = new SpriteBatch();
-
-
-
-
     }
 
     /**
@@ -83,7 +105,9 @@ public class Game implements ApplicationListener {
      */
     @Override
     public void render() {
+        logic();
         draw();
+
     }
     /**
      * Renders all drawable elements to the screen.
@@ -96,6 +120,17 @@ public class Game implements ApplicationListener {
         batch.begin();
         renderer.renderFrame(currentLevel);
         batch.end();
+    }
+
+    /**
+     * Calculates all logic for player movement and enemy movements
+     * */
+    private void logic(){
+        float delta = Gdx.graphics.getDeltaTime();
+        player.process(delta);
+        for(Entity e : enemies){
+            e.process(delta);
+        }
     }
 
     @Override
