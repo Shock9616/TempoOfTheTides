@@ -73,11 +73,11 @@ public abstract class Level {
 
         initGrid();
         buildLayout();
-        spawnPlayer();
-        spawnEnemies();
-        spawnRewards();
         spawnTraps();
         spawnBarriers();
+        spawnRewards();
+        spawnPlayer();
+        spawnEnemies();
     }
 
     /**

@@ -9,10 +9,17 @@ import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.graphics.Color;
 
-import org.group13.game.Drawable;
 import org.group13.game.levels.Level;
 import org.group13.game.logic.Position;
+import org.group13.game.logic.entities.Barrier;
+import org.group13.game.logic.entities.Enemy;
 import org.group13.game.logic.entities.Entity;
+import org.group13.game.logic.entities.Trap;
+import org.group13.game.logic.entities.player.Player;
+import org.group13.game.logic.entities.rewards.BonusReward;
+import org.group13.game.logic.entities.rewards.RegularReward;
+import org.group13.game.logic.tiles.EndTile;
+import org.group13.game.logic.tiles.StartTile;
 import org.group13.game.logic.tiles.Tile;
 
 /**
@@ -34,8 +41,39 @@ public class Renderer {
     private float worldWidth;
     private float worldHeight;
 
-    private Texture backgroundTile;
-    private Sprite backgroundSprite;
+    private Texture background;
+    private Sprite spriteBackground;
+
+    private Texture barrier;
+    private Sprite spriteBarrier;
+
+    private Texture bonusReward;
+    private Sprite spriteBonusReward;
+
+    private Texture endtile;
+    private Sprite spriteEndtile;
+
+    private Texture floor;
+    private Sprite spriteFloor;
+
+    private Texture greenbarrier;
+    private Sprite spriteGreenbarrier;
+
+    private Texture pirate;
+    private Sprite spritePirate;
+
+    private Texture reward;
+    private Sprite spriteReward;
+
+    private Texture robber;
+    private Sprite spriteRobber;
+
+    private Texture starttile;
+    private Sprite spriteStarttile;
+
+    private Texture trap;
+    private Sprite spriteTrap;
+
 
     /**
      * Constructs a new Renderer with specified world dimensions.
@@ -60,8 +98,39 @@ public class Renderer {
         camera.update();
 
         batch = new SpriteBatch();
-        backgroundTile = new Texture("textures/background.png");
-        backgroundSprite = new Sprite(backgroundTile);
+
+        background = new Texture("textures/background.png");
+        spriteBackground = new Sprite(background);
+
+        barrier = new Texture("textures/barrier.png");
+        spriteBarrier = new Sprite(barrier);
+
+        bonusReward = new Texture("textures/bonus reward.png");
+        spriteBonusReward = new Sprite(bonusReward);
+
+        endtile = new Texture("textures/endtile.png");
+        spriteEndtile = new Sprite(endtile);
+
+        floor = new Texture("textures/floor.png");
+        spriteFloor = new Sprite(floor);
+
+        greenbarrier = new Texture("textures/greenbarrier.png");
+        spriteGreenbarrier = new Sprite(greenbarrier);
+
+        pirate = new Texture("textures/pirate.png");
+        spritePirate = new Sprite(pirate);
+
+        reward = new Texture("textures/reward.png");
+        spriteReward = new Sprite(reward);
+
+        robber = new Texture("textures/robber.png");
+        spriteRobber = new Sprite(robber);
+
+        starttile = new Texture("textures/starttile.png");
+        spriteStarttile = new Sprite(starttile);
+
+        trap = new Texture("textures/trap.png");
+        spriteTrap = new Sprite(trap);
     }
     //testing method, will delete once drawTiles() and drawEntities() are working
     public void test(SpriteBatch batch){
@@ -92,9 +161,9 @@ public class Renderer {
 
     }
     public void drawSingle(float x, float y){
-        backgroundSprite.setSize(1,1);
-        backgroundSprite.setPosition(x, y);
-        backgroundSprite.draw(batch);
+        spriteBackground.setSize(1,1);
+        spriteBackground.setPosition(x, y);
+        spriteBackground.draw(batch);
         System.out.println("---- Drawing sprite at: (" + x + ", " + y + ")");
 
     }
@@ -138,8 +207,8 @@ public class Renderer {
 
         drawBackground();
         //test(batch); //draws tiles
-        //drawTiles(level);
-        //drawEntities(level);
+        drawTiles(level);
+        drawEntities(level);
 
         batch.end();
     }
@@ -181,16 +250,45 @@ public class Renderer {
      *
      * */
     private void drawBackground(){
-        for(int x = 0; x < worldWidth; x++){
+        for (int x = 0; x < worldWidth; x++) {
+            // Top edge
+            spriteBackground.setSize(1, 1);
+            spriteBackground.setPosition(x, 0);
+            spriteBackground.draw(batch);
+
+            spriteBackground.setPosition(x, 1);
+            spriteBackground.draw(batch);
+
+            // Bottom edge
+            spriteBackground.setPosition(x, worldHeight - 2);
+            spriteBackground.draw(batch);
+
+            spriteBackground.setPosition(x, worldHeight - 1);
+            spriteBackground.draw(batch);
+        }
+
+        for (int y = 2; y < worldHeight - 2; y++) {
+            spriteBackground.setSize(1, 1);
+
+            // Left edge
+            spriteBackground.setPosition(0, y);
+            spriteBackground.draw(batch);
+
+            // Right edge
+            spriteBackground.setPosition(worldWidth - 1, y);
+            spriteBackground.draw(batch);
+        }
+
+        /*for(int x = 0; x < worldWidth; x++){
             for(int y = 0; y < worldHeight; y++){
                 if(x == 0 || x == worldWidth-1 || y == 0 || y == 1 ||
                         y == worldHeight-1 || y == worldHeight - 2){
-                    backgroundSprite.setSize(1,1);
-                    backgroundSprite.setPosition(x, y);
-                    backgroundSprite.draw(batch);
+                    spriteBackground.setSize(1,1);
+                    spriteBackground.setPosition(x, y);
+                    spriteBackground.draw(batch);
                 }
             }
-        }
+        } */
     }
 
     /**
@@ -199,9 +297,9 @@ public class Renderer {
      * @param level contains tile data to be rendered
      * */
     private void drawTiles(Level level){
-        //TODO: draw all sprites of tiles
-        Sprite sprite;
         Position pos;
+        Sprite sprite;
+
         float x;
         float y;
         Tile[] tiles = level.getTiles();
@@ -211,7 +309,18 @@ public class Renderer {
             x = pos.getX();
             y = pos.getY();
 
-            sprite = tile.getSprite();
+            switch(tile){
+                case StartTile st -> {
+                    sprite = spriteStarttile;
+                }
+                case EndTile et -> {
+                    sprite = spriteEndtile;
+                }
+                default -> {
+                    sprite = spriteFloor;
+                }
+            }
+            sprite.setSize(1,1);
             sprite.setPosition(x + marginLeftRight, y + marginTop);
             sprite.draw(batch);
         }
@@ -222,9 +331,9 @@ public class Renderer {
      * @param level contains tile data to be rendered
      * */
     private void drawEntities(Level level){
-        //TODO: draw all sprites of entities
-        Sprite sprite;
         Position pos;
+        Sprite sprite;
+
         float x;
         float y;
         Entity[] entities = level.getEntities();
@@ -233,13 +342,36 @@ public class Renderer {
             pos = entity.getPosition();
             x = pos.getX();
             y = pos.getY();
+            switch(entity){
+                case Barrier b -> {
+                    sprite = spriteBarrier;
+                }
+                case Enemy e -> {
+                    sprite = spritePirate;
+                }
+                case Trap t -> {
+                    sprite = spriteTrap;
+                }
+                case BonusReward br -> {
+                    sprite = spriteBonusReward;
+                }
+                case RegularReward rr -> {
+                    sprite = spriteReward;
+                }
+                case Player p -> {
+                    sprite = spriteRobber;
+                }
+                default -> {
+                    sprite = spriteFloor;
+                }
 
-            sprite = entity.getSprite();
+            }
+            sprite.setSize(1,1);
             sprite.setPosition(x + marginLeftRight, y + marginTop);
             sprite.draw(batch);
         }
     }
-    
+
 
     /**
      * Resizes the viewport
@@ -260,6 +392,6 @@ public class Renderer {
      * */
     public void dispose(){
         batch.dispose();
-        backgroundTile.dispose();
+        background.dispose();
     }
 }
