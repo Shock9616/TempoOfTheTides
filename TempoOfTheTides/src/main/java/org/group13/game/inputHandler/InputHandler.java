@@ -7,7 +7,11 @@ import org.group13.game.Direction;
 import java.util.ArrayList;
 
 public class InputHandler {
+    float moveCooldown = 0.15f; // seconds between moves
+    float moveTimer = 0f;
+
     public InputHandler(){
+
     }
 
     /**
@@ -15,22 +19,34 @@ public class InputHandler {
      * @return Direction
      * */
     public Direction getInputDirection(){
-        if (Gdx.input.isKeyJustPressed(Input.Keys.W) ||
-            Gdx.input.isKeyJustPressed(Input.Keys.UP))
-            return Direction.UP;
+        float delta = Gdx.graphics.getDeltaTime();
 
-        else if (Gdx.input.isKeyJustPressed(Input.Keys.A) ||
-                 Gdx.input.isKeyJustPressed(Input.Keys.LEFT))
-            return Direction.LEFT;
+        moveTimer -= delta;
 
-        else if (Gdx.input.isKeyJustPressed(Input.Keys.S) ||
-                 Gdx.input.isKeyJustPressed(Input.Keys.DOWN))
-            return Direction.DOWN;
+        if (moveTimer <= 0) {
+            if (Gdx.input.isKeyPressed(Input.Keys.W) ||
+                    Gdx.input.isKeyPressed(Input.Keys.UP)) {
+                moveTimer = moveCooldown;
+                return Direction.UP;
+            }
+            else if (Gdx.input.isKeyPressed(Input.Keys.S) ||
+                    Gdx.input.isKeyPressed(Input.Keys.DOWN)) {
+                moveTimer = moveCooldown;
+                return Direction.DOWN;
+            }
+            else if (Gdx.input.isKeyPressed(Input.Keys.A) ||
+                    Gdx.input.isKeyPressed(Input.Keys.LEFT)) {
+                moveTimer = moveCooldown;
+                return Direction.LEFT;
+            }
+            else if (Gdx.input.isKeyPressed(Input.Keys.D) ||
+                    Gdx.input.isKeyPressed(Input.Keys.RIGHT)) {
+                moveTimer = moveCooldown;
+                return Direction.RIGHT;
+            }
 
-        else if (Gdx.input.isKeyJustPressed(Input.Keys.D) ||
-                 Gdx.input.isKeyJustPressed(Input.Keys.RIGHT))
-            return Direction.RIGHT;
-
-        else return Direction.NONE;
+            else return Direction.NONE;
+        }
+        return Direction.NONE;
     }
 }
