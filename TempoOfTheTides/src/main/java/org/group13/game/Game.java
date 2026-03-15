@@ -105,6 +105,7 @@ public class Game implements ApplicationListener {
      */
     @Override
     public void render() {
+        input();
         logic();
         draw();
 
@@ -123,14 +124,20 @@ public class Game implements ApplicationListener {
     }
 
     /**
-     * Calculates all logic for player movement and enemy movements
+     * Calculates all logic for enemy movements
      * */
     private void logic(){
         float delta = Gdx.graphics.getDeltaTime();
-        player.process(delta);
         for(Entity e : enemies){
             e.process(delta);
         }
+    }
+    /**
+     * Applies player movement from inputs
+     * */
+    private void input(){
+        float delta = Gdx.graphics.getDeltaTime();
+        player.process(delta);
     }
 
     @Override
