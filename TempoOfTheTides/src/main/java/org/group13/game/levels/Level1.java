@@ -88,7 +88,6 @@ public class Level1 extends Level {
         // Row 4
         placeBarrier(3, 4);
         placeBarrier(5, 4);
-        placeBarrier(7, 4);
 
         // Row 5
         placeBarrier(1, 5);

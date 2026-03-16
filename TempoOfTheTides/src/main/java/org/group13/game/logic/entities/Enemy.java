@@ -13,6 +13,8 @@ import java.util.Deque;
 import java.util.Random;
 
 public class Enemy extends Entity {
+    //this variable store the time start from last movement
+    private float moveTime;
 
     /**
      * Construct a new enemy and place it on the {@link Tile} at the provided {@link Position}.
@@ -20,7 +22,10 @@ public class Enemy extends Entity {
      * @param sprite   the {@link Sprite} to use when drawing this entity
      * @param position the {@link Position} the new entity should be placed
      */
-    public Enemy(Sprite sprite, Position position, Level level){ super(sprite, position, level);}
+    public Enemy(Sprite sprite, Position position, Level level){
+        super(sprite, position, level);
+        moveTime = 0;
+    }
 
     /**
      * Called when an entity is done being loaded into the game.
@@ -35,6 +40,11 @@ public class Enemy extends Entity {
      */
     @Override
     public void process(float delta) {
+        Level l = Level.getCurrentLevel();
+        //if (moveTime < l.getMusicHandler().framesOffBeat()){
+        //  moveTime += delta;
+        //  return;
+        //}
         Tile newTile = nextTile();
         Tile current = currentTile();
         if (newTile != null) {
