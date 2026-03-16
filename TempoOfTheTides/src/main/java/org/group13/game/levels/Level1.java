@@ -39,7 +39,6 @@ public class Level1 extends Level {
     protected void spawnEnemies() {
         // Enemy positions
         placeEnemy(2, 3);
-        placeEnemy(8, 3);
         placeEnemy(6, 5);
     }
 
@@ -104,11 +103,9 @@ public class Level1 extends Level {
 
         // Row 7
         placeBarrier(3, 7);
-        placeBarrier(7, 7);
+        
 
         // Row 8
-        placeBarrier(3, 8);
-        placeBarrier(4, 8);
         placeBarrier(7, 8);
         placeBarrier(8, 8);
 
