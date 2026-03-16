@@ -7,6 +7,9 @@ import org.group13.game.logic.entities.Entity;
 import org.group13.game.logic.entities.player.Player;
 import org.group13.game.logic.entities.rewards.Reward;
 import org.group13.game.logic.tiles.Tile;
+import org.group13.game.music.NotPlayingException;
+
+import java.time.Instant;
 
 /**
  * Encapsulates logic that has to do with the {@link Player} standing still.
@@ -49,14 +52,22 @@ public class IdleState extends PlayerState {
         }
 
         // Check if the player tried to move off the beat of the music
-        // TODO: Check if player tripped
+        try {
+            double offBeatBy = player.getLevel().getMusicHandler().offBeatBy(Instant.now());
+            if (d != Direction.NONE && offBeatBy > 0.4) {
+                tripped = true;
+            }
+        } catch (NotPlayingException e) {
+            System.out.println(e.getMessage());
+            return;
+        }
 
-        if (validMove && !tripped) {
-            // Player successfully moved onto a tile with no barrier
-            player.changeState(new MoveState(target, player.currentTile()));
-        } else if (validMove && tripped) {
+        if (validMove && tripped) {
             // Player tripped while moving onto a tile with no barrier
             player.changeState(new TripState());
+        } else if (validMove) {
+            // Player successfully moved onto a tile with no barrier
+            player.changeState(new MoveState(target, player.currentTile()));
         }
 
         // Check for other entities on the current tile

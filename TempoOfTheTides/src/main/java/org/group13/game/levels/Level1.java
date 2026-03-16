@@ -1,5 +1,7 @@
 package org.group13.game.levels;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import org.group13.game.music.MusicHandler;
 import org.group13.game.logic.Position;
@@ -18,7 +20,9 @@ public class Level1 extends Level {
 
     private Level1() {
         super(10, 10);
-        this.musicHandler = new MusicHandler();
+        Music music = Gdx.audio.newMusic(Gdx.files.internal("src/main/resources/music/TempoOfTheTides.wav"));
+        this.musicHandler = new MusicHandler(music, 100);
+        this.musicHandler.startLoop();
     }
 
     public static Level1 getInstance() {

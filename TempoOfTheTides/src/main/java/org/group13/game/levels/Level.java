@@ -382,4 +382,13 @@ public abstract class Level {
     public int getDistance(Position a, Position b) {
         return getDistance(a.getX(), a.getY(), b.getX(), b.getY());
     }
+
+    /**
+     * Returns a reference to the level's {@link MusicHandler}
+     *
+     * @return the level's {@link MusicHandler}
+     */
+    public MusicHandler getMusicHandler() {
+        return this.musicHandler;
+    }
 }
