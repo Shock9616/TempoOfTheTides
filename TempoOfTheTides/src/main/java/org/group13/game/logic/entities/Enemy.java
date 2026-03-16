@@ -40,6 +40,7 @@ public class Enemy extends Entity {
      */
     @Override
     public void process(float delta) {
+        /*
         Level l = Level.getCurrentLevel();
         //if (moveTime < l.getMusicHandler().framesOffBeat()){
         //  moveTime += delta;
@@ -52,6 +53,7 @@ public class Enemy extends Entity {
             newTile.addEntity(this);
         }
         this.position = newTile.getPosition();
+        */
     }
 
     /**
