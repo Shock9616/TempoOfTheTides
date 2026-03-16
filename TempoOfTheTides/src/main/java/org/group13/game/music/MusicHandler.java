@@ -1,7 +1,8 @@
 package org.group13.game.music;
 
-import com.badlogic.gdx.backends.lwjgl3.audio.Mp3.Music;
+import com.badlogic.gdx.audio.Music;
 
+import java.time.Duration;
 import java.time.Instant;
 
 /**
@@ -45,9 +46,9 @@ public class MusicHandler {
     /**
      * Returns a double representing how off beat an event was.
      *
-     * <p>Passes the provided instant in time into a sine function which is scaled to match the period of the
-     * function to the bpm of the song, and then returns the absolute value of that function. The closer the resulting
-     * number is to 0, the closer it was to the beat.</p>
+     * <p>Calculates how close to the beat by subtracting the instant that an event happened at from the instant the
+     * song started playing at, and then performing a mod calculation with the period of the song. Returns a double
+     * between 0 and 1 where the more on beat the event was the closer it is to 0.</p>
      *
      * <p>If the song is not currently playing, it throws a {@link NotPlayingException}.</p>
      *
@@ -60,12 +61,11 @@ public class MusicHandler {
             throw new NotPlayingException("There is no song currently playing.");
         }
 
-        double timeSinceStarted = instant.compareTo(this.startedAt);
+        double timeSinceStarted = Duration.between(this.startedAt, instant).toNanos() / 1_000_000_000.0;
+        double beatPeriod = 60.0 / this.bpm;
+        double positionInBeat = timeSinceStarted % beatPeriod;
 
-        double omega = (Math.PI * this.bpm) / 60;  // Constant to tune the sine wave to have the same period as the bpm
-        double onBeat = Math.sin(omega * timeSinceStarted);
-
-        return Math.abs(onBeat);
+        return Math.min(positionInBeat, beatPeriod - positionInBeat) / (beatPeriod / 2.0);
     }
 }
 
