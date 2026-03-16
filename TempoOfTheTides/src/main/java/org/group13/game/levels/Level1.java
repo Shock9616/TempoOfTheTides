@@ -1,7 +1,7 @@
 package org.group13.game.levels;
 
 import com.badlogic.gdx.graphics.g2d.Sprite;
-import org.group13.game.logic.MusicHandler;
+import org.group13.game.music.MusicHandler;
 import org.group13.game.logic.Position;
 import org.group13.game.logic.entities.Barrier;
 import org.group13.game.logic.entities.Enemy;
