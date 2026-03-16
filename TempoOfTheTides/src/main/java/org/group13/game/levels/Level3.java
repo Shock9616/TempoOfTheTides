@@ -1,6 +1,6 @@
 package org.group13.game.levels;
 
-import org.group13.game.logic.MusicHandler;
+import org.group13.game.music.MusicHandler;
 
 /**
  * Level 3 configuration.
