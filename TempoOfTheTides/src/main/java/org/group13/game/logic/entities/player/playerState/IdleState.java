@@ -44,6 +44,9 @@ public class IdleState extends PlayerState {
         boolean validMove = true;
         boolean tripped = false;
 
+        //if user haven't pressed any button
+        if(target == player.currentTile()) validMove = false;
+
         // Check if the target tile has a barrier on it
         for (Entity e : target.getEntities()) {
             if (e instanceof Barrier) {
@@ -76,9 +79,6 @@ public class IdleState extends PlayerState {
             if (e instanceof Enemy) {
                 // If an enemy is on the same tile as the player, get captured (game over)
                 player.changeState(new CaptureState());
-            } else if (e instanceof Trap) {
-                // If a trap is on the same tile as the player, get damage
-                player.changeState(new DamageState(target));
             }
         }
     }
