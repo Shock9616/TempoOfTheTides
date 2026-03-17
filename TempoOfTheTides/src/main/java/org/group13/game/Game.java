@@ -7,6 +7,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import org.group13.game.inputHandler.InputHandler;
 import org.group13.game.levels.Level;
 import org.group13.game.levels.Level1;
+import org.group13.game.levels.Level2;
 import org.group13.game.logic.entities.Enemy;
 import org.group13.game.logic.entities.Entity;
 import org.group13.game.logic.entities.player.Player;
@@ -28,6 +29,7 @@ import java.util.Iterator;
  * */
 public class Game implements ApplicationListener {
     private Level currentLevel;
+    private int currentLevelNum;
     private Menu menu;
     private static boolean inMenu;
 
@@ -54,6 +56,7 @@ public class Game implements ApplicationListener {
     @Override
     public void create() {
         currentLevel = Level1.getInstance();
+        currentLevelNum = 1;
 
         menu = new Menu();
         inMenu = true;
@@ -109,6 +112,20 @@ public class Game implements ApplicationListener {
         }
         else {
             drawMenu();
+
+            currentLevelNum = renderer.getCurrentLevelNum();
+            switch(currentLevelNum){
+                case 1:
+                    currentLevel = Level1.getInstance();
+                    break;
+                case 2:
+                    currentLevel = Level2.getInstance();
+                    break;
+                default:
+                    currentLevel = Level1.getInstance();
+                    break;
+            }
+
         }
     }
     /**

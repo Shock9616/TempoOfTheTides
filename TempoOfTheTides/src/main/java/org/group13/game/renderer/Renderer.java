@@ -41,6 +41,7 @@ public class Renderer {
     private final FitViewport viewport;
     private final SpriteBatch batch;
     private Level currentLevel;
+    private int currentLevelNum;
     private float worldWidth;
     private float worldHeight;
 
@@ -74,6 +75,15 @@ public class Renderer {
     private Texture starttile;
     private Sprite spriteStarttile;
 
+    private Texture menu;
+    private Sprite spriteMenu;
+
+    private Texture level1;
+    private Sprite spriteLevel1;
+
+    private Texture level2;
+    private Sprite spriteLevel2;
+
     private Texture trap;
     private Sprite spriteTrap;
     private BitmapFont font;
@@ -91,8 +101,6 @@ public class Renderer {
     public Renderer(float worldWidth, float worldHeight) {
         this.worldWidth = worldWidth;
         this.worldHeight = worldHeight;
-
-        //margin = 1f;
 
         camera = new OrthographicCamera();
         camera.setToOrtho(true, worldWidth, worldHeight);
@@ -136,6 +144,23 @@ public class Renderer {
 
         trap = new Texture("textures/trap.png");
         spriteTrap = new Sprite(trap);
+
+        menu = new Texture("textures/menu.png");
+        spriteMenu = new Sprite(menu);
+
+        level1 = new Texture("textures/level1.png");
+        spriteLevel1 = new Sprite(level1);
+
+        level2 = new Texture("textures/level2.png");
+        spriteLevel2 = new Sprite(level2);
+
+        spriteMenu.setSize(10, 1);
+        spriteLevel1.setSize(10, 1);
+        spriteLevel2.setSize(10,1);
+
+        spriteMenu.setPosition(0, 0);
+        spriteLevel1.setPosition(0, 2);
+        spriteLevel2.setPosition(0, 4);
 
         font = new BitmapFont(); // Use default font for now
         font.setUseIntegerPositions(false);
@@ -334,8 +359,6 @@ public class Renderer {
     }
 
     public boolean renderMenu(Menu menu) {
-
-
         float playableWidth = menu.getWidth();
         float playableHeight = menu.getHeight();
 
@@ -363,38 +386,58 @@ public class Renderer {
     }
 
     private void drawMenu() {
-        Texture menu = new Texture("textures/menu.png");
-        Sprite spriteMenu = new Sprite(menu);
-        spriteMenu.setSize(10, 1);
-
-        Texture level1 = new Texture("textures/level1.png");
-        Sprite spriteLevel1 = new Sprite(level1);
-        spriteLevel1.setSize(10, 1);
-
-        spriteMenu.setPosition(0, 0);
-        spriteLevel1.setPosition(0, 2);
-
         spriteMenu.draw(batch);
         spriteLevel1.draw(batch);
+        spriteLevel2.draw(batch);
     }
 
     private boolean getMouseInput(Camera camera) {
         Vector3 mouse = new Vector3();
         mouse.set(Gdx.input.getX(), Gdx.input.getY(), 0);
-
         camera.unproject(mouse);
-
         float mouseX = mouse.x;
         float mouseY = mouse.y;
 
-        boolean inside = mouseX >= 0 && mouseX <= 10 &&
-                mouseY >= 2 && mouseY <= 3;
+        //parameters for size of clickable area's of levelx
+        float widthL1 = spriteLevel1.getWidth();
+        float widthL2 = spriteLevel2.getWidth();
 
-        if (inside && Gdx.input.isButtonJustPressed(Input.Buttons.LEFT)) {
-            System.out.println("Clicked inside the area!");
+        float heightL1 = spriteLevel1.getHeight();
+        float heightL2 = spriteLevel2.getHeight();
+
+        float xL1 = spriteLevel1.getX();
+        float xL2 = spriteLevel2.getX();
+
+        float yL1 = spriteLevel1.getY();
+        float yL2 = spriteLevel2.getY();
+
+        boolean l1Box = mouseX >= xL1 &&
+                mouseX <= xL1 + widthL1 &&
+                mouseY >= yL1 &&
+                mouseY <= yL1 + heightL1;
+
+        boolean l2Box = mouseX >= xL2 &&
+                mouseX <= xL2 + widthL2 &&
+                mouseY >= yL2 &&
+                mouseY <= yL2 + heightL2;
+
+        //check if mouse in button and is left-clicked
+        if (l1Box && Gdx.input.isButtonJustPressed(Input.Buttons.LEFT)) {
+            System.out.println("select level 1");
+            currentLevelNum = 1;
+            return false;
+        }
+        if (l2Box && Gdx.input.isButtonJustPressed(Input.Buttons.LEFT)) {
+            System.out.println("select level 2");
+            currentLevelNum = 2;
             return false;
         }
         return true;
+
+    }
+
+    public int getCurrentLevelNum(){
+        return currentLevelNum;
     }
 
     /**
