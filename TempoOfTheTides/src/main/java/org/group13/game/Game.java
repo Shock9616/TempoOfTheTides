@@ -74,9 +74,6 @@ public class Game implements ApplicationListener {
 
             }
         }
-        //player = new Player(new Sprite(), new Position(0,0), currentLevel, inputHandler);
-
-
         saveManager = new SaveManager();
         save = saveManager.readSave();
         //note: to change hi-score, level lock, use save.set___()
