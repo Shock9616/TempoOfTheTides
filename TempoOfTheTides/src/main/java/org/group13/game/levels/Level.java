@@ -121,6 +121,11 @@ public abstract class Level {
         return score;
     }
 
+    /** @param score the new score */
+    public void setScore(int score) {
+        this.score = score;
+    }
+
     /**
      * Returns whether the player has completed the level.
      *
@@ -160,6 +165,13 @@ public abstract class Level {
     /** @return all entities currently in the level */
     public Entity[] getEntities() {
         return entities.toArray(new Entity[0]);
+    }
+
+
+    /** remove a specific entity*/
+    public void removeEntity(Entity entity) {
+        entity.currentTile().removeEntity(entity);
+        entities.remove(entity);
     }
 
     /** @return all tiles in the level as a flat array */

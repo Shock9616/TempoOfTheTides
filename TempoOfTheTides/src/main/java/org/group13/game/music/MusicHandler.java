@@ -67,5 +67,12 @@ public class MusicHandler {
 
         return Math.min(positionInBeat, beatPeriod - positionInBeat) / (beatPeriod / 2.0);
     }
+
+    /**
+     * Returns the bpm
+     *
+     * @return the bpm variable
+     */
+    public int getBpm() { return this.bpm;}
 }
 

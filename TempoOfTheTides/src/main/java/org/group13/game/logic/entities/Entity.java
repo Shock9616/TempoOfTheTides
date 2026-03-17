@@ -28,7 +28,6 @@ public abstract class Entity implements Drawable {
         this.sprite = sprite;
         this.position = position;
         this.level = level;
-        this.level.getTileAt(this.position.getX(), this.position.getY()).addEntity(this);
     }
 
     /**

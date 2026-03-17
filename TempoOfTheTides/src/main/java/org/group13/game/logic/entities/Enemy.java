@@ -40,20 +40,17 @@ public class Enemy extends Entity {
      */
     @Override
     public void process(float delta) {
-        /*
         Level l = Level.getCurrentLevel();
-        //if (moveTime < l.getMusicHandler().framesOffBeat()){
-        //  moveTime += delta;
-        //  return;
-        //}
-        Tile newTile = nextTile();
-        Tile current = currentTile();
-        if (newTile != null) {
+        if (moveTime < (60.0 / l.getMusicHandler().getBpm())){
+          moveTime += delta;
+        }else {
+            Tile newTile = nextTile();
+            Tile current = currentTile();
             current.removeEntity(this);
             newTile.addEntity(this);
+            this.position = newTile.getPosition();
+            moveTime = 0;
         }
-        this.position = newTile.getPosition();
-        */
     }
 
     /**
@@ -190,7 +187,7 @@ public class Enemy extends Entity {
                             //if searched
                             if(checked[tNext.getPosition().getX()][tNext.getPosition().getY()]) break;
                             //if found
-                            if(containsPlayer(tNext)){
+                            if(tNext.containEntity(this)){
                                 found = true;
                                 //Because the path does not check the enemy, we should avoid the nextTile contains enemy.
                                 if(!containsUnmovableEntities(currentTile, true))
@@ -209,13 +206,13 @@ public class Enemy extends Entity {
                             tNext = l.getTileAt(currentTile.getPosition().getX() - 1, currentTile.getPosition().getY());
                             if(tNext == null) break;
                             if(checked[tNext.getPosition().getX()][tNext.getPosition().getY()]) break;
-                            if(containsPlayer(tNext)){
+                            if(tNext.containEntity(this)){
                                 found = true;
                                 if(!containsUnmovableEntities(currentTile, true))
                                     firstTile = currentTile;
                                 break;
                             }
-                            if(!containsUnmovableEntities(tNext, false)){
+                            if(!containsUnmovableEntities(tNext, false)) {
                                 waitingNodes.push(tNext);
                                 checked[tNext.getPosition().getX()][tNext.getPosition().getY()] = true;
                             }
@@ -225,7 +222,7 @@ public class Enemy extends Entity {
                             tNext =l.getTileAt(currentTile.getPosition().getX(), currentTile.getPosition().getY() - 1);
                             if(tNext == null) break;
                             if(checked[tNext.getPosition().getX()][tNext.getPosition().getY()]) break;
-                            if(containsPlayer(tNext)){
+                            if(tNext.containEntity(this)){
                                 found = true;
                                 if(!containsUnmovableEntities(currentTile, true))
                                     firstTile = currentTile;
@@ -242,7 +239,7 @@ public class Enemy extends Entity {
                             tNext = l.getTileAt(currentTile.getPosition().getX(), currentTile.getPosition().getY() + 1);
                             if(tNext == null) break;
                             if(checked[tNext.getPosition().getX()][tNext.getPosition().getY()]) break;
-                            if(containsPlayer(tNext)){
+                            if(tNext.containEntity(this)){
                                 found = true;
                                 if(!containsUnmovableEntities(currentTile, true))
                                     firstTile = currentTile;
@@ -369,7 +366,7 @@ public class Enemy extends Entity {
         //get distance if the virtual distance is smaller or equal to the setting of trace distance
         Tile playerTile = p.currentTile();
         storeSearchResult result = null;
-        if(l.getDistance(this.position, p.getPosition()) > l.getTraceDistance()) result = getDistance(playerTile);
+        if(l.getDistance(this.position, p.getPosition()) < l.getTraceDistance()) result = getDistance(playerTile);
 
         //check whether the distance reach the tracing point or not
         if(result == null || result.distance > l.getTraceDistance()) {

@@ -4,6 +4,7 @@ import org.group13.game.Direction;
 import org.group13.game.logic.entities.Barrier;
 import org.group13.game.logic.entities.Enemy;
 import org.group13.game.logic.entities.Entity;
+import org.group13.game.logic.entities.Trap;
 import org.group13.game.logic.entities.player.Player;
 import org.group13.game.logic.entities.rewards.Reward;
 import org.group13.game.logic.tiles.Tile;
@@ -75,9 +76,9 @@ public class IdleState extends PlayerState {
             if (e instanceof Enemy) {
                 // If an enemy is on the same tile as the player, get captured (game over)
                 player.changeState(new CaptureState());
-            } else if (e instanceof Reward r) {
-                // If a reward is on the same tile as the player, collect reward
-                r.collect();
+            } else if (e instanceof Trap) {
+                // If a trap is on the same tile as the player, get damage
+                player.changeState(new DamageState(target));
             }
         }
     }
