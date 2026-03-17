@@ -71,6 +71,9 @@ public abstract class Level {
         this.height = height;
         this.entities = new ArrayList<>();
 
+        // Initialize score for the level
+        this.score = 0;
+
         initGrid();
         buildLayout();
         spawnTraps();
@@ -116,14 +119,41 @@ public abstract class Level {
      */
     protected abstract void buildLayout();
 
-    /** @return the current score */
+    /**
+     * Returns the current score.
+     *
+     * @return level score
+     */
     public int getScore() {
         return score;
     }
 
-    /** @param score the new score */
+    /**
+     * Sets the score for the level.
+     *
+     * @param score the new score
+     */
     public void setScore(int score) {
         this.score = score;
+    }
+
+    /**
+     * Adds the specified amount to the score.
+     *
+     * <p>Ensures score does not go below zero.</p>
+     *
+     * @param amount value to add (can be negative)
+     */
+    public void addScore(int amount) {
+        score += amount;
+        if (score < 0) score = 0;
+    }
+
+    /**
+     * Resets the score to zero.
+     */
+    public void resetScore() {
+        score = 0;
     }
 
     /**
@@ -162,19 +192,33 @@ public abstract class Level {
         return height;
     }
 
-    /** @return all entities currently in the level */
+    /**
+     * Returns all entities currently in the level.
+     *
+     * @return array of entities in the level
+     */
     public Entity[] getEntities() {
         return entities.toArray(new Entity[0]);
     }
 
-
-    /** remove a specific entity*/
+    /**
+     * Removes a specific entity from the level.
+     *
+     * <p>The entity is removed from both its current tile and the
+     * internal entity list.</p>
+     *
+     * @param entity the entity to remove
+     */
     public void removeEntity(Entity entity) {
         entity.currentTile().removeEntity(entity);
         entities.remove(entity);
     }
 
-    /** @return all tiles in the level as a flat array */
+    /**
+     * Returns all tiles in the level as a flat array.
+     *
+     * @return array of all tiles in row-major order
+     */
     public Tile[] getTiles() {
         Tile[] flat = new Tile[width * height];
         int i = 0;
@@ -278,9 +322,7 @@ public abstract class Level {
      *         has not been set
      */
     public Tile getPlayableAreaStartTile() {
-        if (playableAreaStart == null) {
-            return null;
-        }
+        if (playableAreaStart == null) return null;
         return getTileAt(playableAreaStart.getX(), playableAreaStart.getY());
     }
 
@@ -291,9 +333,7 @@ public abstract class Level {
      *         has not been set
      */
     public Tile getPlayableAreaEndTile() {
-        if (playableAreaEnd == null) {
-            return null;
-        }
+        if (playableAreaEnd == null) return null;
         return getTileAt(playableAreaEnd.getX(), playableAreaEnd.getY());
     }
 
@@ -306,15 +346,15 @@ public abstract class Level {
      */
     protected void placeEntity(Entity entity, int x, int y) {
         Tile tile = getTileAt(x, y);
-        if (tile == null) {
-            return;
-        }
+        if (tile == null) return;
 
         tile.addEntity(entity);
         entities.add(entity);
     }
 
-    /** Spawns the player on the start tile. */
+    /**
+     * Spawns the player on the start tile.
+     */
     protected void spawnPlayer() {
         if (startTile == null) {
             throw new IllegalStateException("StartTile not set.");
@@ -359,10 +399,11 @@ public abstract class Level {
      * <p>Enemies should start tracing when distance(player, enemy) <= this value.</p>
      *
      * <p>Scaled by map size so different levels feel consistent.</p>
+     *
+     * @return trace distance in tiles
      */
     public int getTraceDistance() {
         int smallerSide = Math.min(width, height);
-
         int d = (int) Math.ceil(smallerSide / 2.5);
 
         if (d < 3) d = 3;
