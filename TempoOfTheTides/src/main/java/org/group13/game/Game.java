@@ -11,6 +11,7 @@ import org.group13.game.logic.entities.Enemy;
 import org.group13.game.logic.entities.Entity;
 import org.group13.game.logic.entities.player.Player;
 import org.group13.game.logic.entities.rewards.Reward;
+import org.group13.game.menu.Menu;
 import org.group13.game.renderer.Renderer;
 import org.group13.game.saveManager.Save;
 import org.group13.game.saveManager.SaveManager;
@@ -27,6 +28,8 @@ import java.util.Iterator;
  * */
 public class Game implements ApplicationListener {
     private Level currentLevel;
+    private Menu menu;
+    private static boolean inMenu;
 
     private Level[] levels;
     private Renderer renderer;
@@ -51,6 +54,9 @@ public class Game implements ApplicationListener {
     @Override
     public void create() {
         currentLevel = Level1.getInstance();
+
+        menu = new Menu();
+        inMenu = true;
 
         renderer = new Renderer(15, 10);
 
@@ -96,10 +102,14 @@ public class Game implements ApplicationListener {
      */
     @Override
     public void render() {
-        input();
-        logic();
-        draw();
-
+        if(!inMenu){
+            input();
+            logic();
+            draw();
+        }
+        else {
+            drawMenu();
+        }
     }
     /**
      * Renders all drawable elements to the screen.
@@ -111,6 +121,12 @@ public class Game implements ApplicationListener {
     private void draw(){
         batch.begin();
         renderer.renderFrame(currentLevel);
+        batch.end();
+    }
+
+    private void drawMenu(){
+        batch.begin();
+        inMenu = renderer.renderMenu(this.menu);
         batch.end();
     }
 
@@ -136,6 +152,10 @@ public class Game implements ApplicationListener {
     private void input(){
         float delta = Gdx.graphics.getDeltaTime();
         player.process(delta);
+    }
+
+    public static void setInMenu(boolean state){
+        inMenu = state;
     }
 
     @Override

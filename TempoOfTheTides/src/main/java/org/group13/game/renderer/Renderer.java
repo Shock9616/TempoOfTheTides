@@ -1,10 +1,13 @@
 package org.group13.game.renderer;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
+import com.badlogic.gdx.graphics.Camera;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.Sprite;
+import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.graphics.Color;
@@ -21,6 +24,7 @@ import org.group13.game.logic.entities.rewards.RegularReward;
 import org.group13.game.logic.tiles.EndTile;
 import org.group13.game.logic.tiles.StartTile;
 import org.group13.game.logic.tiles.Tile;
+import org.group13.game.menu.Menu;
 
 /**
  * Responsible for rendering all visual game entities to screen.
@@ -278,7 +282,7 @@ public class Renderer {
             pos = entity.getPosition();
             x = pos.getX();
             y = pos.getY();
-            switch(entity){
+                        switch(entity){
                 case Barrier b -> {
                     sprite = spriteBarrier;
                 }
@@ -308,6 +312,69 @@ public class Renderer {
         }
     }
 
+    public boolean renderMenu(Menu menu){
+
+
+        float playableWidth = menu.getWidth();
+        float playableHeight = menu.getHeight();
+
+        worldWidth = playableWidth + marginLeftRight * 2f;
+        worldHeight = playableHeight + marginTop * 2f;
+
+        camera.viewportWidth = worldWidth;
+        camera.viewportHeight = worldHeight;
+        camera.position.set(playableWidth / 2f, playableHeight / 2f, 0);
+        camera.update();
+
+        viewport.setWorldSize(worldWidth, worldHeight);
+        viewport.update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), true);
+
+        boolean inMenu = getMouseInput(camera);
+
+        clearScreen();
+
+        batch.setProjectionMatrix(camera.combined);
+        batch.begin();
+        drawMenu();
+        batch.end();
+
+        return inMenu;
+    }
+
+    private void drawMenu(){
+        Texture menu = new Texture("textures/menu.png");
+        Sprite spriteMenu = new Sprite(menu);
+        spriteMenu.setSize(10,1);
+
+        Texture level1 = new Texture("textures/level1.png");
+        Sprite spriteLevel1 = new Sprite(level1);
+        spriteLevel1.setSize(10,1);
+
+        spriteMenu.setPosition(0,0);
+        spriteLevel1.setPosition(0,2);
+
+        spriteMenu.draw(batch);
+        spriteLevel1.draw(batch);
+    }
+
+    private boolean getMouseInput(Camera camera){
+        Vector3 mouse = new Vector3();
+        mouse.set(Gdx.input.getX(), Gdx.input.getY(), 0);
+
+        camera.unproject(mouse);
+
+        float mouseX = mouse.x;
+        float mouseY = mouse.y;
+
+        boolean inside = mouseX >= 0 && mouseX <= 10 &&
+                         mouseY >= 2 && mouseY <= 3;
+
+        if (inside && Gdx.input.isButtonJustPressed(Input.Buttons.LEFT)) {
+            System.out.println("Clicked inside the area!");
+            return false;
+        }
+        return true;
+    }
 
     /**
      * Resizes the viewport
