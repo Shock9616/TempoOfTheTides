@@ -26,13 +26,9 @@ import java.util.ArrayList;
  * logic processes and save file management and initializes primary game objects. </p>
  * */
 public class Game implements ApplicationListener {
-    private float screenWidth;
-    private float screenHeight;
-
     private Level currentLevel;
 
     private Level[] levels;
-    private InputHandler inputHandler;
     private Renderer renderer;
 
     private Player player;
@@ -53,12 +49,8 @@ public class Game implements ApplicationListener {
      * */
     @Override
     public void create() {
-        screenWidth = Gdx.graphics.getWidth();
-        screenHeight = Gdx.graphics.getHeight();
-
         currentLevel = Level1.getInstance();
 
-        inputHandler = new InputHandler();
         renderer = new Renderer(15, 10);
 
         player = null;
