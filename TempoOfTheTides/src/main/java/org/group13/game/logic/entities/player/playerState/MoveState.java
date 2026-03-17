@@ -57,8 +57,10 @@ public class MoveState extends PlayerState {
         for (Entity e : target.getEntities()) {
             if (e instanceof Trap) {
                 player.changeState(new DamageState(previous));
+                break;
             } else if (e instanceof Enemy) {
                 player.changeState(new CaptureState());
+                break;
             } else {
                 player.changeState(new IdleState());
             }
