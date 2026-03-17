@@ -39,10 +39,9 @@ public class BonusReward extends Reward {
         if(Enemy.containsPlayer(this.currentTile())){
             l.setScore(l.getScore() + this.rewardAmount);
             l.removeEntity(this);
-            System.out.println("Bonus\n");
         }else{
             this.lifeTime -= delta;
-            if(this.lifeTime <= 0) this.currentTile().removeEntity(this);
+            if(this.lifeTime <= 0) l.removeEntity(this);
         }
     }
 

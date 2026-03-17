@@ -126,9 +126,8 @@ public class Game implements ApplicationListener {
         while (it.hasNext()){
             Entity e = it.next();
             e.process(delta);
-            if(e instanceof Reward)
-                if (!e.currentTile().containEntity(e))
-                    it.remove();
+            if (!e.currentTile().containEntity(e))
+                it.remove();
         }
     }
     /**
