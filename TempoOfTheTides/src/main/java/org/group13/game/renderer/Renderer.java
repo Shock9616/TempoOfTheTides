@@ -3,15 +3,15 @@ package org.group13.game.renderer;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Camera;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.Sprite;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
-import com.badlogic.gdx.graphics.Color;
-
 import org.group13.game.levels.Level;
 import org.group13.game.logic.Position;
 import org.group13.game.logic.entities.Barrier;
@@ -32,16 +32,15 @@ import org.group13.game.menu.Menu;
  * <p>Handles all camera positioning. All coordinates drawn using
  * world units.
  * </p>
- * */
+ *
+ */
 public class Renderer {
     private final float marginLeftRight = 1f;
     private final float marginTop = 2f;
-
-    private Level currentLevel;
-
     private final OrthographicCamera camera;
     private final FitViewport viewport;
     private final SpriteBatch batch;
+    private Level currentLevel;
     private float worldWidth;
     private float worldHeight;
 
@@ -77,6 +76,7 @@ public class Renderer {
 
     private Texture trap;
     private Sprite spriteTrap;
+    private BitmapFont font;
 
 
     /**
@@ -84,10 +84,11 @@ public class Renderer {
      *
      * <p>Camera is initialized and positioned at center of world</p>
      *
-     * @param worldWidth The width of the game in world units.
+     * @param worldWidth  The width of the game in world units.
      * @param worldHeight The height of the game in world units.
-     * */
-    public Renderer(float worldWidth, float worldHeight){
+     *
+     */
+    public Renderer(float worldWidth, float worldHeight) {
         this.worldWidth = worldWidth;
         this.worldHeight = worldHeight;
 
@@ -135,6 +136,10 @@ public class Renderer {
 
         trap = new Texture("textures/trap.png");
         spriteTrap = new Sprite(trap);
+
+        font = new BitmapFont(); // Use default font for now
+        font.setUseIntegerPositions(false);
+        font.getData().setScale(0.05f, -0.05f); // Flip vertically
     }
 
     /**
@@ -145,9 +150,10 @@ public class Renderer {
      * renders all drawables in level.</p>
      *
      * @param level The current Level to be rendered
-     * */
-    public void renderFrame(Level level){
-        if(currentLevel != level){
+     *
+     */
+    public void renderFrame(Level level) {
+        if (currentLevel != level) {
             currentLevel = level;
             setLevelParameters(level);
         }
@@ -160,9 +166,11 @@ public class Renderer {
         drawBackground();
         drawTiles(level);
         drawEntities(level);
+        drawHUD(level);
 
         batch.end();
     }
+
     /**
      * Called once at the start of every level change.
      *
@@ -170,8 +178,9 @@ public class Renderer {
      * and updates camera position </p>
      *
      * @param level contains a reference to level used to find level's settings
-     *  */
-    public void setLevelParameters(Level level){
+     *
+     */
+    public void setLevelParameters(Level level) {
         float playableWidth = level.getWidth();
         float playableHeight = level.getHeight();
 
@@ -190,8 +199,9 @@ public class Renderer {
 
     /**
      * Clears the screen
-     * */
-    private void clearScreen(){
+     *
+     */
+    private void clearScreen() {
         ScreenUtils.clear(Color.BLACK);
     }
 
@@ -199,8 +209,9 @@ public class Renderer {
      * draws background of game world without overlapping with playable area,
      * allowing for more optimized performance.
      *
-     * */
-    private void drawBackground(){
+     *
+     */
+    private void drawBackground() {
         for (int x = 0; x < worldWidth; x++) {
             // Top edge
             spriteBackground.setSize(1, 1);
@@ -235,8 +246,9 @@ public class Renderer {
      * Renders all Tile objects within the level
      *
      * @param level contains tile data to be rendered
-     * */
-    private void drawTiles(Level level){
+     *
+     */
+    private void drawTiles(Level level) {
         Position pos;
         Sprite sprite;
 
@@ -244,12 +256,12 @@ public class Renderer {
         float y;
         Tile[] tiles = level.getTiles();
 
-        for (Tile tile : tiles){
+        for (Tile tile : tiles) {
             pos = tile.getPosition();
             x = pos.getX();
             y = pos.getY();
 
-            switch(tile){
+            switch (tile) {
                 case StartTile st -> {
                     sprite = spriteStarttile;
                 }
@@ -260,17 +272,19 @@ public class Renderer {
                     sprite = spriteFloor;
                 }
             }
-            sprite.setSize(1,1);
+            sprite.setSize(1, 1);
             sprite.setPosition(x + marginLeftRight, y + marginTop);
             sprite.draw(batch);
         }
     }
+
     /**
      * Renders all Entity objects within the level
      *
      * @param level contains tile data to be rendered
-     * */
-    private void drawEntities(Level level){
+     *
+     */
+    private void drawEntities(Level level) {
         Position pos;
         Sprite sprite;
 
@@ -278,11 +292,11 @@ public class Renderer {
         float y;
         Entity[] entities = level.getEntities();
 
-        for (Entity entity : entities){
+        for (Entity entity : entities) {
             pos = entity.getPosition();
             x = pos.getX();
             y = pos.getY();
-                        switch(entity){
+            switch (entity) {
                 case Barrier b -> {
                     sprite = spriteBarrier;
                 }
@@ -306,13 +320,20 @@ public class Renderer {
                 }
 
             }
-            sprite.setSize(1,1);
+            sprite.setSize(1, 1);
             sprite.setPosition(x + marginLeftRight, y + marginTop);
             sprite.draw(batch);
         }
     }
 
-    public boolean renderMenu(Menu menu){
+    private void drawHUD(Level level) {
+        int score = level.getScore();
+        String scoreText = "Score: " + score;
+
+        font.draw(batch, scoreText, camera.position.x - worldWidth / 2, camera.position.y - worldHeight / 2);
+    }
+
+    public boolean renderMenu(Menu menu) {
 
 
         float playableWidth = menu.getWidth();
@@ -341,23 +362,23 @@ public class Renderer {
         return inMenu;
     }
 
-    private void drawMenu(){
+    private void drawMenu() {
         Texture menu = new Texture("textures/menu.png");
         Sprite spriteMenu = new Sprite(menu);
-        spriteMenu.setSize(10,1);
+        spriteMenu.setSize(10, 1);
 
         Texture level1 = new Texture("textures/level1.png");
         Sprite spriteLevel1 = new Sprite(level1);
-        spriteLevel1.setSize(10,1);
+        spriteLevel1.setSize(10, 1);
 
-        spriteMenu.setPosition(0,0);
-        spriteLevel1.setPosition(0,2);
+        spriteMenu.setPosition(0, 0);
+        spriteLevel1.setPosition(0, 2);
 
         spriteMenu.draw(batch);
         spriteLevel1.draw(batch);
     }
 
-    private boolean getMouseInput(Camera camera){
+    private boolean getMouseInput(Camera camera) {
         Vector3 mouse = new Vector3();
         mouse.set(Gdx.input.getX(), Gdx.input.getY(), 0);
 
@@ -367,7 +388,7 @@ public class Renderer {
         float mouseY = mouse.y;
 
         boolean inside = mouseX >= 0 && mouseX <= 10 &&
-                         mouseY >= 2 && mouseY <= 3;
+                mouseY >= 2 && mouseY <= 3;
 
         if (inside && Gdx.input.isButtonJustPressed(Input.Buttons.LEFT)) {
             System.out.println("Clicked inside the area!");
@@ -381,10 +402,11 @@ public class Renderer {
      *
      * <p>Should be called whenever window is resized</p>
      *
-     * @param width the new screen width in pixels
+     * @param width  the new screen width in pixels
      * @param height the new screen height in pixels
-     * */
-    public void resize(int width, int height){
+     *
+     */
+    public void resize(int width, int height) {
         viewport.update(width, height, true);
     }
 
@@ -392,8 +414,9 @@ public class Renderer {
      * Disposes of all GPU resources used by Renderer
      *
      * <p>Should be called when Renderer is no longer needed</p>
-     * */
-    public void dispose(){
+     *
+     */
+    public void dispose() {
         batch.dispose();
         background.dispose();
     }
