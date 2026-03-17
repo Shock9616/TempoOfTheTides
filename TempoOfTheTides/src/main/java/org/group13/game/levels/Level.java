@@ -2,7 +2,7 @@ package org.group13.game.levels;
 
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import org.group13.game.inputHandler.InputHandler;
-import org.group13.game.logic.MusicHandler;
+import org.group13.game.music.MusicHandler;
 import org.group13.game.logic.Position;
 import org.group13.game.logic.entities.Entity;
 import org.group13.game.logic.entities.player.Player;
@@ -381,5 +381,14 @@ public abstract class Level {
      */
     public int getDistance(Position a, Position b) {
         return getDistance(a.getX(), a.getY(), b.getX(), b.getY());
+    }
+
+    /**
+     * Returns a reference to the level's {@link MusicHandler}
+     *
+     * @return the level's {@link MusicHandler}
+     */
+    public MusicHandler getMusicHandler() {
+        return this.musicHandler;
     }
 }

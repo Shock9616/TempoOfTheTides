@@ -27,6 +27,7 @@ public class TripState extends PlayerState {
 
     @Override
     public void process(Player player, float delta) {
-
+        System.out.println("Tripped");
+        player.changeState(new IdleState());
     }
 }

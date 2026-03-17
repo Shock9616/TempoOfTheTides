@@ -1,7 +1,9 @@
 package org.group13.game.levels;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.graphics.g2d.Sprite;
-import org.group13.game.logic.MusicHandler;
+import org.group13.game.music.MusicHandler;
 import org.group13.game.logic.Position;
 import org.group13.game.logic.entities.Barrier;
 import org.group13.game.logic.entities.Enemy;
@@ -18,7 +20,9 @@ public class Level1 extends Level {
 
     private Level1() {
         super(10, 10);
-        this.musicHandler = new MusicHandler();
+        Music music = Gdx.audio.newMusic(Gdx.files.internal("src/main/resources/music/TempoOfTheTides.wav"));
+        this.musicHandler = new MusicHandler(music, 100);
+        this.musicHandler.startLoop();
     }
 
     public static Level1 getInstance() {
@@ -39,7 +43,6 @@ public class Level1 extends Level {
     protected void spawnEnemies() {
         // Enemy positions
         placeEnemy(2, 3);
-        placeEnemy(8, 3);
         placeEnemy(6, 5);
     }
 
@@ -104,11 +107,9 @@ public class Level1 extends Level {
 
         // Row 7
         placeBarrier(3, 7);
-        placeBarrier(7, 7);
+        
 
         // Row 8
-        placeBarrier(3, 8);
-        placeBarrier(4, 8);
         placeBarrier(7, 8);
         placeBarrier(8, 8);
 

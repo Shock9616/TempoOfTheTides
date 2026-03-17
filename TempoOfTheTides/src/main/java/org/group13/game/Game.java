@@ -68,7 +68,6 @@ public class Game implements ApplicationListener {
             if (e instanceof Player){
                 player = (Player) e;
                 System.out.println("Player found");
-                break;
             }
             else if (e instanceof Enemy){
                 enemies.add(e);
