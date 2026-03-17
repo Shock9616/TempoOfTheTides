@@ -1,5 +1,6 @@
 package org.group13.game.logic.entities.player.playerState;
 
+import org.group13.game.levels.Level;
 import org.group13.game.logic.entities.Entity;
 import org.group13.game.logic.entities.Trap;
 import org.group13.game.logic.entities.player.Player;
@@ -19,7 +20,7 @@ import org.group13.game.logic.tiles.Tile;
  */
 public class DamageState extends PlayerState {
     private final Tile target;
-    private int waitBeats;
+    private float waitBeatTime;
 
     /**
      * Construct a new damage state that damages the {@link Player} and moves then back to the target {@link Tile}
@@ -28,7 +29,7 @@ public class DamageState extends PlayerState {
      */
     public DamageState(Tile target) {
         this.target = target;
-        waitBeats = 0;
+        waitBeatTime = 0;
     }
 
     @Override
@@ -43,11 +44,12 @@ public class DamageState extends PlayerState {
 
     @Override
     public void process(Player player, float delta) {
-        if(waitBeats != 0) {
-            if (waitBeats == 1)
-                waitBeats++;
+        Level l = Level.getCurrentLevel();
+        if(waitBeatTime != 0) {
+            if (waitBeatTime <= 2 * (60.0 / l.getMusicHandler().getBpm()))
+                waitBeatTime += delta;
             else {
-                waitBeats = 0;
+                waitBeatTime = 0;
                 player.changeState(new MoveState(this.target, player.currentTile()));
             }
             return;
@@ -72,7 +74,7 @@ public class DamageState extends PlayerState {
             player.changeState(new CaptureState());
         } else {
             // Otherwise, now that damage has been dealt, move player back to the previous tile after a short delay
-            waitBeats++;
+            waitBeatTime += delta;
         }
     }
 }
