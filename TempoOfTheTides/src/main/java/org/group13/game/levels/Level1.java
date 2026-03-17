@@ -20,7 +20,7 @@ public class Level1 extends Level {
 
     private Level1() {
         super(10, 10);
-        Music music = Gdx.audio.newMusic(Gdx.files.internal("src/main/resources/music/TempoOfTheTides.wav"));
+        Music music = Gdx.audio.newMusic(Gdx.files.internal("music/TempoOfTheTides.wav"));
         this.musicHandler = new MusicHandler(music, 100);
         this.musicHandler.startLoop();
     }

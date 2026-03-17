@@ -53,7 +53,7 @@ public class DamageState extends PlayerState {
 
         int score = player.getLevel().getScore();
         score -= trap.dealDamage();
-        // TODO: Send score update back to level
+        player.getLevel().setScore(score);
 
         if (score <= 0) {
             // If score <= 0 the player loses

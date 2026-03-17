@@ -61,6 +61,14 @@ public class Tile implements Drawable {
     public void removeEntity(Entity entity) {
         this.entities.remove(entity);
     }
+    /**
+     * Check the requested {@link Entity} exist or not from the tile's {@code entities} list.
+     *
+     * @param entity the entity to remove from the list
+     */
+    public boolean containEntity(Entity entity) {
+        return this.entities.contains(entity);
+    }
 
     @Override
     public Sprite getSprite() {
