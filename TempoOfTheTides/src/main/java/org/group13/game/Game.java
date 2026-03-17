@@ -7,10 +7,17 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import org.group13.game.inputHandler.InputHandler;
 import org.group13.game.levels.Level;
 import org.group13.game.levels.Level1;
+import org.group13.game.logic.entities.Enemy;
+import org.group13.game.logic.entities.Entity;
 import org.group13.game.logic.entities.player.Player;
+import org.group13.game.logic.entities.rewards.Reward;
+import org.group13.game.menu.Menu;
 import org.group13.game.renderer.Renderer;
 import org.group13.game.saveManager.Save;
 import org.group13.game.saveManager.SaveManager;
+
+import java.util.ArrayList;
+import java.util.Iterator;
 
 
 /**
@@ -20,14 +27,16 @@ import org.group13.game.saveManager.SaveManager;
  * logic processes and save file management and initializes primary game objects. </p>
  * */
 public class Game implements ApplicationListener {
-    private float screenWidth;
-    private float screenHeight;
-
     private Level currentLevel;
+    private Menu menu;
+    private static boolean inMenu;
 
     private Level[] levels;
-    private InputHandler inputHandler;
     private Renderer renderer;
+
+    private Player player;
+    private ArrayList<Entity> enemies;
+    private ArrayList<Entity> rewards;
 
     private Save save;
     private SaveManager saveManager;
@@ -44,24 +53,34 @@ public class Game implements ApplicationListener {
      * */
     @Override
     public void create() {
-        screenWidth = Gdx.graphics.getWidth();
-        screenHeight = Gdx.graphics.getHeight();
-
         currentLevel = Level1.getInstance();
 
-        inputHandler = new InputHandler();
+        menu = new Menu();
+        inMenu = true;
+
         renderer = new Renderer(15, 10);
 
+        player = null;
+        enemies = new ArrayList<>();
+        rewards = new ArrayList<>();
+
+        for (Entity e : currentLevel.getEntities()){
+            if (e instanceof Player){
+                player = (Player) e;
+                System.out.println("Player found");
+            }
+            else if (e instanceof Enemy){
+                enemies.add(e);
+            }else if (e instanceof Reward){
+                rewards.add(e);
+            }
+        }
         saveManager = new SaveManager();
         save = saveManager.readSave();
         //note: to change hi-score, level lock, use save.set___()
         //only use saveManager.writeSave(save) to write to save.csv
 
         batch = new SpriteBatch();
-
-
-
-
     }
 
     /**
@@ -83,7 +102,14 @@ public class Game implements ApplicationListener {
      */
     @Override
     public void render() {
-        draw();
+        if(!inMenu){
+            input();
+            logic();
+            draw();
+        }
+        else {
+            drawMenu();
+        }
     }
     /**
      * Renders all drawable elements to the screen.
@@ -96,6 +122,40 @@ public class Game implements ApplicationListener {
         batch.begin();
         renderer.renderFrame(currentLevel);
         batch.end();
+    }
+
+    private void drawMenu(){
+        batch.begin();
+        inMenu = renderer.renderMenu(this.menu);
+        batch.end();
+    }
+
+    /**
+     * Calculates all logic for enemy movements
+     * */
+    private void logic(){
+        float delta = Gdx.graphics.getDeltaTime();
+        for(Entity e : enemies){
+            e.process(delta);
+        }
+        Iterator<Entity> it = rewards.iterator();
+        while (it.hasNext()){
+            Entity e = it.next();
+            e.process(delta);
+            if (!e.currentTile().containEntity(e))
+                it.remove();
+        }
+    }
+    /**
+     * Applies player movement from inputs
+     * */
+    private void input(){
+        float delta = Gdx.graphics.getDeltaTime();
+        player.process(delta);
+    }
+
+    public static void setInMenu(boolean state){
+        inMenu = state;
     }
 
     @Override

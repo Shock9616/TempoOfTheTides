@@ -13,6 +13,8 @@ import java.util.Deque;
 import java.util.Random;
 
 public class Enemy extends Entity {
+    //this variable store the time start from last movement
+    private float moveTime;
 
     /**
      * Construct a new enemy and place it on the {@link Tile} at the provided {@link Position}.
@@ -20,7 +22,10 @@ public class Enemy extends Entity {
      * @param sprite   the {@link Sprite} to use when drawing this entity
      * @param position the {@link Position} the new entity should be placed
      */
-    public Enemy(Sprite sprite, Position position, Level level){ super(sprite, position, level);}
+    public Enemy(Sprite sprite, Position position, Level level){
+        super(sprite, position, level);
+        moveTime = 0;
+    }
 
     /**
      * Called when an entity is done being loaded into the game.
@@ -35,13 +40,17 @@ public class Enemy extends Entity {
      */
     @Override
     public void process(float delta) {
-        Tile newTile = nextTile();
-        Tile current = currentTile();
-        if (newTile != null) {
+        Level l = Level.getCurrentLevel();
+        if (moveTime < (60.0 / l.getMusicHandler().getBpm())){
+          moveTime += delta;
+        }else {
+            Tile newTile = nextTile();
+            Tile current = currentTile();
             current.removeEntity(this);
             newTile.addEntity(this);
+            this.position = newTile.getPosition();
+            moveTime = 0;
         }
-        this.position = newTile.getPosition();
     }
 
     /**
@@ -178,7 +187,7 @@ public class Enemy extends Entity {
                             //if searched
                             if(checked[tNext.getPosition().getX()][tNext.getPosition().getY()]) break;
                             //if found
-                            if(containsPlayer(tNext)){
+                            if(tNext.containEntity(this)){
                                 found = true;
                                 //Because the path does not check the enemy, we should avoid the nextTile contains enemy.
                                 if(!containsUnmovableEntities(currentTile, true))
@@ -197,13 +206,13 @@ public class Enemy extends Entity {
                             tNext = l.getTileAt(currentTile.getPosition().getX() - 1, currentTile.getPosition().getY());
                             if(tNext == null) break;
                             if(checked[tNext.getPosition().getX()][tNext.getPosition().getY()]) break;
-                            if(containsPlayer(tNext)){
+                            if(tNext.containEntity(this)){
                                 found = true;
                                 if(!containsUnmovableEntities(currentTile, true))
                                     firstTile = currentTile;
                                 break;
                             }
-                            if(!containsUnmovableEntities(tNext, false)){
+                            if(!containsUnmovableEntities(tNext, false)) {
                                 waitingNodes.push(tNext);
                                 checked[tNext.getPosition().getX()][tNext.getPosition().getY()] = true;
                             }
@@ -213,7 +222,7 @@ public class Enemy extends Entity {
                             tNext =l.getTileAt(currentTile.getPosition().getX(), currentTile.getPosition().getY() - 1);
                             if(tNext == null) break;
                             if(checked[tNext.getPosition().getX()][tNext.getPosition().getY()]) break;
-                            if(containsPlayer(tNext)){
+                            if(tNext.containEntity(this)){
                                 found = true;
                                 if(!containsUnmovableEntities(currentTile, true))
                                     firstTile = currentTile;
@@ -230,7 +239,7 @@ public class Enemy extends Entity {
                             tNext = l.getTileAt(currentTile.getPosition().getX(), currentTile.getPosition().getY() + 1);
                             if(tNext == null) break;
                             if(checked[tNext.getPosition().getX()][tNext.getPosition().getY()]) break;
-                            if(containsPlayer(tNext)){
+                            if(tNext.containEntity(this)){
                                 found = true;
                                 if(!containsUnmovableEntities(currentTile, true))
                                     firstTile = currentTile;
@@ -357,10 +366,10 @@ public class Enemy extends Entity {
         //get distance if the virtual distance is smaller or equal to the setting of trace distance
         Tile playerTile = p.currentTile();
         storeSearchResult result = null;
-        if(l.getDistance(this.position, p.getPosition()) > l.getTraceDistance()) result = getDistance(playerTile);
+        if(l.getDistance(this.position, p.getPosition()) < l.getTraceDistance()) result = getDistance(playerTile);
 
         //check whether the distance reach the tracing point or not
-        if(result != null && result.distance > l.getTraceDistance()) {
+        if(result == null || result.distance > l.getTraceDistance()) {
             //if it's far away
             //random pick
             Random rand = new Random();
@@ -368,7 +377,7 @@ public class Enemy extends Entity {
             int count = 0, i = 0;
 
             //get the exact direction
-            while (i < 4 && count < dir) {
+            while (i < 4 && count <= dir) {
                 if (enableDir[i] == 1) count++;
                 i++;
             }

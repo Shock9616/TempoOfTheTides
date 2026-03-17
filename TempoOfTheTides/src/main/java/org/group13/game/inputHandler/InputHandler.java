@@ -4,33 +4,49 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import org.group13.game.Direction;
 
-import java.util.ArrayList;
-
+/**
+ * InputHandler handles all inputs sent via keyboard and returns it as a {@link Direction} enum
+ * */
 public class InputHandler {
+    boolean[] keyLocked = new boolean[256];
+
     public InputHandler(){
     }
 
     /**
-     *<p>Checks keyboard inputs and maps it to a direction </p>
+     * Checks the current keyboard input and converts it into a movement direction.
+     * The input is only captured once per press (lock until release)
      * @return Direction
      * */
     public Direction getInputDirection(){
-        if (Gdx.input.isKeyJustPressed(Input.Keys.W) ||
-            Gdx.input.isKeyJustPressed(Input.Keys.UP))
+        if (keyPressed(Input.Keys.W) || keyPressed(Input.Keys.UP)) {
             return Direction.UP;
-
-        else if (Gdx.input.isKeyJustPressed(Input.Keys.A) ||
-                 Gdx.input.isKeyJustPressed(Input.Keys.LEFT))
-            return Direction.LEFT;
-
-        else if (Gdx.input.isKeyJustPressed(Input.Keys.S) ||
-                 Gdx.input.isKeyJustPressed(Input.Keys.DOWN))
+        }
+        if (keyPressed(Input.Keys.S) || keyPressed(Input.Keys.DOWN)) {
             return Direction.DOWN;
-
-        else if (Gdx.input.isKeyJustPressed(Input.Keys.D) ||
-                 Gdx.input.isKeyJustPressed(Input.Keys.RIGHT))
+        }
+        if (keyPressed(Input.Keys.A) || keyPressed(Input.Keys.LEFT)) {
+            return Direction.LEFT;
+        }
+        if (keyPressed(Input.Keys.D) || keyPressed(Input.Keys.RIGHT)) {
             return Direction.RIGHT;
+        }
+        return Direction.NONE;
+    }
 
-        else return Direction.NONE;
+    /**
+     * Helper method that checks if a key has been pressed while preventing repeated presses
+     * while the key is held down
+     * */
+    private boolean keyPressed(int key){
+        if(Gdx.input.isKeyPressed(key)){
+            if(!keyLocked[key]){
+                keyLocked[key] = true;
+                return true;
+            }
+        } else{
+            keyLocked[key] = false;
+        }
+        return false;
     }
 }

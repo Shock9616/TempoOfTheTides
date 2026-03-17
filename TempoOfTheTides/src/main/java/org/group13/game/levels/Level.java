@@ -2,7 +2,7 @@ package org.group13.game.levels;
 
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import org.group13.game.inputHandler.InputHandler;
-import org.group13.game.logic.MusicHandler;
+import org.group13.game.music.MusicHandler;
 import org.group13.game.logic.Position;
 import org.group13.game.logic.entities.Entity;
 import org.group13.game.logic.entities.player.Player;
@@ -76,11 +76,11 @@ public abstract class Level {
 
         initGrid();
         buildLayout();
-        spawnPlayer();
-        spawnEnemies();
-        spawnRewards();
         spawnTraps();
         spawnBarriers();
+        spawnRewards();
+        spawnPlayer();
+        spawnEnemies();
     }
 
     /**
@@ -126,6 +126,11 @@ public abstract class Level {
      */
     public int getScore() {
         return score;
+    }
+
+    /** @param score the new score */
+    public void setScore(int score) {
+        this.score = score;
     }
 
     /**
@@ -177,6 +182,13 @@ public abstract class Level {
         return entities.toArray(new Entity[0]);
     }
 
+    /** remove a specific entity*/
+    public void removeEntity(Entity entity) {
+        entity.currentTile().removeEntity(entity);
+        entities.remove(entity);
+    }
+
+    /** @return all tiles in the level as a flat array */
     public Tile[] getTiles() {
         Tile[] flat = new Tile[width * height];
         int i = 0;
@@ -285,5 +297,14 @@ public abstract class Level {
 
     public int getDistance(Position a, Position b) {
         return getDistance(a.getX(), a.getY(), b.getX(), b.getY());
+    }
+
+    /**
+     * Returns a reference to the level's {@link MusicHandler}
+     *
+     * @return the level's {@link MusicHandler}
+     */
+    public MusicHandler getMusicHandler() {
+        return this.musicHandler;
     }
 }

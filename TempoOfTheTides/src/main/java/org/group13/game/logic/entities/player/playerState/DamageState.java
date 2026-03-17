@@ -1,5 +1,6 @@
 package org.group13.game.logic.entities.player.playerState;
 
+import org.group13.game.levels.Level;
 import org.group13.game.logic.entities.Entity;
 import org.group13.game.logic.entities.Trap;
 import org.group13.game.logic.entities.player.Player;
@@ -8,11 +9,18 @@ import org.group13.game.logic.tiles.Tile;
 /**
  * Encapsulates logic that has to do with the {@link Player} taking damage.
  *
- * <p>Upon taking damage, the score is reduced and the {@link Player} is moved back to the previous tile. Afterward,
- * they are transitioned back to the {@link IdleState}.</p>
+ * <p>Upon taking damage, the score is reduced and one of the following happens:
+ * <ul>
+ *     <li>If the score is still > 0, the player is transitioned back into the {@link MoveState} to be moved back to the
+ *     previous tile</li>
+ *     <li>If the score is <= 0, the player loses so they are transitioned to the {@link CaptureState} to handle game
+ *     over logic</li>
+ * </ul>
+ * </p>
  */
 public class DamageState extends PlayerState {
     private final Tile target;
+    private float waitBeatTime;
 
     /**
      * Construct a new damage state that damages the {@link Player} and moves then back to the target {@link Tile}
@@ -21,6 +29,7 @@ public class DamageState extends PlayerState {
      */
     public DamageState(Tile target) {
         this.target = target;
+        waitBeatTime = 0;
     }
 
     @Override
@@ -35,6 +44,17 @@ public class DamageState extends PlayerState {
 
     @Override
     public void process(Player player, float delta) {
+        Level l = Level.getCurrentLevel();
+        if(waitBeatTime != 0) {
+            if (waitBeatTime <= 2 * (60.0 / l.getMusicHandler().getBpm()))
+                waitBeatTime += delta;
+            else {
+                waitBeatTime = 0;
+                player.changeState(new MoveState(this.target, player.currentTile()));
+            }
+            return;
+        }
+
         Trap trap = null;
 
         for (Entity e : player.currentTile().getEntities()) {
@@ -47,15 +67,14 @@ public class DamageState extends PlayerState {
 
         int score = player.getLevel().getScore();
         score -= trap.dealDamage();
-        // TODO: Send score update back to level
+        player.getLevel().setScore(score);
 
         if (score <= 0) {
             // If score <= 0 the player loses
             player.changeState(new CaptureState());
         } else {
             // Otherwise, now that damage has been dealt, move player back to the previous tile after a short delay
-            // TODO: Wait a couple beats before moving back
-            player.changeState(new MoveState(this.target, player.currentTile()));
+            waitBeatTime += delta;
         }
     }
 }

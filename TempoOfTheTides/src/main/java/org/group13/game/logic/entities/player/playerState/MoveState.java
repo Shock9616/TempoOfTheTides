@@ -47,17 +47,20 @@ public class MoveState extends PlayerState {
 
     @Override
     public void process(Player player, float delta) {
-        if (player.getPosition() != this.target.getPosition()) {
-            // TODO: Animate moving between tiles
-        } else {
-            for (Entity e : target.getEntities()) {
-                if (e instanceof Trap) {
-                    player.changeState(new DamageState(previous));
-                } else if (e instanceof Enemy) {
-                    player.changeState(new CaptureState());
-                } else {
-                    player.changeState(new IdleState());
-                }
+        // TODO: Animate moving between tiles (polish)
+
+        player.getPosition().setX(target.getPosition().getX());
+        player.getPosition().setY(target.getPosition().getY());
+        previous.removeEntity(player);
+        target.addEntity(player);
+
+        for (Entity e : target.getEntities()) {
+            if (e instanceof Trap) {
+                player.changeState(new DamageState(previous));
+            } else if (e instanceof Enemy) {
+                player.changeState(new CaptureState());
+            } else {
+                player.changeState(new IdleState());
             }
         }
     }

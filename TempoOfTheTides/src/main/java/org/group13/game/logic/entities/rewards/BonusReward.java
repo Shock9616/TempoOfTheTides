@@ -3,6 +3,7 @@ package org.group13.game.logic.entities.rewards;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import org.group13.game.levels.Level;
 import org.group13.game.logic.Position;
+import org.group13.game.logic.entities.Enemy;
 import org.group13.game.logic.tiles.Tile;
 
 public class BonusReward extends Reward {
@@ -33,7 +34,16 @@ public class BonusReward extends Reward {
      * @param delta the amount of time that has passed since the last frame
      */
     @Override
-    public void process(float delta) { this.lifeTime -= delta;}
+    public void process(float delta) {
+        Level l = Level.getCurrentLevel();
+        if(Enemy.containsPlayer(this.currentTile())){
+            l.setScore(l.getScore() + this.rewardAmount);
+            l.removeEntity(this);
+        }else{
+            this.lifeTime -= delta;
+            if(this.lifeTime <= 0) l.removeEntity(this);
+        }
+    }
 
     /**
      * Return the reward amount.

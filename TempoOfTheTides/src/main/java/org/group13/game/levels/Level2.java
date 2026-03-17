@@ -1,6 +1,8 @@
 package org.group13.game.levels;
 
-import org.group13.game.logic.MusicHandler;
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.audio.Music;
+import org.group13.game.music.MusicHandler;
 
 /**
  * Level 2 configuration.
@@ -14,7 +16,9 @@ public class Level2 extends Level {
      */
     private Level2() {
         super(12, 12);
-        this.musicHandler = new MusicHandler();
+        Music music = Gdx.audio.newMusic(Gdx.files.internal("src/main/resources/music/TempoOfTheTides.wav"));
+        this.musicHandler = new MusicHandler(music, 100);
+        this.musicHandler.startLoop();
     }
 
     /**
