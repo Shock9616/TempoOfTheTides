@@ -71,6 +71,9 @@ public abstract class Level {
         this.height = height;
         this.entities = new ArrayList<>();
 
+        // Initialize score for the level
+        this.score = 0;
+
         initGrid();
         buildLayout();
         spawnPlayer();
@@ -116,9 +119,32 @@ public abstract class Level {
      */
     protected abstract void buildLayout();
 
-    /** @return the current score */
+    /**
+     * Returns the current score.
+     *
+     * @return level score
+     */
     public int getScore() {
         return score;
+    }
+
+    /**
+     * Adds the specified amount to the score.
+     *
+     * <p>Ensures score does not go below zero.</p>
+     *
+     * @param amount value to add (can be negative)
+     */
+    public void addScore(int amount) {
+        score += amount;
+        if (score < 0) score = 0;
+    }
+
+    /**
+     * Resets the score to zero.
+     */
+    public void resetScore() {
+        score = 0;
     }
 
     /**
@@ -139,30 +165,18 @@ public abstract class Level {
         return lost;
     }
 
-    /**
-     * Returns the width of the level in tiles.
-     *
-     * @return level width
-     */
     public int getWidth() {
         return width;
     }
 
-    /**
-     * Returns the height of the level in tiles.
-     *
-     * @return level height
-     */
     public int getHeight() {
         return height;
     }
 
-    /** @return all entities currently in the level */
     public Entity[] getEntities() {
         return entities.toArray(new Entity[0]);
     }
 
-    /** @return all tiles in the level as a flat array */
     public Tile[] getTiles() {
         Tile[] flat = new Tile[width * height];
         int i = 0;
@@ -176,13 +190,6 @@ public abstract class Level {
         return flat;
     }
 
-    /**
-     * Returns the tile at the specified grid coordinates.
-     *
-     * @param x tile x coordinate
-     * @param y tile y coordinate
-     * @return the tile, or null if out of bounds
-     */
     public Tile getTileAt(int x, int y) {
         if (x < 0 || x >= width || y < 0 || y >= height) {
             return null;
@@ -190,119 +197,53 @@ public abstract class Level {
         return grid[x][y];
     }
 
-    /**
-     * Replaces the tile at the specified coordinates.
-     *
-     * @param x    tile x coordinate
-     * @param y    tile y coordinate
-     * @param tile tile to place
-     */
     protected void setTileAt(int x, int y, Tile tile) {
         grid[x][y] = tile;
     }
 
-    /**
-     * Sets the start tile for the level.
-     *
-     * @param x tile x coordinate
-     * @param y tile y coordinate
-     */
     protected void setStartTile(int x, int y) {
         StartTile t = new StartTile(new Position(x, y), new Sprite());
         setTileAt(x, y, t);
         startTile = t;
     }
 
-    /**
-     * Sets the end tile for the level.
-     *
-     * @param x tile x coordinate
-     * @param y tile y coordinate
-     */
     protected void setEndTile(int x, int y) {
         EndTile t = new EndTile(new Position(x, y), new Sprite());
         setTileAt(x, y, t);
         endTile = t;
     }
 
-    /**
-     * Sets the rectangular playable area for this level.
-     *
-     * <p>The playable area is defined by its top-left and bottom-right tile
-     * coordinates, inclusive.</p>
-     *
-     * @param startX x-coordinate of the top-left playable tile
-     * @param startY y-coordinate of the top-left playable tile
-     * @param endX   x-coordinate of the bottom-right playable tile
-     * @param endY   y-coordinate of the bottom-right playable tile
-     */
     protected void setPlayableArea(int startX, int startY, int endX, int endY) {
         playableAreaStart = new Position(startX, startY);
         playableAreaEnd = new Position(endX, endY);
     }
 
-    /**
-     * Returns the top-left position of the playable area.
-     *
-     * @return the top-left playable position, or {@code null} if not set
-     */
     public Position getPlayableAreaStart() {
         return playableAreaStart;
     }
 
-    /**
-     * Returns the bottom-right position of the playable area.
-     *
-     * @return the bottom-right playable position, or {@code null} if not set
-     */
     public Position getPlayableAreaEnd() {
         return playableAreaEnd;
     }
 
-    /**
-     * Returns the top-left tile of the playable area.
-     *
-     * @return the starting playable tile, or {@code null} if the playable area
-     *         has not been set
-     */
     public Tile getPlayableAreaStartTile() {
-        if (playableAreaStart == null) {
-            return null;
-        }
+        if (playableAreaStart == null) return null;
         return getTileAt(playableAreaStart.getX(), playableAreaStart.getY());
     }
 
-    /**
-     * Returns the bottom-right tile of the playable area.
-     *
-     * @return the ending playable tile, or {@code null} if the playable area
-     *         has not been set
-     */
     public Tile getPlayableAreaEndTile() {
-        if (playableAreaEnd == null) {
-            return null;
-        }
+        if (playableAreaEnd == null) return null;
         return getTileAt(playableAreaEnd.getX(), playableAreaEnd.getY());
     }
 
-    /**
-     * Places an entity onto a tile and registers it in the level.
-     *
-     * @param entity entity to place
-     * @param x      tile x coordinate
-     * @param y      tile y coordinate
-     */
     protected void placeEntity(Entity entity, int x, int y) {
         Tile tile = getTileAt(x, y);
-        if (tile == null) {
-            return;
-        }
+        if (tile == null) return;
 
         tile.addEntity(entity);
         entities.add(entity);
     }
 
-    /** Spawns the player on the start tile. */
     protected void spawnPlayer() {
         if (startTile == null) {
             throw new IllegalStateException("StartTile not set.");
@@ -313,44 +254,23 @@ public abstract class Level {
         entities.add(player);
     }
 
-    /** Spawns enemies for the level. Subclasses should override. */
     protected void spawnEnemies() {}
-
-    /** Spawns rewards for the level. Subclasses should override. */
     protected void spawnRewards() {}
-
-    /** Spawns traps for the level. Subclasses should override. */
     protected void spawnTraps() {}
-
-    /** Spawns barriers for the level. Subclasses should override. */
     protected void spawnBarriers() {}
 
-    /**
-     * Called when the player completes the level.
-     */
     public void win() {
         won = true;
         System.out.println("Level complete!");
     }
 
-    /**
-     * Called when the player loses the level.
-     */
     public void lose() {
         lost = true;
         System.out.println("Game Over!");
     }
 
-    /**
-     * Returns the tracing radius (in tiles).
-     *
-     * <p>Enemies should start tracing when distance(player, enemy) <= this value.</p>
-     *
-     * <p>Scaled by map size so different levels feel consistent.</p>
-     */
     public int getTraceDistance() {
         int smallerSide = Math.min(width, height);
-
         int d = (int) Math.ceil(smallerSide / 2.5);
 
         if (d < 3) d = 3;
@@ -359,26 +279,10 @@ public abstract class Level {
         return d;
     }
 
-    /**
-     * Returns the Manhattan distance between two tile coordinates.
-     *
-     * @param x1 tile x of first point
-     * @param y1 tile y of first point
-     * @param x2 tile x of second point
-     * @param y2 tile y of second point
-     * @return Manhattan distance in tiles
-     */
     public int getDistance(int x1, int y1, int x2, int y2) {
         return Math.abs(x1 - x2) + Math.abs(y1 - y2);
     }
 
-    /**
-     * Returns the Manhattan distance between two Positions using their tile coordinates.
-     *
-     * @param a first position
-     * @param b second position
-     * @return Manhattan distance in tiles
-     */
     public int getDistance(Position a, Position b) {
         return getDistance(a.getX(), a.getY(), b.getX(), b.getY());
     }
