@@ -360,7 +360,7 @@ public abstract class Level {
             throw new IllegalStateException("StartTile not set.");
         }
 
-        Player player = new Player(new Sprite(), startTile.getPosition(), this, new InputHandler());
+        Player player = new Player(new Sprite(), new Position(startTile.getPosition().getX(), startTile.getPosition().getY()), this, new InputHandler());
         startTile.addEntity(player);
         entities.add(player);
     }
