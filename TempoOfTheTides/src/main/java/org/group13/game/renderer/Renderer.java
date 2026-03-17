@@ -132,53 +132,7 @@ public class Renderer {
         trap = new Texture("textures/trap.png");
         spriteTrap = new Sprite(trap);
     }
-    //testing method, will delete once drawTiles() and drawEntities() are working
-    public void test(SpriteBatch batch){
-        //clearScreen(); //test1
-        //viewport.apply();
-        //batch.setProjectionMatrix(viewport.getCamera().combined);
-        //batch.setProjectionMatrix(camera.combined);
-        //camera.update();
-        //batch.setProjectionMatrix(camera.combined);
 
-        //batch.draw(backgroundTile, 0*64, 1*64); //test1
-
-        Texture tile = new Texture("textures/tile.png");
-        Sprite[] tiles = new Sprite[4];
-
-        tiles[0] = createTile(tile, 0, 0);
-        tiles[1] = createTile(tile, 1, 0);
-        tiles[2] = createTile(tile, 2, 0);
-        tiles[3] = createTile(tile, 3, 0);
-        //Tile[] tiles = level.getTiles();
-        //System.out.println("drawing");
-        //Sprite T = createTile(tile, 10, 10);
-
-        for (Sprite t : tiles){
-            //sprite = tile.getSprite();
-            t.draw(batch);
-        }
-
-    }
-    public void drawSingle(float x, float y){
-        spriteBackground.setSize(1,1);
-        spriteBackground.setPosition(x, y);
-        spriteBackground.draw(batch);
-        System.out.println("---- Drawing sprite at: (" + x + ", " + y + ")");
-
-    }
-
-    //debug helper method
-    private Sprite createTile(Texture tileTexture, float x, float y){
-        int tileWidth = 1;
-        int tileHeight = 1;
-
-        Sprite sprite = new Sprite(tileTexture);
-        sprite.setSize(tileWidth,tileHeight);
-        sprite.setPosition(x,y);
-
-        return sprite;
-    }
     /**
      * Renders a single frame of the game world
      *
@@ -195,18 +149,11 @@ public class Renderer {
         }
 
         clearScreen();
+
         batch.setProjectionMatrix(camera.combined);
         batch.begin();
 
-        //Debug single draws
-        //System.out.println();
-        //drawSingle(0,0);
-        //drawSingle(14,9);
-        //drawSingle(1.5f,2f);
-        //drawSingle(11,11);
-
         drawBackground();
-        //test(batch); //draws tiles
         drawTiles(level);
         drawEntities(level);
 
@@ -278,17 +225,6 @@ public class Renderer {
             spriteBackground.setPosition(worldWidth - 1, y);
             spriteBackground.draw(batch);
         }
-
-        /*for(int x = 0; x < worldWidth; x++){
-            for(int y = 0; y < worldHeight; y++){
-                if(x == 0 || x == worldWidth-1 || y == 0 || y == 1 ||
-                        y == worldHeight-1 || y == worldHeight - 2){
-                    spriteBackground.setSize(1,1);
-                    spriteBackground.setPosition(x, y);
-                    spriteBackground.draw(batch);
-                }
-            }
-        } */
     }
 
     /**
