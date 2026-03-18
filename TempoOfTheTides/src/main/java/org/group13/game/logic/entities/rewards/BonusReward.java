@@ -1,5 +1,6 @@
 package org.group13.game.logic.entities.rewards;
 
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import org.group13.game.levels.Level;
 import org.group13.game.logic.Position;
@@ -12,13 +13,14 @@ public class BonusReward extends Reward {
     /**
      * Construct a new entity and place it on the {@link Tile} at the provided {@link Position}.
      *
-     * @param sprite   the {@link Sprite} to use when drawing this entity
      * @param position the {@link Position} the new entity should be placed
+     * @param level    the {@link Level} the new entity should be placed
      * @param rewardAmount the amount of score this reward would give
      * @param lifeTime the remaining exists time of this reward
      */
-    public BonusReward(Sprite sprite, Position position, Level level, int rewardAmount, int lifeTime) {
-        super(sprite, position, level, rewardAmount);
+    public BonusReward(Position position, Level level, int rewardAmount, int lifeTime) {
+        Sprite bonusReward_sprite = new Sprite(new Texture("textures/bonus reward.png"));
+        super(bonusReward_sprite, position, level, rewardAmount);
         this.lifeTime = lifeTime;
     }
 

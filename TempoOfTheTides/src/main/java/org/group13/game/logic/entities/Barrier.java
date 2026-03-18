@@ -1,5 +1,6 @@
 package org.group13.game.logic.entities;
 
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import org.group13.game.levels.Level;
 import org.group13.game.logic.Position;
@@ -10,10 +11,13 @@ public class Barrier extends Entity {
     /**
      * Construct a new entity and place it on the {@link Tile} at the provided {@link Position}.
      *
-     * @param sprite   the {@link Sprite} to use when drawing this entity
      * @param position the {@link Position} the new entity should be placed
+     * @param level    the {@link Level} the new entity should be placed
      */
-    public Barrier(Position position, Sprite sprite, Level level) { super(sprite, position, level);}
+    public Barrier(Position position, Level level) {
+        Sprite barrier_sprite = new Sprite(new Texture("textures/barrier.png"));
+        super(barrier_sprite, position, level);
+    }
 
     /**
      * Called when an entity is done being loaded into the game.

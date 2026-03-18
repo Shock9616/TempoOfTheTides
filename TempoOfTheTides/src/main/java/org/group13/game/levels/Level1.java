@@ -121,22 +121,22 @@ public class Level1 extends Level {
     }
 
     private void placeEnemy(int x, int y) {
-        placeEntity(new Enemy(new Sprite(), new Position(x, y), this), x, y);
+        placeEntity(new Enemy(new Position(x, y), this), x, y);
     }
 
     private void placeTrap(int x, int y, int damage) {
-        placeEntity(new Trap(new Position(x, y), new Sprite(), this, damage), x, y);
+        placeEntity(new Trap(new Position(x, y), this, damage), x, y);
     }
 
     private void placeBarrier(int x, int y) {
-        placeEntity(new Barrier(new Position(x, y), new Sprite(), this), x, y);
+        placeEntity(new Barrier(new Position(x, y), this), x, y);
     }
 
     private void placeRegularReward(int x, int y, int amount) {
-        placeEntity(new RegularReward(new Sprite(), new Position(x, y), this, amount), x, y);
+        placeEntity(new RegularReward(new Position(x, y), this, amount), x, y);
     }
 
     private void placeBonusReward(int x, int y, int amount, int lifeTime) {
-        placeEntity(new BonusReward(new Sprite(), new Position(x, y), this, amount, lifeTime), x, y);
+        placeEntity(new BonusReward(new Position(x, y), this, amount, lifeTime), x, y);
     }
 }
