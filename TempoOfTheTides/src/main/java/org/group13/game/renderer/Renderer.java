@@ -24,7 +24,10 @@ import org.group13.game.logic.entities.rewards.RegularReward;
 import org.group13.game.logic.tiles.EndTile;
 import org.group13.game.logic.tiles.StartTile;
 import org.group13.game.logic.tiles.Tile;
-import org.group13.game.menu.Menu;
+//import org.group13.game.menu.Menu;
+import org.group13.game.levels.Menu;
+
+import java.util.ArrayList;
 
 /**
  * Responsible for rendering all visual game entities to screen.
@@ -188,10 +191,14 @@ public class Renderer {
         batch.setProjectionMatrix(camera.combined);
         batch.begin();
 
-        drawBackground();
-        drawTiles(level);
-        drawEntities(level);
-        drawHUD(level);
+        if(currentLevel instanceof Menu){
+            drawMenu();
+        } else {
+            drawBackground();
+            drawTiles(level);
+            drawEntities(level);
+            drawHUD(level);
+        }
 
         batch.end();
     }
@@ -358,86 +365,26 @@ public class Renderer {
         font.draw(batch, scoreText, camera.position.x - worldWidth / 2, camera.position.y - worldHeight / 2);
     }
 
-    public boolean renderMenu(Menu menu) {
-        float playableWidth = menu.getWidth();
-        float playableHeight = menu.getHeight();
 
-        worldWidth = playableWidth + marginLeftRight * 2f;
-        worldHeight = playableHeight + marginTop * 2f;
+    private void drawMenu(){
+        Menu menu = (Menu) currentLevel;
+        ArrayList<Sprite> sprites = menu.getSprites();
 
-        camera.viewportWidth = worldWidth;
-        camera.viewportHeight = worldHeight;
-        camera.position.set(playableWidth / 2f, playableHeight / 2f, 0);
-        camera.update();
-
-        viewport.setWorldSize(worldWidth, worldHeight);
-        viewport.update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), true);
-
-        boolean inMenu = getMouseInput(camera);
-
-        clearScreen();
-
-        batch.setProjectionMatrix(camera.combined);
-        batch.begin();
-        drawMenu();
-        batch.end();
-
-        return inMenu;
-    }
-
-    private void drawMenu() {
-        spriteMenu.draw(batch);
-        spriteLevel1.draw(batch);
-        spriteLevel2.draw(batch);
-    }
-
-    private boolean getMouseInput(Camera camera) {
-        Vector3 mouse = new Vector3();
-        mouse.set(Gdx.input.getX(), Gdx.input.getY(), 0);
-        camera.unproject(mouse);
-        float mouseX = mouse.x;
-        float mouseY = mouse.y;
-
-        //parameters for size of clickable area's of levelx
-        float widthL1 = spriteLevel1.getWidth();
-        float widthL2 = spriteLevel2.getWidth();
-
-        float heightL1 = spriteLevel1.getHeight();
-        float heightL2 = spriteLevel2.getHeight();
-
-        float xL1 = spriteLevel1.getX();
-        float xL2 = spriteLevel2.getX();
-
-        float yL1 = spriteLevel1.getY();
-        float yL2 = spriteLevel2.getY();
-
-        boolean l1Box = mouseX >= xL1 &&
-                mouseX <= xL1 + widthL1 &&
-                mouseY >= yL1 &&
-                mouseY <= yL1 + heightL1;
-
-        boolean l2Box = mouseX >= xL2 &&
-                mouseX <= xL2 + widthL2 &&
-                mouseY >= yL2 &&
-                mouseY <= yL2 + heightL2;
-
-        //check if mouse in button and is left-clicked
-        if (l1Box && Gdx.input.isButtonJustPressed(Input.Buttons.LEFT)) {
-            System.out.println("select level 1");
-            currentLevelNum = 1;
-            return false;
+        //TODO: optimize draw algorithm
+        for(int x = 0; x < worldWidth; x++){
+            for(int y = 0; y < worldHeight; y++){
+                spriteBackground.setSize(1, 1);
+                spriteBackground.setPosition(x, y);
+                spriteBackground.draw(batch);
+            }
         }
-        if (l2Box && Gdx.input.isButtonJustPressed(Input.Buttons.LEFT)) {
-            System.out.println("select level 2");
-            currentLevelNum = 2;
-            return false;
+
+        //draw all sprites assuming size/pos have been set
+        for(Sprite s : sprites){
+            s.draw(batch);
         }
-        return true;
 
-    }
 
-    public int getCurrentLevelNum(){
-        return currentLevelNum;
     }
 
     /**
@@ -463,4 +410,12 @@ public class Renderer {
         batch.dispose();
         background.dispose();
     }
+
+    /**
+     * returns camera object
+     * */
+    public Camera getCamera() {
+        return camera;
+    }
 }
+
