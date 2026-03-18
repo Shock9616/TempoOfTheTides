@@ -1,5 +1,7 @@
 package org.group13.game.logic.entities.player.playerState;
 
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.Sprite;
 import org.group13.game.logic.entities.player.Player;
 
 /**
@@ -8,12 +10,13 @@ import org.group13.game.logic.entities.player.Player;
 public class CaptureState extends PlayerState {
     @Override
     public void enter(Player player) {
-
+        Texture captureTexture = new Texture("textures/robber.png"); // TODO: Update texture for CaptureState (maybe)
+        Sprite captureSprite = new Sprite(captureTexture);
+        player.setSprite(captureSprite);
     }
 
     @Override
     public void exit(Player player) {
-
     }
 
     @Override

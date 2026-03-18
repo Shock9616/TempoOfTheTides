@@ -1,5 +1,6 @@
 package org.group13.game.logic.tiles;
 
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import org.group13.game.logic.Position;
 import org.group13.game.logic.entities.Entity;
@@ -14,7 +15,10 @@ public class EndTile extends Tile {
      *
      * @param position the {@link Position} of the tile
      */
-    public EndTile(Position position, Sprite sprite) {
-        super(position, sprite);
+    public EndTile(Position position) {
+        super(position);
+
+        Texture startTileTexture = new Texture("textures/endtile.png");
+        this.sprite = new Sprite(startTileTexture);
     }
 }

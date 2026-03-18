@@ -1,5 +1,6 @@
 package org.group13.game.logic.entities.player;
 
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import org.group13.game.Direction;
 import org.group13.game.inputHandler.InputHandler;
@@ -21,12 +22,15 @@ public class Player extends Entity {
     /**
      * Construct a new player and place them in the {@link IdleState}.
      *
-     * @param sprite       the {@link Sprite} to use when drawing the player
      * @param position     the {@link Position} to place the player at
      * @param inputHandler a reference to the {@link InputHandler} to use to read player inputs
      */
-    public Player(Sprite sprite, Position position, Level level, InputHandler inputHandler) {
-        super(sprite, position, level);
+    public Player(Position position, Level level, InputHandler inputHandler) {
+        // Idle is initial state, so use it by default
+        Texture idleTexture = new Texture("textures/robber.png");
+        Sprite idleSprite = new Sprite(idleTexture);
+
+        super(idleSprite, position, level);
         this.state = new IdleState();
         this.inputHandler = inputHandler;
     }

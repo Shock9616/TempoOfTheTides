@@ -1,10 +1,11 @@
 package org.group13.game.logic.entities.player.playerState;
 
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.Sprite;
 import org.group13.game.Direction;
 import org.group13.game.logic.entities.Barrier;
 import org.group13.game.logic.entities.Enemy;
 import org.group13.game.logic.entities.Entity;
-import org.group13.game.logic.entities.Trap;
 import org.group13.game.logic.entities.player.Player;
 import org.group13.game.logic.entities.rewards.Reward;
 import org.group13.game.logic.tiles.Tile;
@@ -27,7 +28,9 @@ import java.time.Instant;
 public class IdleState extends PlayerState {
     @Override
     public void enter(Player player) {
-
+        Texture idleTexture = new Texture("textures/robber.png");
+        Sprite idleSprite = new Sprite(idleTexture);
+        player.setSprite(idleSprite);
     }
 
     @Override
@@ -45,7 +48,7 @@ public class IdleState extends PlayerState {
         boolean tripped = false;
 
         //if user haven't pressed any button
-        if(target == player.currentTile()) validMove = false;
+        if (target == player.currentTile()) validMove = false;
 
         // Check if the target tile has a barrier on it
         for (Entity e : target.getEntities()) {

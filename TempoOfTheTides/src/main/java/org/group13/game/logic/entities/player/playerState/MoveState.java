@@ -1,5 +1,7 @@
 package org.group13.game.logic.entities.player.playerState;
 
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.Sprite;
 import org.group13.game.logic.entities.Barrier;
 import org.group13.game.logic.entities.Enemy;
 import org.group13.game.logic.entities.Entity;
@@ -37,7 +39,9 @@ public class MoveState extends PlayerState {
 
     @Override
     public void enter(Player player) {
-
+        Texture moveTexture = new Texture("textures/robber.png"); // TODO: Update texture for MoveState (maybe)
+        Sprite moveSprite = new Sprite(moveTexture);
+        player.setSprite(moveSprite);
     }
 
     @Override
@@ -48,6 +52,7 @@ public class MoveState extends PlayerState {
     @Override
     public void process(Player player, float delta) {
         // TODO: Animate moving between tiles (polish)
+        // TODO: Short timer to prevent spamming
 
         player.getPosition().setX(target.getPosition().getX());
         player.getPosition().setY(target.getPosition().getY());
