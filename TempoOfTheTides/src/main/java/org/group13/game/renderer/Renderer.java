@@ -51,44 +51,6 @@ public class Renderer {
     private Texture background;
     private Sprite spriteBackground;
 
-    private Texture barrier;
-    private Sprite spriteBarrier;
-
-    private Texture bonusReward;
-    private Sprite spriteBonusReward;
-
-    private Texture endtile;
-    private Sprite spriteEndtile;
-
-    private Texture floor;
-    private Sprite spriteFloor;
-
-    private Texture greenbarrier;
-    private Sprite spriteGreenbarrier;
-
-    private Texture pirate;
-    private Sprite spritePirate;
-
-    private Texture reward;
-    private Sprite spriteReward;
-
-    private Texture robber;
-    private Sprite spriteRobber;
-
-    private Texture starttile;
-    private Sprite spriteStarttile;
-
-    private Texture menu;
-    private Sprite spriteMenu;
-
-    private Texture level1;
-    private Sprite spriteLevel1;
-
-    private Texture level2;
-    private Sprite spriteLevel2;
-
-    private Texture trap;
-    private Sprite spriteTrap;
     private BitmapFont font;
 
 
@@ -117,53 +79,6 @@ public class Renderer {
 
         background = new Texture("textures/background.png");
         spriteBackground = new Sprite(background);
-
-        barrier = new Texture("textures/barrier.png");
-        spriteBarrier = new Sprite(barrier);
-
-        bonusReward = new Texture("textures/bonus reward.png");
-        spriteBonusReward = new Sprite(bonusReward);
-
-        endtile = new Texture("textures/endtile.png");
-        spriteEndtile = new Sprite(endtile);
-
-        floor = new Texture("textures/floor.png");
-        spriteFloor = new Sprite(floor);
-
-        greenbarrier = new Texture("textures/greenbarrier.png");
-        spriteGreenbarrier = new Sprite(greenbarrier);
-
-        pirate = new Texture("textures/pirate.png");
-        spritePirate = new Sprite(pirate);
-
-        reward = new Texture("textures/reward.png");
-        spriteReward = new Sprite(reward);
-
-        robber = new Texture("textures/robber.png");
-        spriteRobber = new Sprite(robber);
-
-        starttile = new Texture("textures/starttile.png");
-        spriteStarttile = new Sprite(starttile);
-
-        trap = new Texture("textures/trap.png");
-        spriteTrap = new Sprite(trap);
-
-        menu = new Texture("textures/menu.png");
-        spriteMenu = new Sprite(menu);
-
-        level1 = new Texture("textures/level1.png");
-        spriteLevel1 = new Sprite(level1);
-
-        level2 = new Texture("textures/level2.png");
-        spriteLevel2 = new Sprite(level2);
-
-        spriteMenu.setSize(10, 1);
-        spriteLevel1.setSize(10, 1);
-        spriteLevel2.setSize(10,1);
-
-        spriteMenu.setPosition(0, 0);
-        spriteLevel1.setPosition(0, 2);
-        spriteLevel2.setPosition(0, 4);
 
         font = new BitmapFont(); // Use default font for now
         font.setUseIntegerPositions(false);
@@ -292,18 +207,7 @@ public class Renderer {
             pos = tile.getPosition();
             x = pos.getX();
             y = pos.getY();
-
-            switch (tile) {
-                case StartTile st -> {
-                    sprite = spriteStarttile;
-                }
-                case EndTile et -> {
-                    sprite = spriteEndtile;
-                }
-                default -> {
-                    sprite = spriteFloor;
-                }
-            }
+            sprite = tile.getSprite();
             sprite.setSize(1, 1);
             sprite.setPosition(x + marginLeftRight, y + marginTop);
             sprite.draw(batch);
@@ -328,30 +232,7 @@ public class Renderer {
             pos = entity.getPosition();
             x = pos.getX();
             y = pos.getY();
-            switch (entity) {
-                case Barrier b -> {
-                    sprite = spriteBarrier;
-                }
-                case Enemy e -> {
-                    sprite = spritePirate;
-                }
-                case Trap t -> {
-                    sprite = spriteTrap;
-                }
-                case BonusReward br -> {
-                    sprite = spriteBonusReward;
-                }
-                case RegularReward rr -> {
-                    sprite = spriteReward;
-                }
-                case Player p -> {
-                    sprite = spriteRobber;
-                }
-                default -> {
-                    sprite = spriteFloor;
-                }
-
-            }
+            sprite = entity.getSprite();
             sprite.setSize(1, 1);
             sprite.setPosition(x + marginLeftRight, y + marginTop);
             sprite.draw(batch);
