@@ -1,5 +1,6 @@
 package org.group13.game.logic.entities;
 
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import org.group13.game.Direction;
 import org.group13.game.levels.Level;
@@ -15,16 +16,22 @@ import java.util.Random;
 public class Enemy extends Entity {
     //this variable store the time start from last movement
     private float moveTime;
+    //this variable store the state of enemy (random move or tracing the player
+    private boolean tracing;
+    //this variable store the range of randomly moving
+    //private tile[] range;
 
     /**
      * Construct a new enemy and place it on the {@link Tile} at the provided {@link Position}.
      *
-     * @param sprite   the {@link Sprite} to use when drawing this entity
      * @param position the {@link Position} the new entity should be placed
+     * @param level    the {@link Level} the new entity should be placed
      */
-    public Enemy(Sprite sprite, Position position, Level level){
-        super(sprite, position, level);
+    public Enemy(Position position, Level level){
+        Sprite enemy_sprite = new Sprite(new Texture("textures/pirate.png"));
+        super(enemy_sprite, position, level);
         moveTime = 0;
+        tracing = false;
     }
 
     /**
@@ -370,7 +377,8 @@ public class Enemy extends Entity {
 
         //check whether the distance reach the tracing point or not
         if(result == null || result.distance > l.getTraceDistance()) {
-            //if it's far away
+            //if it's far away, not tracing
+            this.tracing = false;
             //random pick
             Random rand = new Random();
             int dir = rand.nextInt(enableDir[4]);
@@ -394,8 +402,16 @@ public class Enemy extends Entity {
                     return l.getTileAt(this.position.getX(), this.position.getY() + 1);
             }
         }else{
-            //if it's close
+            //if it's close, is tracing
+            this.tracing = true;
             return result.firstTile;
         }
     }
+
+    /**
+     * This function the state of enemy. Whether the enemy is randomly moving or tracing the player
+     *
+     * @return  the state of the variable tracing.
+     */
+    public boolean isTracing() { return tracing;}
 }

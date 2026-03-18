@@ -1,5 +1,6 @@
 package org.group13.game.logic.entities;
 
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import org.group13.game.levels.Level;
 import org.group13.game.logic.Position;
@@ -11,12 +12,13 @@ public class Trap extends Entity {
     /**
      * Construct a new entity and place it on the {@link Tile} at the provided {@link Position}.
      *
-     * @param sprite   the {@link Sprite} to use when drawing this entity
      * @param position the {@link Position} the new entity should be placed
+     * @param level    the {@link Level} the new entity should be placed
      * @param damage   the damage this trap would cause
      */
-    public Trap(Position position, Sprite sprite, Level level, int damage) {
-        super(sprite, position, level);
+    public Trap(Position position, Level level, int damage) {
+        Sprite trap_sprite = new Sprite(new Texture("textures/trap.png"));
+        super(trap_sprite, position, level);
         this.damage = damage;
     }
 
