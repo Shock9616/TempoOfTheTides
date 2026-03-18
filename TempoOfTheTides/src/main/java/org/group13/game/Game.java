@@ -102,7 +102,7 @@ public class Game implements ApplicationListener {
     public void render() {
         //updates all entities
         if(updateEntities){
-            createEntitiesArray();
+            updateEntitiesArray();
         }
 
         if(currentLevel instanceof Menu){
@@ -207,7 +207,7 @@ public class Game implements ApplicationListener {
 
     }
 
-    private void createEntitiesArray(){
+    private void updateEntitiesArray(){
         if(this.currentLevel instanceof Menu){
             return;
         }
