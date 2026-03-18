@@ -3,15 +3,21 @@ package org.group13.game;
 
 import com.badlogic.gdx.ApplicationListener;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
+import com.badlogic.gdx.graphics.Camera;
+import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.math.Vector3;
 import org.group13.game.inputHandler.InputHandler;
 import org.group13.game.levels.Level;
 import org.group13.game.levels.Level1;
+import org.group13.game.levels.Level2;
+import org.group13.game.levels.Menu;
+
 import org.group13.game.logic.entities.Enemy;
 import org.group13.game.logic.entities.Entity;
 import org.group13.game.logic.entities.player.Player;
 import org.group13.game.logic.entities.rewards.Reward;
-import org.group13.game.menu.Menu;
 import org.group13.game.renderer.Renderer;
 import org.group13.game.saveManager.Save;
 import org.group13.game.saveManager.SaveManager;
@@ -28,8 +34,7 @@ import java.util.Iterator;
  * */
 public class Game implements ApplicationListener {
     private Level currentLevel;
-    private Menu menu;
-    private static boolean inMenu;
+    private boolean updateEntities; //check if {@link enemies,rewards} need to be updated
 
     private Level[] levels;
     private Renderer renderer;
@@ -37,6 +42,7 @@ public class Game implements ApplicationListener {
     private Player player;
     private ArrayList<Entity> enemies;
     private ArrayList<Entity> rewards;
+    private ArrayList<Sprite> menuSprites;
 
     private Save save;
     private SaveManager saveManager;
@@ -53,10 +59,11 @@ public class Game implements ApplicationListener {
      * */
     @Override
     public void create() {
-        currentLevel = Level1.getInstance();
+        currentLevel = Menu.getInstance();
+        Menu menu = (Menu) currentLevel;
+        menuSprites = menu.getSprites();
 
-        menu = new Menu();
-        inMenu = true;
+        updateEntities = false;
 
         renderer = new Renderer(15, 10);
 
@@ -64,17 +71,8 @@ public class Game implements ApplicationListener {
         enemies = new ArrayList<>();
         rewards = new ArrayList<>();
 
-        for (Entity e : currentLevel.getEntities()){
-            if (e instanceof Player){
-                player = (Player) e;
-                System.out.println("Player found");
-            }
-            else if (e instanceof Enemy){
-                enemies.add(e);
-            }else if (e instanceof Reward){
-                rewards.add(e);
-            }
-        }
+        //createEntitiesArray(); //probably not needed
+
         saveManager = new SaveManager();
         save = saveManager.readSave();
         //note: to change hi-score, level lock, use save.set___()
@@ -102,13 +100,20 @@ public class Game implements ApplicationListener {
      */
     @Override
     public void render() {
-        if(!inMenu){
+        //updates all entities
+        if(updateEntities){
+            createEntitiesArray();
+        }
+
+        if(currentLevel instanceof Menu){
+            draw();
+            inputMenu();
+        }
+        else{
             input();
             logic();
             draw();
-        }
-        else {
-            drawMenu();
+            updateEntities = false;
         }
     }
     /**
@@ -121,12 +126,6 @@ public class Game implements ApplicationListener {
     private void draw(){
         batch.begin();
         renderer.renderFrame(currentLevel);
-        batch.end();
-    }
-
-    private void drawMenu(){
-        batch.begin();
-        inMenu = renderer.renderMenu(this.menu);
         batch.end();
     }
 
@@ -154,8 +153,77 @@ public class Game implements ApplicationListener {
         player.process(delta);
     }
 
-    public static void setInMenu(boolean state){
-        inMenu = state;
+    //used for menu only
+    private void inputMenu() {
+        Camera camera = renderer.getCamera();
+
+        Vector3 mouse = new Vector3();
+        mouse.set(Gdx.input.getX(), Gdx.input.getY(), 0);
+        camera.unproject(mouse);
+        float mouseX = mouse.x;
+        float mouseY = mouse.y;
+
+        //in menuSprites, order is always top to bottom
+        //0:TempoOfTides logo, 1:Level1 button ...
+        //parameters for size of clickable area's of levelx
+        float widthL1 = menuSprites.get(1).getWidth();
+        float widthL2 = menuSprites.get(2).getWidth();
+
+        float heightL1 = menuSprites.get(1).getHeight();
+        float heightL2 = menuSprites.get(2).getHeight();
+
+        float xL1 = menuSprites.get(1).getX();
+        float xL2 = menuSprites.get(2).getX();
+
+        float yL1 = menuSprites.get(1).getY();
+        float yL2 = menuSprites.get(2).getY();
+
+        boolean l1Box = mouseX >= xL1 &&
+                mouseX <= xL1 + widthL1 &&
+                mouseY >= yL1 &&
+                mouseY <= yL1 + heightL1;
+
+        boolean l2Box = mouseX >= xL2 &&
+                mouseX <= xL2 + widthL2 &&
+                mouseY >= yL2 &&
+                mouseY <= yL2 + heightL2;
+
+        Level newLevel = null;
+
+        //check if mouse in button and is left-clicked
+        if (l1Box && Gdx.input.isButtonJustPressed(Input.Buttons.LEFT)){
+            System.out.println("select level 1 Game.java");
+            newLevel = Level1.getInstance();
+        }
+        if (l2Box && Gdx.input.isButtonJustPressed(Input.Buttons.LEFT)){
+            System.out.println("select level 2 Game.java");
+            newLevel = Level2.getInstance();
+        }
+
+        if(newLevel != null){
+            currentLevel = newLevel;
+            updateEntities = true; //tell game to update entities since level change
+        }
+
+    }
+
+    private void createEntitiesArray(){
+        if(this.currentLevel instanceof Menu){
+            return;
+        }
+        Level currentLevel = this.currentLevel;
+
+        for (Entity e : currentLevel.getEntities()){
+            if (e instanceof Player){
+                player = (Player) e;
+                System.out.println("Player found Game.java");
+            }
+            else if (e instanceof Enemy){
+                enemies.add(e);
+            }else if (e instanceof Reward){
+                rewards.add(e);
+            }
+        }
     }
 
     @Override

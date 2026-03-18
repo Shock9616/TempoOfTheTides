@@ -24,7 +24,10 @@ import org.group13.game.logic.entities.rewards.RegularReward;
 import org.group13.game.logic.tiles.EndTile;
 import org.group13.game.logic.tiles.StartTile;
 import org.group13.game.logic.tiles.Tile;
-import org.group13.game.menu.Menu;
+//import org.group13.game.menu.Menu;
+import org.group13.game.levels.Menu;
+
+import java.util.ArrayList;
 
 /**
  * Responsible for rendering all visual game entities to screen.
@@ -41,6 +44,7 @@ public class Renderer {
     private final FitViewport viewport;
     private final SpriteBatch batch;
     private Level currentLevel;
+    private int currentLevelNum;
     private float worldWidth;
     private float worldHeight;
 
@@ -74,6 +78,15 @@ public class Renderer {
     private Texture starttile;
     private Sprite spriteStarttile;
 
+    private Texture menu;
+    private Sprite spriteMenu;
+
+    private Texture level1;
+    private Sprite spriteLevel1;
+
+    private Texture level2;
+    private Sprite spriteLevel2;
+
     private Texture trap;
     private Sprite spriteTrap;
     private BitmapFont font;
@@ -91,8 +104,6 @@ public class Renderer {
     public Renderer(float worldWidth, float worldHeight) {
         this.worldWidth = worldWidth;
         this.worldHeight = worldHeight;
-
-        //margin = 1f;
 
         camera = new OrthographicCamera();
         camera.setToOrtho(true, worldWidth, worldHeight);
@@ -137,6 +148,23 @@ public class Renderer {
         trap = new Texture("textures/trap.png");
         spriteTrap = new Sprite(trap);
 
+        menu = new Texture("textures/menu.png");
+        spriteMenu = new Sprite(menu);
+
+        level1 = new Texture("textures/level1.png");
+        spriteLevel1 = new Sprite(level1);
+
+        level2 = new Texture("textures/level2.png");
+        spriteLevel2 = new Sprite(level2);
+
+        spriteMenu.setSize(10, 1);
+        spriteLevel1.setSize(10, 1);
+        spriteLevel2.setSize(10,1);
+
+        spriteMenu.setPosition(0, 0);
+        spriteLevel1.setPosition(0, 2);
+        spriteLevel2.setPosition(0, 4);
+
         font = new BitmapFont(); // Use default font for now
         font.setUseIntegerPositions(false);
         font.getData().setScale(0.05f, -0.05f); // Flip vertically
@@ -163,10 +191,14 @@ public class Renderer {
         batch.setProjectionMatrix(camera.combined);
         batch.begin();
 
-        drawBackground();
-        drawTiles(level);
-        drawEntities(level);
-        drawHUD(level);
+        if(currentLevel instanceof Menu){
+            drawMenu();
+        } else {
+            drawBackground();
+            drawTiles(level);
+            drawEntities(level);
+            drawHUD(level);
+        }
 
         batch.end();
     }
@@ -333,68 +365,26 @@ public class Renderer {
         font.draw(batch, scoreText, camera.position.x - worldWidth / 2, camera.position.y - worldHeight / 2);
     }
 
-    public boolean renderMenu(Menu menu) {
 
+    private void drawMenu(){
+        Menu menu = (Menu) currentLevel;
+        ArrayList<Sprite> sprites = menu.getSprites();
 
-        float playableWidth = menu.getWidth();
-        float playableHeight = menu.getHeight();
-
-        worldWidth = playableWidth + marginLeftRight * 2f;
-        worldHeight = playableHeight + marginTop * 2f;
-
-        camera.viewportWidth = worldWidth;
-        camera.viewportHeight = worldHeight;
-        camera.position.set(playableWidth / 2f, playableHeight / 2f, 0);
-        camera.update();
-
-        viewport.setWorldSize(worldWidth, worldHeight);
-        viewport.update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), true);
-
-        boolean inMenu = getMouseInput(camera);
-
-        clearScreen();
-
-        batch.setProjectionMatrix(camera.combined);
-        batch.begin();
-        drawMenu();
-        batch.end();
-
-        return inMenu;
-    }
-
-    private void drawMenu() {
-        Texture menu = new Texture("textures/menu.png");
-        Sprite spriteMenu = new Sprite(menu);
-        spriteMenu.setSize(10, 1);
-
-        Texture level1 = new Texture("textures/level1.png");
-        Sprite spriteLevel1 = new Sprite(level1);
-        spriteLevel1.setSize(10, 1);
-
-        spriteMenu.setPosition(0, 0);
-        spriteLevel1.setPosition(0, 2);
-
-        spriteMenu.draw(batch);
-        spriteLevel1.draw(batch);
-    }
-
-    private boolean getMouseInput(Camera camera) {
-        Vector3 mouse = new Vector3();
-        mouse.set(Gdx.input.getX(), Gdx.input.getY(), 0);
-
-        camera.unproject(mouse);
-
-        float mouseX = mouse.x;
-        float mouseY = mouse.y;
-
-        boolean inside = mouseX >= 0 && mouseX <= 10 &&
-                mouseY >= 2 && mouseY <= 3;
-
-        if (inside && Gdx.input.isButtonJustPressed(Input.Buttons.LEFT)) {
-            System.out.println("Clicked inside the area!");
-            return false;
+        //TODO: optimize draw algorithm
+        for(int x = 0; x < worldWidth; x++){
+            for(int y = 0; y < worldHeight; y++){
+                spriteBackground.setSize(1, 1);
+                spriteBackground.setPosition(x, y);
+                spriteBackground.draw(batch);
+            }
         }
-        return true;
+
+        //draw all sprites assuming size/pos have been set
+        for(Sprite s : sprites){
+            s.draw(batch);
+        }
+
+
     }
 
     /**
@@ -420,4 +410,12 @@ public class Renderer {
         batch.dispose();
         background.dispose();
     }
+
+    /**
+     * returns camera object
+     * */
+    public Camera getCamera() {
+        return camera;
+    }
 }
+
