@@ -25,6 +25,9 @@ public class MoveState extends PlayerState {
     private final Tile target;
     private final Tile previous;
 
+    private boolean alreadyMoved = false;
+    private float moveTimer = 0.2f;
+
     /**
      * Construct a new move state to handle moving the {@link Player} from the previous {@link Tile} to the target
      * {@link Tile}
@@ -52,12 +55,21 @@ public class MoveState extends PlayerState {
     @Override
     public void process(Player player, float delta) {
         // TODO: Animate moving between tiles (polish)
-        // TODO: Short timer to prevent spamming
 
-        player.getPosition().setX(target.getPosition().getX());
-        player.getPosition().setY(target.getPosition().getY());
-        previous.removeEntity(player);
-        target.addEntity(player);
+        if (!alreadyMoved) {
+            player.getPosition().setX(target.getPosition().getX());
+            player.getPosition().setY(target.getPosition().getY());
+            previous.removeEntity(player);
+            target.addEntity(player);
+
+            this.alreadyMoved = true;
+        }
+
+        this.moveTimer -= delta;
+
+        if (moveTimer > 0) {
+            return;
+        }
 
         for (Entity e : target.getEntities()) {
             if (e instanceof Trap) {

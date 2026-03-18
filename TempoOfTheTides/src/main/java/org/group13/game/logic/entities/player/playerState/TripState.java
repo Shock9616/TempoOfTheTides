@@ -17,11 +17,15 @@ import org.group13.game.logic.entities.Enemy;
  * </p>
  */
 public class TripState extends PlayerState {
+    private boolean alreadyTripped = false;
+    private float tripTimer;
     @Override
     public void enter(Player player) {
         Texture tripTexture = new Texture("textures/robber.png"); // TODO: Update texture for TripState
         Sprite tripSprite = new Sprite(tripTexture);
         player.setSprite(tripSprite);
+
+        this.tripTimer = (float) (60.0 / player.getLevel().getMusicHandler().getBpm());
     }
 
     @Override
@@ -31,7 +35,17 @@ public class TripState extends PlayerState {
 
     @Override
     public void process(Player player, float delta) {
-        System.out.println("Tripped");
+        if (!this.alreadyTripped) {
+            System.out.println("Tripped");
+            this.alreadyTripped = true;
+        }
+
+        this.tripTimer -= delta;
+
+        if (this.tripTimer > 0) {
+            return;
+        }
+
         player.changeState(new IdleState());
     }
 }
