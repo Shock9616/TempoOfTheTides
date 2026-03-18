@@ -1,5 +1,6 @@
 package org.group13.game.logic.tiles;
 
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import org.group13.game.Drawable;
 import org.group13.game.logic.Position;
@@ -20,7 +21,7 @@ import java.util.ArrayList;
  * can also move onto any tile not containing a {@link Barrier}.</p>
  */
 public class Tile implements Drawable {
-    private final Sprite sprite;
+    protected Sprite sprite;
     protected Position position;
     protected ArrayList<Entity> entities;
 
@@ -29,10 +30,12 @@ public class Tile implements Drawable {
      *
      * @param position the {@link Position} of the tile
      */
-    public Tile(Position position, Sprite sprite) {
+    public Tile(Position position) {
         this.position = position;
         this.entities = new ArrayList<>();
-        this.sprite = sprite;
+
+        Texture tileTexture = new Texture("textures/floor.png");
+        this.sprite = new Sprite(tileTexture);
     }
 
     /**
