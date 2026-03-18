@@ -107,7 +107,7 @@ public abstract class Level {
 
         for (int x = 0; x < width; x++) {
             for (int y = 0; y < height; y++) {
-                grid[x][y] = new Tile(new Position(x, y), new Sprite());
+                grid[x][y] = new Tile(new Position(x, y));
             }
         }
     }
@@ -264,7 +264,7 @@ public abstract class Level {
      * @param y tile y coordinate
      */
     protected void setStartTile(int x, int y) {
-        StartTile t = new StartTile(new Position(x, y), new Sprite());
+        StartTile t = new StartTile(new Position(x, y));
         setTileAt(x, y, t);
         startTile = t;
     }
@@ -276,7 +276,7 @@ public abstract class Level {
      * @param y tile y coordinate
      */
     protected void setEndTile(int x, int y) {
-        EndTile t = new EndTile(new Position(x, y), new Sprite());
+        EndTile t = new EndTile(new Position(x, y));
         setTileAt(x, y, t);
         endTile = t;
     }
@@ -360,7 +360,7 @@ public abstract class Level {
             throw new IllegalStateException("StartTile not set.");
         }
 
-        Player player = new Player(new Sprite(), new Position(startTile.getPosition().getX(), startTile.getPosition().getY()), this, new InputHandler());
+        Player player = new Player(new Position(startTile.getPosition().getX(), startTile.getPosition().getY()), this, new InputHandler());
         startTile.addEntity(player);
         entities.add(player);
     }

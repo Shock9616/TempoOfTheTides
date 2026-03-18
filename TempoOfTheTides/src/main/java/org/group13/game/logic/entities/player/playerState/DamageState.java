@@ -1,5 +1,7 @@
 package org.group13.game.logic.entities.player.playerState;
 
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.Sprite;
 import org.group13.game.levels.Level;
 import org.group13.game.logic.entities.Entity;
 import org.group13.game.logic.entities.Trap;
@@ -34,7 +36,9 @@ public class DamageState extends PlayerState {
 
     @Override
     public void enter(Player player) {
-
+        Texture damageTexture = new Texture("textures/robber.png"); // TODO: Update texture for DamageState
+        Sprite damageSprite = new Sprite(damageTexture);
+        player.setSprite(damageSprite);
     }
 
     @Override
@@ -45,7 +49,7 @@ public class DamageState extends PlayerState {
     @Override
     public void process(Player player, float delta) {
         Level l = Level.getCurrentLevel();
-        if(waitBeatTime != 0) {
+        if (waitBeatTime != 0) {
             if (waitBeatTime <= 2 * (60.0 / l.getMusicHandler().getBpm()))
                 waitBeatTime += delta;
             else {

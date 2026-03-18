@@ -1,5 +1,7 @@
 package org.group13.game.logic.entities.player.playerState;
 
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.Sprite;
 import org.group13.game.logic.entities.player.Player;
 import org.group13.game.logic.entities.Enemy;
 
@@ -17,7 +19,9 @@ import org.group13.game.logic.entities.Enemy;
 public class TripState extends PlayerState {
     @Override
     public void enter(Player player) {
-
+        Texture tripTexture = new Texture("textures/robber.png"); // TODO: Update texture for TripState
+        Sprite tripSprite = new Sprite(tripTexture);
+        player.setSprite(tripSprite);
     }
 
     @Override
