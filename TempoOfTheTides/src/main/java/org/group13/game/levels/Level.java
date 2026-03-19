@@ -72,7 +72,7 @@ public abstract class Level {
         this.entities = new ArrayList<>();
 
         // Initialize score for the level
-        this.score = 0;
+        this.score = 5;
 
         initGrid();
         buildLayout();
