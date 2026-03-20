@@ -83,6 +83,8 @@ public class Game implements ApplicationListener {
         isLevel2Lock = save.getLevel2();
         isLevel3Lock = save.getLevel3();
         highScore = save.getHighScore();
+        renderer.setLevel2Lock(isLevel2Lock);
+        renderer.setLevel3Lock(isLevel2Lock);
 
         //note: to change hi-score, level lock, use save.set___()
         //only use saveManager.writeSave(save) to write to save.csv
@@ -112,7 +114,8 @@ public class Game implements ApplicationListener {
         //updates all entities, if the if statement passes, means level has changed
         if(updateEntities){
             //updateMusic();
-
+            renderer.setLevel2Lock(isLevel2Lock);
+            renderer.setLevel3Lock(isLevel2Lock);
             updateEntitiesArray();
             //updateSave();
         }
@@ -209,7 +212,6 @@ public class Game implements ApplicationListener {
         float yL1 = menuSprites.get(1).getY();
         float yL2 = menuSprites.get(2).getY();
         float yL3 = menuSprites.get(3).getY();
-
 
         boolean l1Box = mouseX >= xL1 &&
                 mouseX <= xL1 + widthL1 &&

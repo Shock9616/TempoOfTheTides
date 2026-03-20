@@ -46,6 +46,9 @@ public class Renderer {
     private boolean drawBox;
     private float boxThickness;
 
+    private boolean isLevel2Lock;
+    private boolean isLevel3Lock;
+
     private Texture background;
     private Sprite spriteBackground;
 
@@ -75,11 +78,16 @@ public class Renderer {
         this.worldWidth = worldWidth;
         this.worldHeight = worldHeight;
 
+        //parameters for drawing trip status ui element
         drawTimer = 0f;
         drawDuration = 0.1f;
         offBeat = false;
         drawBox = false;
         boxThickness = 0.5f; // in world units
+
+        //flag to check whether menu button should be greyed out
+        isLevel2Lock = true;
+        isLevel3Lock = true;
 
         camera = new OrthographicCamera();
         camera.setToOrtho(true, worldWidth, worldHeight);
@@ -378,15 +386,14 @@ public class Renderer {
         Menu menu = (Menu) currentLevel;
         ArrayList<Sprite> sprites = menu.getSprites();
 
-        //TODO: optimize draw algorithm
-        for(int x = 0; x < worldWidth; x++){
-            for(int y = 0; y < worldHeight; y++){
-                //spriteBackground.setSize(1, 1);
-                //spriteBackground.setPosition(x, y);
-                //spriteBackground.draw(batch);
+        //turns level button sprite opaque or not depending on lock status
+        Color c = sprites.get(2).getColor();
+        float opacity;
+        opacity = isLevel2Lock ? 0.3f : 1f;
+        sprites.get(2).setColor(c.r, c.g, c.b, opacity);
 
-            }
-        }
+        opacity = isLevel3Lock ? 0.3f : 1f;
+        sprites.get(3).setColor(c.r, c.g, c.b, opacity);
 
         //draw all sprites assuming size/pos have been set
         for(Sprite s : sprites){
@@ -420,6 +427,14 @@ public class Renderer {
         background.dispose();
     }
 
+    public void drawLevelLocked(float x, float y, float width, float height){
+        shapeRenderer.setProjectionMatrix(camera.combined);
+        shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
+        shapeRenderer.setColor(0.5f, 0.5f, 0.5f, 0.5f);
+        shapeRenderer.rect(x, y, width, height);
+        shapeRenderer.end();
+    }
+
     /**
      * returns camera object
      * */
@@ -433,5 +448,18 @@ public class Renderer {
     public Viewport getViewport() {
         return viewport;
     }
-}
+    /**
+     * sets {@link this.isLevel2Lock} to
+     * @param level2Lock
+     * */
+    public void setLevel2Lock(boolean level2Lock) {
+        isLevel2Lock = level2Lock;
+    }
+    /**
+     * sets {@link this.isLevel3Lock} to
+     * @param level3Lock
+     * */
+    public void setLevel3Lock(boolean level3Lock) {
+        isLevel3Lock = level3Lock;
+    }}
 
