@@ -69,27 +69,27 @@ public class Menu extends Level{
         tLevel2 = new Texture("textures/level2.png");
         spriteLevel2 = new Sprite(tLevel2);
 
-        //not done
-        //tLevel2 = new Texture("textures/level2.png");
-        //spriteLevel2 = new Sprite(tLevel2);
+        tLevel3 = new Texture("textures/level3.png");
+        spriteLevel3 = new Sprite(tLevel3);
 
         spriteList = new ArrayList<>();
         spriteList.add(spriteMenu);
         spriteList.add(spriteLevel1);
         spriteList.add(spriteLevel2);
-        //spriteList.add(spriteLevel3);
+        spriteList.add(spriteLevel3);
         System.out.println("All sprites created (#68 Menu.java)");
 
 
         //TODO: add implmentation for spriteLevel3 and more
         spriteMenu.setSize(16, 16);
-        spriteLevel1.setSize(10, 1);
-        spriteLevel2.setSize(10, 1);
-        //spriteLevel3.setSize(10, 1);
+        spriteLevel1.setSize(3, 1);
+        spriteLevel2.setSize(3, 1);
+        spriteLevel3.setSize(3, 1);
 
         spriteMenu.setPosition(0,0);
-        spriteLevel1.setPosition(1, 3);
-        spriteLevel2.setPosition(1, 5);
+        spriteLevel1.setPosition(2.5f, 8);
+        spriteLevel2.setPosition(6.5f, 8);
+        spriteLevel3.setPosition(10.5f, 8);
     }
 
     /**

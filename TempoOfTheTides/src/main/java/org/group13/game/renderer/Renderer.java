@@ -12,6 +12,7 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
+import com.badlogic.gdx.utils.viewport.Viewport;
 import org.group13.game.levels.Level;
 import org.group13.game.logic.Position;
 import org.group13.game.logic.entities.Entity;
@@ -424,6 +425,13 @@ public class Renderer {
      * */
     public Camera getCamera() {
         return camera;
+    }
+
+    /**
+     * returns viewport object
+     * */
+    public Viewport getViewport() {
+        return viewport;
     }
 }
 

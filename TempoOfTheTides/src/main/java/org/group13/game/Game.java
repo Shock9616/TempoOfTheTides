@@ -7,12 +7,11 @@ import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Camera;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Vector3;
+import com.badlogic.gdx.utils.viewport.Viewport;
 import org.group13.game.inputHandler.InputHandler;
-import org.group13.game.levels.Level;
-import org.group13.game.levels.Level1;
-import org.group13.game.levels.Level2;
-import org.group13.game.levels.Menu;
+import org.group13.game.levels.*;
 
 import org.group13.game.logic.entities.Enemy;
 import org.group13.game.logic.entities.Entity;
@@ -171,10 +170,11 @@ public class Game implements ApplicationListener {
      * */
     private void inputMenu() {
         Camera camera = renderer.getCamera();
+        Viewport viewport = renderer.getViewport();
 
         Vector3 mouse = new Vector3();
         mouse.set(Gdx.input.getX(), Gdx.input.getY(), 0);
-        camera.unproject(mouse);
+        viewport.unproject(mouse);
         float mouseX = mouse.x;
         float mouseY = mouse.y;
 
@@ -183,15 +183,23 @@ public class Game implements ApplicationListener {
         //parameters for size of clickable area's of levelx
         float widthL1 = menuSprites.get(1).getWidth();
         float widthL2 = menuSprites.get(2).getWidth();
+        float widthL3 = menuSprites.get(3).getWidth();
+
 
         float heightL1 = menuSprites.get(1).getHeight();
         float heightL2 = menuSprites.get(2).getHeight();
+        float heightL3 = menuSprites.get(3).getHeight();
+
 
         float xL1 = menuSprites.get(1).getX();
         float xL2 = menuSprites.get(2).getX();
+        float xL3 = menuSprites.get(3).getX();
+
 
         float yL1 = menuSprites.get(1).getY();
         float yL2 = menuSprites.get(2).getY();
+        float yL3 = menuSprites.get(3).getY();
+
 
         boolean l1Box = mouseX >= xL1 &&
                 mouseX <= xL1 + widthL1 &&
@@ -203,16 +211,27 @@ public class Game implements ApplicationListener {
                 mouseY >= yL2 &&
                 mouseY <= yL2 + heightL2;
 
+        boolean l3Box = mouseX >= xL3 &&
+                mouseX <= xL3 + widthL3 &&
+                mouseY >= yL3 &&
+                mouseY <= yL3 + heightL3;
+
         Level newLevel = null;
+
 
         //check if mouse in button and is left-clicked
         if (l1Box && Gdx.input.isButtonJustPressed(Input.Buttons.LEFT)){
             System.out.println("select level 1 Game.java");
-            newLevel = Level1.getInstance();
+            //newLevel = Level1.getInstance();
         }
         if (l2Box && Gdx.input.isButtonJustPressed(Input.Buttons.LEFT)){
             System.out.println("select level 2 Game.java");
-            newLevel = Level2.getInstance();
+            //newLevel = Level2.getInstance();
+        }
+
+        if (l3Box && Gdx.input.isButtonJustPressed(Input.Buttons.LEFT)){
+            System.out.println("select level 3 Game.java");
+            //newLevel = Level3.getInstance();
         }
 
         if(newLevel != null){
