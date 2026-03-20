@@ -9,6 +9,7 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
@@ -48,10 +49,17 @@ public class Renderer {
     private float worldWidth;
     private float worldHeight;
 
+    private float drawTimer;
+    private float drawDuration;
+    private boolean offBeat;
+    private boolean drawBox;
+    private float boxThickness;
+
     private Texture background;
     private Sprite spriteBackground;
 
     private BitmapFont font;
+    private ShapeRenderer shapeRenderer;
 
 
     /**
@@ -66,6 +74,12 @@ public class Renderer {
     public Renderer(float worldWidth, float worldHeight) {
         this.worldWidth = worldWidth;
         this.worldHeight = worldHeight;
+
+        drawTimer = 0f;
+        drawDuration = 0.5f;
+        offBeat = false;
+        drawBox = false;
+        boxThickness = 0.5f; // in world units
 
         camera = new OrthographicCamera();
         camera.setToOrtho(true, worldWidth, worldHeight);
@@ -83,6 +97,9 @@ public class Renderer {
         font = new BitmapFont(); // Use default font for now
         font.setUseIntegerPositions(false);
         font.getData().setScale(0.05f, -0.05f); // Flip vertically
+
+        shapeRenderer = new ShapeRenderer();
+
     }
 
     /**
@@ -239,14 +256,80 @@ public class Renderer {
         }
     }
 
+    /**
+     * Draws all HUD elements
+     *
+     * @param level passes a {@link Level} class object
+     * */
     private void drawHUD(Level level) {
         int score = level.getScore();
         String scoreText = "Score: " + score;
 
         font.draw(batch, scoreText, camera.position.x - worldWidth / 2, camera.position.y - worldHeight / 2);
+
+        checkOffBeat();
     }
 
 
+    /**
+     * Check if the player is off beat, ie tripped
+     *
+     * <p>If player is off beat, draw red rectangles around border for
+     * {@link this.drawDuration} before disappearing</p>
+     * */
+    private void checkOffBeat(){
+        //get if player tripped
+        if(offBeat){
+            drawBox = true;
+            drawTimer = drawDuration;
+            offBeat = false;
+        }
+
+        if(drawBox){
+            drawTimer -= Gdx.graphics.getDeltaTime();
+            if(drawTimer <= 0){
+                drawBox = false;
+            } else {
+                drawBox();
+            }
+        }
+    }
+
+    /**
+     * Draws rectangular outlines around border
+     * */
+    private void drawBox(){
+        shapeRenderer.setProjectionMatrix(camera.combined);
+        shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
+        shapeRenderer.setColor(1, 0, 0, 1);
+        //left
+        shapeRenderer.rect(0, 0, boxThickness, worldHeight);
+
+        //right
+        shapeRenderer.rect(worldWidth - 0.5f, 0, boxThickness, worldHeight);
+
+        //top
+        shapeRenderer.rect(boxThickness, 0, worldWidth - boxThickness, boxThickness);
+
+        //bottom
+        shapeRenderer.rect(boxThickness, worldHeight - boxThickness, worldWidth - boxThickness, boxThickness);
+
+
+        shapeRenderer.end();
+    }
+
+    /**
+     * sets {@link this.offBeat} to new state
+     *
+     * @param state new state to change to
+     * */
+    public void setOffBeat(boolean state){
+        this.offBeat = state;
+    }
+
+    /**
+     * draws all menu items
+     * */
     private void drawMenu(){
         Menu menu = (Menu) currentLevel;
         ArrayList<Sprite> sprites = menu.getSprites();
