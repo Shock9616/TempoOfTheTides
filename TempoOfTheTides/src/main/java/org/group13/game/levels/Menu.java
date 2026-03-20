@@ -31,7 +31,7 @@ public class Menu extends Level{
      * */
     private Menu() {
         //TODO: use menu music and menu music handler
-        super(10, 10);
+        super(10, 8);
         Music music = Gdx.audio.newMusic(Gdx.files.internal("music/TempoOfTheTides.wav"));
         this.musicHandler = new MusicHandler(music, 100);
         //this.musicHandler.startLoop();
@@ -60,7 +60,7 @@ public class Menu extends Level{
         setEndTile(width - 1, height - 1);
 
         //TODO: setup texture and sprites and add all sprites to {@Link spriteList}
-        tMenu = new Texture("textures/menu.png");
+        tMenu = new Texture("textures/menuBackground3.png");
         spriteMenu = new Sprite(tMenu);
 
         tLevel1 = new Texture("textures/level1.png");
@@ -82,14 +82,14 @@ public class Menu extends Level{
 
 
         //TODO: add implmentation for spriteLevel3 and more
-        spriteMenu.setSize(10, 1);
+        spriteMenu.setSize(16, 16);
         spriteLevel1.setSize(10, 1);
         spriteLevel2.setSize(10, 1);
         //spriteLevel3.setSize(10, 1);
 
-        spriteMenu.setPosition(1,0);
-        spriteLevel1.setPosition(1, 2);
-        spriteLevel2.setPosition(1, 4);
+        spriteMenu.setPosition(0,0);
+        spriteLevel1.setPosition(1, 3);
+        spriteLevel2.setPosition(1, 5);
     }
 
     /**
