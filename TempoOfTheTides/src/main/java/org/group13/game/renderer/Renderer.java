@@ -1,7 +1,6 @@
 package org.group13.game.renderer;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Camera;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
@@ -10,20 +9,11 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
-import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import org.group13.game.levels.Level;
 import org.group13.game.logic.Position;
-import org.group13.game.logic.entities.Barrier;
-import org.group13.game.logic.entities.Enemy;
 import org.group13.game.logic.entities.Entity;
-import org.group13.game.logic.entities.Trap;
-import org.group13.game.logic.entities.player.Player;
-import org.group13.game.logic.entities.rewards.BonusReward;
-import org.group13.game.logic.entities.rewards.RegularReward;
-import org.group13.game.logic.tiles.EndTile;
-import org.group13.game.logic.tiles.StartTile;
 import org.group13.game.logic.tiles.Tile;
 //import org.group13.game.menu.Menu;
 import org.group13.game.levels.Menu;
@@ -39,8 +29,8 @@ import java.util.ArrayList;
  *
  */
 public class Renderer {
-    private final float marginLeftRight = 1f;
-    private final float marginTop = 2f;
+    private final float marginSide = 3f;
+    private final float marginTop = 4f;
     private final OrthographicCamera camera;
     private final FitViewport viewport;
     private final SpriteBatch batch;
@@ -57,6 +47,15 @@ public class Renderer {
 
     private Texture background;
     private Sprite spriteBackground;
+
+    private Texture barrier;
+    private Sprite spriteBarrier;
+
+    private Texture barrierGreen;
+    private Sprite spriteBarrierGreen;
+
+    private Texture floor;
+    private Sprite spriteFloor;
 
     private BitmapFont font;
     private ShapeRenderer shapeRenderer;
@@ -93,6 +92,15 @@ public class Renderer {
 
         background = new Texture("textures/background.png");
         spriteBackground = new Sprite(background);
+
+        barrier = new Texture("textures/barrier.png");
+        spriteBarrier = new Sprite(barrier);
+
+        barrierGreen = new Texture("textures/greenbarrier.png");
+        spriteBarrierGreen = new Sprite(barrierGreen);
+
+        floor = new Texture("textures/floor.png");
+        spriteFloor = new Sprite(floor);
 
         font = new BitmapFont(); // Use default font for now
         font.setUseIntegerPositions(false);
@@ -148,7 +156,7 @@ public class Renderer {
         float playableWidth = level.getWidth();
         float playableHeight = level.getHeight();
 
-        worldWidth = playableWidth + marginLeftRight * 2f;
+        worldWidth = playableWidth + marginSide * 2f;
         worldHeight = playableHeight + marginTop * 2f;
 
         camera.viewportWidth = worldWidth;
@@ -172,37 +180,72 @@ public class Renderer {
     /**
      * draws background of game world without overlapping with playable area,
      * allowing for more optimized performance.
-     *
-     *
      */
     private void drawBackground() {
-        for (int x = 0; x < worldWidth; x++) {
-            // Top edge
-            spriteBackground.setSize(1, 1);
-            spriteBackground.setPosition(x, 0);
-            spriteBackground.draw(batch);
+        spriteBackground.setSize(1,1);
+        spriteBarrier.setSize(1,1);
+        spriteBarrierGreen.setSize(1,1);
+        spriteFloor.setSize(1,1);
 
-            spriteBackground.setPosition(x, 1);
-            spriteBackground.draw(batch);
+        //draw blue background
+        for(int x = 0; x < worldWidth; x++){
+            for(int y = 0; y < marginTop - 1; y++){
+                //top
+                spriteBackground.setPosition(x, y);
+                spriteBackground.draw(batch);
 
-            // Bottom edge
-            spriteBackground.setPosition(x, worldHeight - 2);
-            spriteBackground.draw(batch);
-
-            spriteBackground.setPosition(x, worldHeight - 1);
-            spriteBackground.draw(batch);
+                //bottom
+                spriteBackground.setPosition(x, y + 1 + worldHeight - marginTop );
+                spriteBackground.draw(batch);
+            }
         }
 
-        for (int y = 2; y < worldHeight - 2; y++) {
-            spriteBackground.setSize(1, 1);
+        for(int y = (int) marginTop - 1; y < worldHeight - marginTop + 1; y++){
+            for(int x = 0; x < marginSide - 1; x++){
+                //left
+                spriteBackground.setPosition(x, y);
+                spriteBackground.draw(batch);
 
-            // Left edge
-            spriteBackground.setPosition(0, y);
-            spriteBackground.draw(batch);
+                //right
+                spriteBackground.setPosition(x + 1 + worldWidth - marginSide, y);
+                spriteBackground.draw(batch);
+            }
+        }
 
-            // Right edge
-            spriteBackground.setPosition(worldWidth - 1, y);
-            spriteBackground.draw(batch);
+        //draw playable area border tiles
+        Sprite current;
+
+        int counter = 0;
+        for(int x = (int) marginSide - 1; x < worldWidth - marginSide + 1; x++){
+            //top
+            current = (counter % 3 == 0) ? spriteBarrierGreen : spriteBarrier;
+            current.setPosition(x, marginTop - 1);
+            current.draw(batch);
+
+            //bottom
+            if(x == (int) worldWidth - marginSide - 1){
+                current = spriteFloor;
+            } else {
+                current = ((counter + 2) % 3 == 0) ? spriteBarrierGreen : spriteBarrier;
+            }
+            current.setPosition(x, worldHeight - marginTop);
+            current.draw(batch);
+
+            counter++;
+        }
+        counter = 0;
+        for(int y = (int) marginTop; y < worldHeight - marginTop; y++){
+            //left
+            current = (counter % 3 == 0) ? spriteBarrierGreen : spriteBarrier;
+            current.setPosition(marginSide - 1, y);
+            current.draw(batch);
+
+            //right
+            current = ((counter + 2) % 3 == 0) ? spriteBarrierGreen : spriteBarrier;
+            current.setPosition(worldWidth - marginSide, y);
+            current.draw(batch);
+
+            counter++;
         }
     }
 
@@ -226,7 +269,7 @@ public class Renderer {
             y = pos.getY();
             sprite = tile.getSprite();
             sprite.setSize(1, 1);
-            sprite.setPosition(x + marginLeftRight, y + marginTop);
+            sprite.setPosition(x + marginSide, y + marginTop);
             sprite.draw(batch);
         }
     }
@@ -251,7 +294,7 @@ public class Renderer {
             y = pos.getY();
             sprite = entity.getSprite();
             sprite.setSize(1, 1);
-            sprite.setPosition(x + marginLeftRight, y + marginTop);
+            sprite.setPosition(x + marginSide, y + marginTop);
             sprite.draw(batch);
         }
     }
@@ -337,9 +380,10 @@ public class Renderer {
         //TODO: optimize draw algorithm
         for(int x = 0; x < worldWidth; x++){
             for(int y = 0; y < worldHeight; y++){
-                spriteBackground.setSize(1, 1);
-                spriteBackground.setPosition(x, y);
-                spriteBackground.draw(batch);
+                //spriteBackground.setSize(1, 1);
+                //spriteBackground.setPosition(x, y);
+                //spriteBackground.draw(batch);
+
             }
         }
 
