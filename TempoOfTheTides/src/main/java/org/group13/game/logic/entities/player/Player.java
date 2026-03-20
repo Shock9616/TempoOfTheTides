@@ -113,4 +113,13 @@ public class Player extends Entity {
     public InputHandler getInputHandler() {
         return this.inputHandler;
     }
+
+    /**
+     * Return the player's current {@link PlayerState}
+     *
+     * @return the player's current {@link PlayerState}
+     */
+    public PlayerState getState() {
+        return this.state;
+    }
 }
