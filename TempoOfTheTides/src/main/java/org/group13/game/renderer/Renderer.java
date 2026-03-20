@@ -76,7 +76,7 @@ public class Renderer {
         this.worldHeight = worldHeight;
 
         drawTimer = 0f;
-        drawDuration = 0.5f;
+        drawDuration = 0.1f;
         offBeat = false;
         drawBox = false;
         boxThickness = 0.5f; // in world units
