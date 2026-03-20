@@ -84,7 +84,7 @@ public class Game implements ApplicationListener {
         isLevel3Lock = save.getLevel3();
         highScore = save.getHighScore();
         renderer.setLevel2Lock(isLevel2Lock);
-        renderer.setLevel3Lock(isLevel2Lock);
+        renderer.setLevel3Lock(isLevel3Lock);
 
         //note: to change hi-score, level lock, use save.set___()
         //only use saveManager.writeSave(save) to write to save.csv
