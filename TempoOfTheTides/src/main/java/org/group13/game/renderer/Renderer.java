@@ -9,7 +9,6 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
-import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
@@ -19,7 +18,10 @@ import org.group13.game.logic.entities.Entity;
 import org.group13.game.logic.tiles.Tile;
 import org.group13.game.levels.Menu;
 
+import java.time.Instant;
 import java.util.ArrayList;
+import org.group13.game.music.NotPlayingException;
+
 
 /**
  * Responsible for rendering all visual game entities to screen.
@@ -46,6 +48,12 @@ public class Renderer {
     private boolean drawBox;
     private float boxThickness;
 
+    private float heartX;
+    private float heartY;
+
+    private int bpm;
+    private float moveTime;
+
     private boolean isLevel2Lock;
     private boolean isLevel3Lock;
     private int highScore;
@@ -64,6 +72,12 @@ public class Renderer {
 
     private Texture scoreboard;
     private Sprite spriteScoreboard;
+
+    private Texture heart;
+    private Sprite spriteHeart;
+
+    private Texture bar;
+    private Sprite spriteBar;
 
     private BitmapFont font;
     private ShapeRenderer shapeRenderer;
@@ -94,6 +108,8 @@ public class Renderer {
         isLevel3Lock = true;
         highScore = 0;
 
+        bpm = 0;
+
         camera = new OrthographicCamera();
         camera.setToOrtho(true, worldWidth, worldHeight);
         viewport = new FitViewport(worldWidth, worldHeight, camera);
@@ -119,6 +135,18 @@ public class Renderer {
         scoreboard = new Texture("textures/scoreboard.png");
         spriteScoreboard = new Sprite(scoreboard);
         spriteScoreboard.setSize(3, 1);
+
+        heart = new Texture("textures/heart.png");
+        spriteHeart = new Sprite(heart);
+        spriteHeart.setSize(1.5f, 1.5f);
+
+        //defines where to place heart sprite
+        heartX = worldWidth/2f - spriteHeart.getWidth()/2f;
+        heartY = worldHeight - marginTop + spriteHeart.getHeight();
+
+        bar = new Texture("textures/bar.png");
+        spriteBar = new Sprite(bar);
+        spriteBar.setSize(0.2f, 1f);
 
         font = new BitmapFont(); // Use default font for now
         font.setUseIntegerPositions(false);
@@ -177,6 +205,12 @@ public class Renderer {
 
         worldWidth = playableWidth + marginSide * 2f;
         worldHeight = playableHeight + marginTop * 2f;
+
+        //defines where to place heart sprite
+        heartX = worldWidth/2f - spriteHeart.getWidth()/2f;
+        heartY = worldHeight - marginTop + spriteHeart.getHeight();
+
+        bpm = currentLevel.getMusicHandler().getBpm();
 
         camera.viewportWidth = worldWidth;
         camera.viewportHeight = worldHeight;
@@ -336,6 +370,40 @@ public class Renderer {
         font.draw(batch, scoreText,
                 x + spriteScoreboard.getWidth()/7f,
                 y + spriteScoreboard.getHeight()/4f);
+
+        spriteHeart.setPosition(heartX,heartY);
+        spriteHeart.draw(batch);
+
+        drawBar();
+    }
+
+    /**
+     * Handles smooth animation of rhythm bars
+     * */
+    private void drawBar(){
+        float secondsPerBeat = 60f / bpm;
+        float delta = Gdx.graphics.getDeltaTime();
+
+        moveTime += delta;
+        float progress = Math.min(moveTime / secondsPerBeat, 1f);
+        float offsetLeft = (heartX - 4) + progress;
+        float offsetRight = (heartX + 4) - progress;
+
+        //left
+        for(int x = 0; x < 4; x++){
+            spriteBar.setPosition(offsetLeft + x, heartY + 0.25f);
+            spriteBar.draw(batch);
+        }
+
+        //right
+        for(int x = 0; x < 4; x++){
+            spriteBar.setPosition(offsetRight - x + spriteHeart.getWidth(), heartY + 0.25f);
+            spriteBar.draw(batch);
+        }
+
+        if(moveTime >= secondsPerBeat){
+            moveTime -= secondsPerBeat;
+        }
     }
 
 
