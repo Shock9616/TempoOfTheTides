@@ -24,15 +24,24 @@ public class Menu extends Level{
     private ArrayList<Sprite> spriteList;
 
 
+    /**
+     * constructor that follows {@link Level} format.
+     *
+     * <p>calls super's constructor with size parameters</p>
+     * */
     private Menu() {
-
         //TODO: use menu music and menu music handler
         super(10, 10);
         Music music = Gdx.audio.newMusic(Gdx.files.internal("music/TempoOfTheTides.wav"));
         this.musicHandler = new MusicHandler(music, 100);
-        this.musicHandler.startLoop();
+        //this.musicHandler.startLoop();
     }
 
+    /**
+     * singleton design pattern
+     *
+     * <p>returns an instance of Menu</p>
+     * */
     public static Menu getInstance() {
         if (!(instance instanceof Menu)) {
             changeLevel(new Menu());
@@ -40,6 +49,10 @@ public class Menu extends Level{
         return (Menu) instance;
     }
 
+    /**
+     * initializes textures and sprites related to menu. Major deviations from
+     * regular {@link Level1} code to accommodate menu
+     * */
     @Override
     protected void buildLayout() {
         //required?
@@ -79,6 +92,9 @@ public class Menu extends Level{
         spriteLevel2.setPosition(1, 4);
     }
 
+    /**
+     * returns {@link this.spriteList}
+     * */
     public ArrayList<Sprite> getSprites(){
         return spriteList;
     }

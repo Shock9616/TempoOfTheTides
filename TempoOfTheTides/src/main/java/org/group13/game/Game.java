@@ -17,6 +17,7 @@ import org.group13.game.levels.Menu;
 import org.group13.game.logic.entities.Enemy;
 import org.group13.game.logic.entities.Entity;
 import org.group13.game.logic.entities.player.Player;
+import org.group13.game.logic.entities.player.playerState.TripState;
 import org.group13.game.logic.entities.rewards.Reward;
 import org.group13.game.renderer.Renderer;
 import org.group13.game.saveManager.Save;
@@ -75,6 +76,7 @@ public class Game implements ApplicationListener {
 
         saveManager = new SaveManager();
         save = saveManager.readSave();
+
         //note: to change hi-score, level lock, use save.set___()
         //only use saveManager.writeSave(save) to write to save.csv
 
@@ -100,8 +102,10 @@ public class Game implements ApplicationListener {
      */
     @Override
     public void render() {
-        //updates all entities
+        //updates all entities, if the if statement passes, means level has changed
         if(updateEntities){
+            //updateMusic();
+
             updateEntitiesArray();
         }
 
@@ -130,7 +134,10 @@ public class Game implements ApplicationListener {
     }
 
     /**
-     * Calculates all logic for enemy movements
+     * Calculates all logic
+     *
+     * <p>processes enemies movement logic, and updates lists of
+     * entities on map. Also checks if player has tripped</p>
      * */
     private void logic(){
         float delta = Gdx.graphics.getDeltaTime();
@@ -144,6 +151,9 @@ public class Game implements ApplicationListener {
             if (!e.currentTile().containEntity(e))
                 it.remove();
         }
+        if(player.getState() instanceof TripState){
+            renderer.setOffBeat(true);
+        }
     }
     /**
      * Applies player movement from inputs
@@ -153,7 +163,12 @@ public class Game implements ApplicationListener {
         player.process(delta);
     }
 
-    //used for menu only
+    /**
+     * handles mouse inputs when in {@link this.menu} level
+     *
+     * <p>creates and checks if user clicks on button in menu.
+     * Updates {@link this.currentLevel} accordingly if new level selected</p>
+     * */
     private void inputMenu() {
         Camera camera = renderer.getCamera();
 
@@ -207,6 +222,12 @@ public class Game implements ApplicationListener {
 
     }
 
+    /**
+     * Updates EntitiesArray
+     *
+     * <p>when new level loaded, this method should be called in order
+     * to load all new entities</p>
+     * */
     private void updateEntitiesArray(){
         if(this.currentLevel instanceof Menu){
             return;
@@ -224,6 +245,11 @@ public class Game implements ApplicationListener {
                 rewards.add(e);
             }
         }
+    }
+
+    //TODO: currently does not work properly
+    private void updateMusic(){
+        currentLevel.getMusicHandler().stopLoop();
     }
 
     @Override
