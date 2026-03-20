@@ -15,7 +15,6 @@ import org.group13.game.levels.Level;
 import org.group13.game.logic.Position;
 import org.group13.game.logic.entities.Entity;
 import org.group13.game.logic.tiles.Tile;
-//import org.group13.game.menu.Menu;
 import org.group13.game.levels.Menu;
 
 import java.util.ArrayList;
