@@ -43,7 +43,7 @@ public class Level1 extends Level {
     protected void spawnEnemies() {
         // Enemy positions
         placeEnemy(2, 3);
-        placeEnemy(6, 5);
+        
     }
 
     @Override
