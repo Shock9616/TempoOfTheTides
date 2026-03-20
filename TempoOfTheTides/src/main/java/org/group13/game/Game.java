@@ -7,12 +7,11 @@ import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Camera;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Vector3;
+import com.badlogic.gdx.utils.viewport.Viewport;
 import org.group13.game.inputHandler.InputHandler;
-import org.group13.game.levels.Level;
-import org.group13.game.levels.Level1;
-import org.group13.game.levels.Level2;
-import org.group13.game.levels.Menu;
+import org.group13.game.levels.*;
 
 import org.group13.game.logic.entities.Enemy;
 import org.group13.game.logic.entities.Entity;
@@ -48,6 +47,11 @@ public class Game implements ApplicationListener {
     private Save save;
     private SaveManager saveManager;
 
+    private boolean isLevel2Lock;
+    private boolean isLevel3Lock;
+    private int highScore;
+
+
     private SpriteBatch batch;
 
     /**
@@ -72,11 +76,12 @@ public class Game implements ApplicationListener {
         enemies = new ArrayList<>();
         rewards = new ArrayList<>();
 
-        //createEntitiesArray(); //probably not needed
-
         saveManager = new SaveManager();
         save = saveManager.readSave();
-
+        isLevel2Lock = save.getLevel2();
+        isLevel3Lock = save.getLevel3();
+        highScore = save.getHighScore();
+        updateRendererState();
         //note: to change hi-score, level lock, use save.set___()
         //only use saveManager.writeSave(save) to write to save.csv
 
@@ -105,11 +110,13 @@ public class Game implements ApplicationListener {
         //updates all entities, if the if statement passes, means level has changed
         if(updateEntities){
             //updateMusic();
-
+            updateRendererState();
             updateEntitiesArray();
+            //updateSave();
         }
 
         if(currentLevel instanceof Menu){
+            //updateSave();
             draw();
             inputMenu();
         }
@@ -118,6 +125,12 @@ public class Game implements ApplicationListener {
             logic();
             draw();
             updateEntities = false;
+
+            if(Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)){
+                currentLevel.getMusicHandler().stopLoop();
+                currentLevel = Menu.getInstance();
+                updateEntities = true;
+            }
         }
     }
     /**
@@ -171,10 +184,11 @@ public class Game implements ApplicationListener {
      * */
     private void inputMenu() {
         Camera camera = renderer.getCamera();
+        Viewport viewport = renderer.getViewport();
 
         Vector3 mouse = new Vector3();
         mouse.set(Gdx.input.getX(), Gdx.input.getY(), 0);
-        camera.unproject(mouse);
+        viewport.unproject(mouse);
         float mouseX = mouse.x;
         float mouseY = mouse.y;
 
@@ -183,15 +197,22 @@ public class Game implements ApplicationListener {
         //parameters for size of clickable area's of levelx
         float widthL1 = menuSprites.get(1).getWidth();
         float widthL2 = menuSprites.get(2).getWidth();
+        float widthL3 = menuSprites.get(3).getWidth();
+
 
         float heightL1 = menuSprites.get(1).getHeight();
         float heightL2 = menuSprites.get(2).getHeight();
+        float heightL3 = menuSprites.get(3).getHeight();
+
 
         float xL1 = menuSprites.get(1).getX();
         float xL2 = menuSprites.get(2).getX();
+        float xL3 = menuSprites.get(3).getX();
+
 
         float yL1 = menuSprites.get(1).getY();
         float yL2 = menuSprites.get(2).getY();
+        float yL3 = menuSprites.get(3).getY();
 
         boolean l1Box = mouseX >= xL1 &&
                 mouseX <= xL1 + widthL1 &&
@@ -203,16 +224,27 @@ public class Game implements ApplicationListener {
                 mouseY >= yL2 &&
                 mouseY <= yL2 + heightL2;
 
+        boolean l3Box = mouseX >= xL3 &&
+                mouseX <= xL3 + widthL3 &&
+                mouseY >= yL3 &&
+                mouseY <= yL3 + heightL3;
+
         Level newLevel = null;
 
         //check if mouse in button and is left-clicked
         if (l1Box && Gdx.input.isButtonJustPressed(Input.Buttons.LEFT)){
             System.out.println("select level 1 Game.java");
             newLevel = Level1.getInstance();
+
         }
-        if (l2Box && Gdx.input.isButtonJustPressed(Input.Buttons.LEFT)){
+        if (l2Box && Gdx.input.isButtonJustPressed(Input.Buttons.LEFT) && !isLevel2Lock){
             System.out.println("select level 2 Game.java");
             newLevel = Level2.getInstance();
+        }
+
+        if (l3Box && Gdx.input.isButtonJustPressed(Input.Buttons.LEFT) && !isLevel3Lock){
+            System.out.println("select level 3 Game.java");
+            newLevel = Level3.getInstance();
         }
 
         if(newLevel != null){
@@ -220,6 +252,28 @@ public class Game implements ApplicationListener {
             updateEntities = true; //tell game to update entities since level change
         }
 
+    }
+
+    /**
+     * updates {@link this.save} by checking if levels were beat
+     * or if new highscore obtained
+     * */
+    //TODO: test actual implementation,
+    //TODO: revise algorithm to not call getInstance()
+    private void updateSave(){
+        if (Level1.getInstance().isWon()){
+            System.out.println("level 2 unlocked game.java");
+            save.setLevel2Locked(false);
+        }
+        /*
+        if (Level2.getInstance().isLost()){
+            System.out.println("level 3 is unlocked game.java");
+            save.setLevel3Locked(false);
+        } */
+        if(highScore < currentLevel.getScore()){
+            System.out.println("new high score game.java");
+            save.setHighScore(currentLevel.getScore());
+        }
     }
 
     /**
@@ -234,6 +288,9 @@ public class Game implements ApplicationListener {
         }
         Level currentLevel = this.currentLevel;
 
+        enemies.clear();
+        rewards.clear();
+
         for (Entity e : currentLevel.getEntities()){
             if (e instanceof Player){
                 player = (Player) e;
@@ -245,6 +302,16 @@ public class Game implements ApplicationListener {
                 rewards.add(e);
             }
         }
+    }
+
+    /**
+     * Updates all local variables of {@link this.renderer} to match
+     * that of {@link Game}
+     * */
+    private void updateRendererState(){
+        renderer.setLevel2Lock(isLevel2Lock);
+        renderer.setLevel3Lock(isLevel3Lock);
+        renderer.setHighScore(highScore);
     }
 
     //TODO: currently does not work properly

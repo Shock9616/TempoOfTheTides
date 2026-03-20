@@ -17,7 +17,7 @@ public class SaveManager {
      * */
     public SaveManager(){
         save = new Save();
-        saveFile = new File("saves/save.csv");
+        saveFile = new File("TempoOfTheTides/saves/save.csv");
     }
 
     /**
@@ -41,7 +41,6 @@ public class SaveManager {
             this.save.highScore = Integer.parseInt(values[0]);
             this.save.level2Locked = Boolean.parseBoolean(values[1]);
             this.save.level3Locked = Boolean.parseBoolean(values[2]);
-
             return this.save;
 
         } catch (IOException e) {

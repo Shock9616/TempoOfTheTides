@@ -12,6 +12,7 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
+import com.badlogic.gdx.utils.viewport.Viewport;
 import org.group13.game.levels.Level;
 import org.group13.game.logic.Position;
 import org.group13.game.logic.entities.Entity;
@@ -45,6 +46,10 @@ public class Renderer {
     private boolean drawBox;
     private float boxThickness;
 
+    private boolean isLevel2Lock;
+    private boolean isLevel3Lock;
+    private int highScore;
+
     private Texture background;
     private Sprite spriteBackground;
 
@@ -56,6 +61,9 @@ public class Renderer {
 
     private Texture floor;
     private Sprite spriteFloor;
+
+    private Texture scoreboard;
+    private Sprite spriteScoreboard;
 
     private BitmapFont font;
     private ShapeRenderer shapeRenderer;
@@ -74,11 +82,17 @@ public class Renderer {
         this.worldWidth = worldWidth;
         this.worldHeight = worldHeight;
 
+        //parameters for drawing trip status ui element
         drawTimer = 0f;
-        drawDuration = 0.5f;
+        drawDuration = 0.1f;
         offBeat = false;
         drawBox = false;
         boxThickness = 0.5f; // in world units
+
+        //flag to check whether menu button should be greyed out
+        isLevel2Lock = true;
+        isLevel3Lock = true;
+        highScore = 0;
 
         camera = new OrthographicCamera();
         camera.setToOrtho(true, worldWidth, worldHeight);
@@ -102,9 +116,14 @@ public class Renderer {
         floor = new Texture("textures/floor.png");
         spriteFloor = new Sprite(floor);
 
+        scoreboard = new Texture("textures/scoreboard.png");
+        spriteScoreboard = new Sprite(scoreboard);
+        spriteScoreboard.setSize(3, 1);
+
         font = new BitmapFont(); // Use default font for now
         font.setUseIntegerPositions(false);
-        font.getData().setScale(0.05f, -0.05f); // Flip vertically
+        font.setColor(Color.GOLD);
+        font.getData().setScale(0.04f, -0.04f); // Flip vertically
 
         shapeRenderer = new ShapeRenderer();
 
@@ -139,8 +158,8 @@ public class Renderer {
             drawEntities(level);
             drawHUD(level);
         }
-
         batch.end();
+        checkOffBeat();
     }
 
     /**
@@ -308,9 +327,15 @@ public class Renderer {
         int score = level.getScore();
         String scoreText = "Score: " + score;
 
-        font.draw(batch, scoreText, camera.position.x - worldWidth / 2, camera.position.y - worldHeight / 2);
+        float x = worldWidth/2f - spriteScoreboard.getWidth()/2f;
+        float y = marginTop - 2.25f;
 
-        checkOffBeat();
+        spriteScoreboard.setPosition(x,y);
+        spriteScoreboard.draw(batch);
+
+        font.draw(batch, scoreText,
+                x + spriteScoreboard.getWidth()/7f,
+                y + spriteScoreboard.getHeight()/4f);
     }
 
 
@@ -376,23 +401,24 @@ public class Renderer {
     private void drawMenu(){
         Menu menu = (Menu) currentLevel;
         ArrayList<Sprite> sprites = menu.getSprites();
+        BitmapFont highScoreFont = menu.getHighScoreFont();
+        int highScore = this.highScore;
+        String scoreText = "High Score: " + highScore;
 
-        //TODO: optimize draw algorithm
-        for(int x = 0; x < worldWidth; x++){
-            for(int y = 0; y < worldHeight; y++){
-                //spriteBackground.setSize(1, 1);
-                //spriteBackground.setPosition(x, y);
-                //spriteBackground.draw(batch);
+        //turns level button sprite opaque or not depending on lock status
+        Color c = sprites.get(2).getColor();
+        float opacity;
+        opacity = isLevel2Lock ? 0.3f : 1f;
+        sprites.get(2).setColor(c.r, c.g, c.b, opacity);
 
-            }
-        }
+        opacity = isLevel3Lock ? 0.3f : 1f;
+        sprites.get(3).setColor(c.r, c.g, c.b, opacity);
 
         //draw all sprites assuming size/pos have been set
         for(Sprite s : sprites){
             s.draw(batch);
         }
-
-
+        highScoreFont.draw(batch, scoreText, 0, 0);
     }
 
     /**
@@ -425,5 +451,35 @@ public class Renderer {
     public Camera getCamera() {
         return camera;
     }
+
+    /**
+     * returns viewport object
+     * */
+    public Viewport getViewport() {
+        return viewport;
+    }
+    /**
+     * sets {@link this.isLevel2Lock} to
+     * @param level2Lock value to be set
+     * */
+    public void setLevel2Lock(boolean level2Lock) {
+        isLevel2Lock = level2Lock;
+    }
+    /**
+     * sets {@link this.isLevel3Lock} to
+     * @param level3Lock value to be set
+     * */
+    public void setLevel3Lock(boolean level3Lock) {
+        isLevel3Lock = level3Lock;
+    }
+    /**
+     * sets {@link this.highScore} to
+     * @param highScore value to be set
+     * */
+    public void setHighScore(int highScore){
+        this.highScore = highScore;
+    }
 }
+
+
 
