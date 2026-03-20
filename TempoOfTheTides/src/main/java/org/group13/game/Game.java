@@ -76,16 +76,12 @@ public class Game implements ApplicationListener {
         enemies = new ArrayList<>();
         rewards = new ArrayList<>();
 
-        //createEntitiesArray(); //probably not needed
-
         saveManager = new SaveManager();
         save = saveManager.readSave();
         isLevel2Lock = save.getLevel2();
         isLevel3Lock = save.getLevel3();
         highScore = save.getHighScore();
-        renderer.setLevel2Lock(isLevel2Lock);
-        renderer.setLevel3Lock(isLevel3Lock);
-
+        updateRendererState();
         //note: to change hi-score, level lock, use save.set___()
         //only use saveManager.writeSave(save) to write to save.csv
 
@@ -114,8 +110,7 @@ public class Game implements ApplicationListener {
         //updates all entities, if the if statement passes, means level has changed
         if(updateEntities){
             //updateMusic();
-            renderer.setLevel2Lock(isLevel2Lock);
-            renderer.setLevel3Lock(isLevel2Lock);
+            updateRendererState();
             updateEntitiesArray();
             //updateSave();
         }
@@ -307,6 +302,16 @@ public class Game implements ApplicationListener {
                 rewards.add(e);
             }
         }
+    }
+
+    /**
+     * Updates all local variables of {@link this.renderer} to match
+     * that of {@link Game}
+     * */
+    private void updateRendererState(){
+        renderer.setLevel2Lock(isLevel2Lock);
+        renderer.setLevel3Lock(isLevel3Lock);
+        renderer.setHighScore(highScore);
     }
 
     //TODO: currently does not work properly

@@ -48,6 +48,7 @@ public class Renderer {
 
     private boolean isLevel2Lock;
     private boolean isLevel3Lock;
+    private int highScore;
 
     private Texture background;
     private Sprite spriteBackground;
@@ -91,6 +92,7 @@ public class Renderer {
         //flag to check whether menu button should be greyed out
         isLevel2Lock = true;
         isLevel3Lock = true;
+        highScore = 0;
 
         camera = new OrthographicCamera();
         camera.setToOrtho(true, worldWidth, worldHeight);
@@ -399,6 +401,9 @@ public class Renderer {
     private void drawMenu(){
         Menu menu = (Menu) currentLevel;
         ArrayList<Sprite> sprites = menu.getSprites();
+        BitmapFont highScoreFont = menu.getHighScoreFont();
+        int highScore = this.highScore;
+        String scoreText = "High Score: " + highScore;
 
         //turns level button sprite opaque or not depending on lock status
         Color c = sprites.get(2).getColor();
@@ -413,8 +418,7 @@ public class Renderer {
         for(Sprite s : sprites){
             s.draw(batch);
         }
-
-
+        highScoreFont.draw(batch, scoreText, 0, 0);
     }
 
     /**
@@ -456,16 +460,26 @@ public class Renderer {
     }
     /**
      * sets {@link this.isLevel2Lock} to
-     * @param level2Lock
+     * @param level2Lock value to be set
      * */
     public void setLevel2Lock(boolean level2Lock) {
         isLevel2Lock = level2Lock;
     }
     /**
      * sets {@link this.isLevel3Lock} to
-     * @param level3Lock
+     * @param level3Lock value to be set
      * */
     public void setLevel3Lock(boolean level3Lock) {
         isLevel3Lock = level3Lock;
-    }}
+    }
+    /**
+     * sets {@link this.highScore} to
+     * @param highScore value to be set
+     * */
+    public void setHighScore(int highScore){
+        this.highScore = highScore;
+    }
+}
+
+
 

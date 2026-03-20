@@ -2,7 +2,9 @@ package org.group13.game.levels;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.audio.Music;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import org.group13.game.music.MusicHandler;
 
@@ -20,6 +22,8 @@ public class Menu extends Level{
 
     private Texture tLevel3;
     private Sprite spriteLevel3;
+
+    private BitmapFont font;
 
     private ArrayList<Sprite> spriteList;
 
@@ -79,6 +83,10 @@ public class Menu extends Level{
         spriteList.add(spriteLevel3);
         System.out.println("All sprites created (#68 Menu.java)");
 
+        font = new BitmapFont();
+        font.setUseIntegerPositions(false);
+        font.setColor(Color.WHITE);
+        font.getData().setScale(0.04f, -0.04f);
 
         //TODO: add implmentation for spriteLevel3 and more
         spriteMenu.setSize(16, 16);
@@ -99,6 +107,10 @@ public class Menu extends Level{
         return spriteList;
     }
 
-
-
+    /**
+     * returns {@link this.font}
+     * */
+    public BitmapFont getHighScoreFont(){
+        return font;
+    }
 }
