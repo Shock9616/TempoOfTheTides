@@ -130,6 +130,12 @@ public class Game implements ApplicationListener {
             logic();
             draw();
             updateEntities = false;
+
+            if(Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)){
+                currentLevel.getMusicHandler().stopLoop();
+                currentLevel = Menu.getInstance();
+                updateEntities = true;
+            }
         }
     }
     /**
@@ -286,6 +292,9 @@ public class Game implements ApplicationListener {
             return;
         }
         Level currentLevel = this.currentLevel;
+
+        enemies.clear();
+        rewards.clear();
 
         for (Entity e : currentLevel.getEntities()){
             if (e instanceof Player){

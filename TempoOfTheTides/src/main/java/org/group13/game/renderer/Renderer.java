@@ -61,6 +61,9 @@ public class Renderer {
     private Texture floor;
     private Sprite spriteFloor;
 
+    private Texture scoreboard;
+    private Sprite spriteScoreboard;
+
     private BitmapFont font;
     private ShapeRenderer shapeRenderer;
 
@@ -111,9 +114,14 @@ public class Renderer {
         floor = new Texture("textures/floor.png");
         spriteFloor = new Sprite(floor);
 
+        scoreboard = new Texture("textures/scoreboard.png");
+        spriteScoreboard = new Sprite(scoreboard);
+        spriteScoreboard.setSize(3, 1);
+
         font = new BitmapFont(); // Use default font for now
         font.setUseIntegerPositions(false);
-        font.getData().setScale(0.05f, -0.05f); // Flip vertically
+        font.setColor(Color.GOLD);
+        font.getData().setScale(0.04f, -0.04f); // Flip vertically
 
         shapeRenderer = new ShapeRenderer();
 
@@ -148,8 +156,8 @@ public class Renderer {
             drawEntities(level);
             drawHUD(level);
         }
-
         batch.end();
+        checkOffBeat();
     }
 
     /**
@@ -317,9 +325,15 @@ public class Renderer {
         int score = level.getScore();
         String scoreText = "Score: " + score;
 
-        font.draw(batch, scoreText, camera.position.x - worldWidth / 2, camera.position.y - worldHeight / 2);
+        float x = worldWidth/2f - spriteScoreboard.getWidth()/2f;
+        float y = marginTop - 2.25f;
 
-        checkOffBeat();
+        spriteScoreboard.setPosition(x,y);
+        spriteScoreboard.draw(batch);
+
+        font.draw(batch, scoreText,
+                x + spriteScoreboard.getWidth()/7f,
+                y + spriteScoreboard.getHeight()/4f);
     }
 
 
@@ -425,14 +439,6 @@ public class Renderer {
     public void dispose() {
         batch.dispose();
         background.dispose();
-    }
-
-    public void drawLevelLocked(float x, float y, float width, float height){
-        shapeRenderer.setProjectionMatrix(camera.combined);
-        shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
-        shapeRenderer.setColor(0.5f, 0.5f, 0.5f, 0.5f);
-        shapeRenderer.rect(x, y, width, height);
-        shapeRenderer.end();
     }
 
     /**
