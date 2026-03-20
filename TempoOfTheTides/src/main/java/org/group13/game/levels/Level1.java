@@ -43,7 +43,7 @@ public class Level1 extends Level {
     protected void spawnEnemies() {
         // Enemy positions
         placeEnemy(2, 3);
-        
+
     }
 
     @Override
@@ -121,7 +121,16 @@ public class Level1 extends Level {
     }
 
     private void placeEnemy(int x, int y) {
-        placeEntity(new Enemy(new Position(x, y), this), x, y);
+        placeEntity(
+                new Enemy(
+                        new Position(x, y),
+                        this,
+                        getPlayableAreaStart(),
+                        getPlayableAreaEnd()
+                ),
+                x,
+                y
+        );
     }
 
     private void placeTrap(int x, int y, int damage) {

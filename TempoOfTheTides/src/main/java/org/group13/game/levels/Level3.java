@@ -2,6 +2,12 @@ package org.group13.game.levels;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.audio.Music;
+import org.group13.game.logic.Position;
+import org.group13.game.logic.entities.Barrier;
+import org.group13.game.logic.entities.Enemy;
+import org.group13.game.logic.entities.Trap;
+import org.group13.game.logic.entities.rewards.BonusReward;
+import org.group13.game.logic.entities.rewards.RegularReward;
 import org.group13.game.music.MusicHandler;
 
 /**
@@ -62,4 +68,33 @@ public class Level3 extends Level {
     protected void spawnBarriers() {
         // TODO: Add barrier placements once Barrier extends Entity
     }
+    private void placeEnemy(int x, int y) {
+        placeEntity(
+                new Enemy(
+                        new Position(x, y),
+                        this,
+                        getPlayableAreaStart(),
+                        getPlayableAreaEnd()
+                ),
+                x,
+                y
+        );
+    }
+
+    private void placeTrap(int x, int y, int damage) {
+        placeEntity(new Trap(new Position(x, y), this, damage), x, y);
+    }
+
+    private void placeBarrier(int x, int y) {
+        placeEntity(new Barrier(new Position(x, y), this), x, y);
+    }
+
+    private void placeRegularReward(int x, int y, int amount) {
+        placeEntity(new RegularReward(new Position(x, y), this, amount), x, y);
+    }
+
+    private void placeBonusReward(int x, int y, int amount, int lifeTime) {
+        placeEntity(new BonusReward(new Position(x, y), this, amount, lifeTime), x, y);
+    }
+
 }
