@@ -47,6 +47,11 @@ public class Game implements ApplicationListener {
     private Save save;
     private SaveManager saveManager;
 
+    private boolean isLevel2Lock;
+    private boolean isLevel3Lock;
+    private int highScore;
+
+
     private SpriteBatch batch;
 
     /**
@@ -75,6 +80,9 @@ public class Game implements ApplicationListener {
 
         saveManager = new SaveManager();
         save = saveManager.readSave();
+        isLevel2Lock = save.getLevel2();
+        isLevel3Lock = save.getLevel3();
+        highScore = save.getHighScore();
 
         //note: to change hi-score, level lock, use save.set___()
         //only use saveManager.writeSave(save) to write to save.csv
@@ -106,9 +114,11 @@ public class Game implements ApplicationListener {
             //updateMusic();
 
             updateEntitiesArray();
+            //updateSave();
         }
 
         if(currentLevel instanceof Menu){
+            //updateSave();
             draw();
             inputMenu();
         }
@@ -218,20 +228,20 @@ public class Game implements ApplicationListener {
 
         Level newLevel = null;
 
-
         //check if mouse in button and is left-clicked
         if (l1Box && Gdx.input.isButtonJustPressed(Input.Buttons.LEFT)){
             System.out.println("select level 1 Game.java");
-            //newLevel = Level1.getInstance();
+            newLevel = Level1.getInstance();
+
         }
-        if (l2Box && Gdx.input.isButtonJustPressed(Input.Buttons.LEFT)){
+        if (l2Box && Gdx.input.isButtonJustPressed(Input.Buttons.LEFT) && !isLevel2Lock){
             System.out.println("select level 2 Game.java");
-            //newLevel = Level2.getInstance();
+            newLevel = Level2.getInstance();
         }
 
-        if (l3Box && Gdx.input.isButtonJustPressed(Input.Buttons.LEFT)){
+        if (l3Box && Gdx.input.isButtonJustPressed(Input.Buttons.LEFT) && !isLevel3Lock){
             System.out.println("select level 3 Game.java");
-            //newLevel = Level3.getInstance();
+            newLevel = Level3.getInstance();
         }
 
         if(newLevel != null){
@@ -239,6 +249,28 @@ public class Game implements ApplicationListener {
             updateEntities = true; //tell game to update entities since level change
         }
 
+    }
+
+    /**
+     * updates {@link this.save} by checking if levels were beat
+     * or if new highscore obtained
+     * */
+    //TODO: test actual implementation,
+    //TODO: revise algorithm to not call getInstance()
+    private void updateSave(){
+        if (Level1.getInstance().isWon()){
+            System.out.println("level 2 unlocked game.java");
+            save.setLevel2Locked(false);
+        }
+        /*
+        if (Level2.getInstance().isLost()){
+            System.out.println("level 3 is unlocked game.java");
+            save.setLevel3Locked(false);
+        } */
+        if(highScore < currentLevel.getScore()){
+            System.out.println("new high score game.java");
+            save.setHighScore(currentLevel.getScore());
+        }
     }
 
     /**
