@@ -18,9 +18,7 @@ import org.group13.game.logic.entities.Entity;
 import org.group13.game.logic.tiles.Tile;
 import org.group13.game.levels.Menu;
 
-import java.time.Instant;
 import java.util.ArrayList;
-import org.group13.game.music.NotPlayingException;
 
 
 /**
