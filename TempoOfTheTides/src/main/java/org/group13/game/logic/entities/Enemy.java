@@ -19,7 +19,9 @@ public class Enemy extends Entity {
     //this variable store the state of enemy (random move or tracing the player
     private boolean tracing;
     //this variable store the range of randomly moving
-    //private tile[] range;
+    private final Position rangeStartPos;
+    private final Position rangeEndPos;
+    private final Position midPos;
 
     /**
      * Construct a new enemy and place it on the {@link Tile} at the provided {@link Position}.
@@ -27,11 +29,14 @@ public class Enemy extends Entity {
      * @param position the {@link Position} the new entity should be placed
      * @param level    the {@link Level} the new entity should be placed
      */
-    public Enemy(Position position, Level level){
+    public Enemy(Position position, Level level, Position rangeStartPos, Position rangeEndPos) {
         Sprite enemy_sprite = new Sprite(new Texture("textures/pirate.png"));
         super(enemy_sprite, position, level);
         moveTime = 0;
         tracing = false;
+        this.rangeStartPos = rangeStartPos;
+        this.rangeEndPos = rangeEndPos;
+        this.midPos = new Position((rangeStartPos.getX() + rangeEndPos.getX()) / 2, (rangeStartPos.getY() + rangeEndPos.getY()) / 2);
     }
 
     /**
@@ -329,6 +334,18 @@ public class Enemy extends Entity {
     }
 
     /**
+     * Called to find whether the position is in the enemy movable range
+     *
+     * @return      return the tile enemy will move to
+     */
+    private boolean isInside(Position pos){
+        if(pos.getX() <= this.rangeEndPos.getX() && pos.getX() >= this.rangeStartPos.getX()
+                && pos.getY() <= this.rangeEndPos.getY() && pos.getY() >= this.rangeStartPos.getY())
+            return true;
+        return false;
+    }
+
+    /**
      * Called to find which tile enemy will move to
      *
      * @return      return the tile enemy will move to
@@ -349,23 +366,45 @@ public class Enemy extends Entity {
         //check which directions can move into (no barriers and traps)
         //orger: right, up, left, down, total
         int[] enableDir = {0, 0, 0, 0, 0};
+        if(isInside(this.position)) {
 
-        //check if the barriers, trap, or enemy on the tile
-        //right tile
-        Tile tNext = l.getTileAt(this.position.getX() + 1, this.position.getY());
-        if(tNext != null && !containsUnmovableEntities(tNext, true)) {enableDir[0] = 1; enableDir[4]++;}
+            //check if the barriers, trap, or enemy on the tile
+            //right tile
+            Tile tNext = l.getTileAt(this.position.getX() + 1, this.position.getY());
+            if (tNext != null && !containsUnmovableEntities(tNext, true) && isInside(tNext.getPosition())) {
+                enableDir[0] = 1;
+                enableDir[4]++;
+            }
 
-        //up tile
-        tNext = l.getTileAt(this.position.getX(), this.position.getY() - 1);
-        if(tNext != null && !containsUnmovableEntities(tNext, true)) {enableDir[1] = 1; enableDir[4]++;}
+            //up tile
+            tNext = l.getTileAt(this.position.getX(), this.position.getY() - 1);
+            if (tNext != null && !containsUnmovableEntities(tNext, true) && isInside(tNext.getPosition())) {
+                enableDir[1] = 1;
+                enableDir[4]++;
+            }
 
-        //left tile
-        tNext = l.getTileAt(this.position.getX() - 1, this.position.getY());
-        if(tNext != null && !containsUnmovableEntities(tNext, true)) {enableDir[2] = 1; enableDir[4]++;}
+            //left tile
+            tNext = l.getTileAt(this.position.getX() - 1, this.position.getY());
+            if (tNext != null && !containsUnmovableEntities(tNext, true) && isInside(tNext.getPosition())) {
+                enableDir[2] = 1;
+                enableDir[4]++;
+            }
 
-        //down tile
-        tNext = l.getTileAt(this.position.getX(), this.position.getY() + 1);
-        if(tNext != null && !containsUnmovableEntities(tNext, true)) {enableDir[3] = 1; enableDir[4]++;}
+            //down tile
+            tNext = l.getTileAt(this.position.getX(), this.position.getY() + 1);
+            if (tNext != null && !containsUnmovableEntities(tNext, true) && isInside(tNext.getPosition())) {
+                enableDir[3] = 1;
+                enableDir[4]++;
+            }
+        }else{
+            storeSearchResult result = getDistance(l.getTileAt(this.midPos.getX(), this.midPos.getY()));
+            if(result.firstTile == l.getTileAt(this.position.getX() + 1, this.position.getY())) enableDir[0] = 1;
+            else if(result.firstTile == l.getTileAt(this.position.getX(), this.position.getY() - 1)) enableDir[1] = 1;
+            else if(result.firstTile == l.getTileAt(this.position.getX() - 1, this.position.getY())) enableDir[2] = 1;
+            else if(result.firstTile == l.getTileAt(this.position.getX(), this.position.getY() + 1)) enableDir[3] = 1;
+            else throw new RuntimeException("Wrong map design. Enemy is blocked.");
+            enableDir[4] = 1;
+        }
 
         //check movable
         if(enableDir[4] == 0) return this.currentTile();
