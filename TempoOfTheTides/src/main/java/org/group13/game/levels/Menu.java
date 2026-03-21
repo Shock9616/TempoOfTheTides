@@ -36,9 +36,9 @@ public class Menu extends Level{
     private Menu() {
         //TODO: use menu music and menu music handler
         super(10, 8);
-        Music music = Gdx.audio.newMusic(Gdx.files.internal("music/TempoOfTheTides.wav"));
+        Music music = Gdx.audio.newMusic(Gdx.files.internal("music/TempoOfTheTides_Menu.wav"));
         this.musicHandler = new MusicHandler(music, 100);
-        //this.musicHandler.startLoop();
+        this.musicHandler.startLoop();
     }
 
     /**
