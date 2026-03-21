@@ -137,6 +137,7 @@ public class Renderer {
         heart = new Texture("textures/heart.png");
         spriteHeart = new Sprite(heart);
         spriteHeart.setSize(1.5f, 1.5f);
+        spriteHeart.setOriginCenter();
 
         //defines where to place heart sprite
         heartX = worldWidth/2f - spriteHeart.getWidth()/2f;
@@ -369,10 +370,8 @@ public class Renderer {
                 x + spriteScoreboard.getWidth()/7f,
                 y + spriteScoreboard.getHeight()/4f);
 
-        spriteHeart.setPosition(heartX,heartY);
-        spriteHeart.draw(batch);
-
         drawBar();
+        drawHeart();
     }
 
     /**
@@ -384,8 +383,8 @@ public class Renderer {
 
         moveTime += delta;
         float progress = Math.min(moveTime / secondsPerBeat, 1f);
-        float offsetLeft = (heartX - 4) + progress;
-        float offsetRight = (heartX + 4) - progress;
+        float offsetLeft = (heartX - 3.3f) + progress;
+        float offsetRight = (heartX + 3.3f) - progress;
 
         //left
         for(int x = 0; x < 4; x++){
@@ -402,6 +401,23 @@ public class Renderer {
         if(moveTime >= secondsPerBeat){
             moveTime -= secondsPerBeat;
         }
+    }
+
+    /**
+     * Handles drawing the animation of the beating heart
+     */
+    private void drawHeart() {
+        float secondsPerBeat = 60f / bpm;
+
+        spriteHeart.setPosition(heartX,heartY);
+
+        if(moveTime <= 0.125f || moveTime >= secondsPerBeat - 0.005){
+            spriteHeart.setScale(1.25f);
+        } else {
+            spriteHeart.setScale(1);
+        }
+
+        spriteHeart.draw(batch);
     }
 
 
