@@ -2,7 +2,6 @@ package org.group13.game.levels;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.audio.Music;
-import com.badlogic.gdx.graphics.g2d.Sprite;
 import org.group13.game.music.MusicHandler;
 import org.group13.game.logic.Position;
 import org.group13.game.logic.entities.Barrier;
@@ -41,9 +40,10 @@ public class Level1 extends Level {
 
     @Override
     protected void spawnEnemies() {
-        // Enemy positions
-        placeEnemy(2, 3);
-        
+        // spawn enemy at (2,3)
+        // moves inside (1,2) to (4,5)
+        // returns to (2,3) if outside
+        placeEnemy(2, 3, 1, 2, 4, 5, 2, 3);
     }
 
     @Override
@@ -108,7 +108,6 @@ public class Level1 extends Level {
         // Row 7
         placeBarrier(3, 7);
 
-
         // Row 8
         placeBarrier(7, 8);
         placeBarrier(8, 8);
@@ -120,8 +119,21 @@ public class Level1 extends Level {
         placeBarrier(6, 9);
     }
 
-    private void placeEnemy(int x, int y) {
-        placeEntity(new Enemy(new Position(x, y), this), x, y);
+    private void placeEnemy(int x, int y,
+                            int startX, int startY,
+                            int endX, int endY,
+                            int midX, int midY) {
+        placeEntity(
+                new Enemy(
+                        new Position(x, y),
+                        this,
+                        new Position(startX, startY),
+                        new Position(endX, endY),
+                        getTileAt(midX, midY)
+                ),
+                x,
+                y
+        );
     }
 
     private void placeTrap(int x, int y, int damage) {
