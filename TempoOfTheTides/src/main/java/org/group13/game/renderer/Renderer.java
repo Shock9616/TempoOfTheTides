@@ -275,11 +275,7 @@ public class Renderer {
             current.draw(batch);
 
             //bottom
-            if(x == (int) worldWidth - marginSide - 1){
-                current = spriteFloor;
-            } else {
-                current = ((counter + 2) % 3 == 0) ? spriteBarrierGreen : spriteBarrier;
-            }
+            current = ((counter + 2) % 3 == 0) ? spriteBarrierGreen : spriteBarrier;
             current.setPosition(x, worldHeight - marginTop);
             current.draw(batch);
 
