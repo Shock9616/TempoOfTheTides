@@ -51,7 +51,7 @@ public class Level3 extends Level {
 
     @Override
     protected void spawnEnemies() {
-        // TODO: Add enemy placements once Enemy extends Entity
+        // TODO: Add enemy placements
     }
 
     @Override
@@ -68,13 +68,18 @@ public class Level3 extends Level {
     protected void spawnBarriers() {
         // TODO: Add barrier placements once Barrier extends Entity
     }
-    private void placeEnemy(int x, int y) {
+
+    private void placeEnemy(int x, int y,
+                            int startX, int startY,
+                            int endX, int endY,
+                            int midX, int midY) {
         placeEntity(
                 new Enemy(
                         new Position(x, y),
                         this,
-                        getPlayableAreaStart(),
-                        getPlayableAreaEnd()
+                        new Position(startX, startY),
+                        new Position(endX, endY),
+                        getTileAt(midX, midY)
                 ),
                 x,
                 y
@@ -96,5 +101,4 @@ public class Level3 extends Level {
     private void placeBonusReward(int x, int y, int amount, int lifeTime) {
         placeEntity(new BonusReward(new Position(x, y), this, amount, lifeTime), x, y);
     }
-
 }
