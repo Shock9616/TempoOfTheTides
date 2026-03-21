@@ -21,22 +21,27 @@ public class Enemy extends Entity {
     //this variable store the range of randomly moving
     private final Position rangeStartPos;
     private final Position rangeEndPos;
-    private final Position midPos;
+    //this variable store the target for enemy to find the path back to range
+    //it should be a movable tile
+    private final Tile midTile;
 
     /**
      * Construct a new enemy and place it on the {@link Tile} at the provided {@link Position}.
      *
-     * @param position the {@link Position} the new entity should be placed
-     * @param level    the {@link Level} the new entity should be placed
+     * @param position      the {@link Position} the new entity should be placed
+     * @param level         the {@link Level} the new entity should be placed
+     * @param rangeStartPos the {@link Position} the position of left up corner of enemy movable range
+     * @param rangeEndPos   the {@link Position} the position of right down corner of enemy movable range
+     * @param midTile       the {@link Tile} the tile that used for enemy to move back to the range
      */
-    public Enemy(Position position, Level level, Position rangeStartPos, Position rangeEndPos) {
+    public Enemy(Position position, Level level, Position rangeStartPos, Position rangeEndPos, Tile midTile) {
         Sprite enemy_sprite = new Sprite(new Texture("textures/pirate.png"));
         super(enemy_sprite, position, level);
         moveTime = 0;
         tracing = false;
         this.rangeStartPos = rangeStartPos;
         this.rangeEndPos = rangeEndPos;
-        this.midPos = new Position((rangeStartPos.getX() + rangeEndPos.getX()) / 2, (rangeStartPos.getY() + rangeEndPos.getY()) / 2);
+        this.midTile = midTile;
     }
 
     /**
@@ -336,13 +341,11 @@ public class Enemy extends Entity {
     /**
      * Called to find whether the position is in the enemy movable range
      *
-     * @return      return the tile enemy will move to
+     * @return      return true if the position is in the range, otherwise return false
      */
     private boolean isInside(Position pos){
-        if(pos.getX() <= this.rangeEndPos.getX() && pos.getX() >= this.rangeStartPos.getX()
-                && pos.getY() <= this.rangeEndPos.getY() && pos.getY() >= this.rangeStartPos.getY())
-            return true;
-        return false;
+        return pos.getX() <= this.rangeEndPos.getX() && pos.getX() >= this.rangeStartPos.getX()
+                && pos.getY() <= this.rangeEndPos.getY() && pos.getY() >= this.rangeStartPos.getY();
     }
 
     /**
@@ -397,7 +400,7 @@ public class Enemy extends Entity {
                 enableDir[4]++;
             }
         }else{
-            storeSearchResult result = getDistance(l.getTileAt(this.midPos.getX(), this.midPos.getY()));
+            storeSearchResult result = getDistance(midTile);
             if(result.firstTile == l.getTileAt(this.position.getX() + 1, this.position.getY())) enableDir[0] = 1;
             else if(result.firstTile == l.getTileAt(this.position.getX(), this.position.getY() - 1)) enableDir[1] = 1;
             else if(result.firstTile == l.getTileAt(this.position.getX() - 1, this.position.getY())) enableDir[2] = 1;
