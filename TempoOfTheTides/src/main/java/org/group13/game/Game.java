@@ -248,6 +248,7 @@ public class Game implements ApplicationListener {
         }
 
         if(newLevel != null){
+            this.updateMusic();
             currentLevel = newLevel;
             updateEntities = true; //tell game to update entities since level change
         }
@@ -314,7 +315,6 @@ public class Game implements ApplicationListener {
         renderer.setHighScore(highScore);
     }
 
-    //TODO: currently does not work properly
     private void updateMusic(){
         currentLevel.getMusicHandler().stopLoop();
     }
