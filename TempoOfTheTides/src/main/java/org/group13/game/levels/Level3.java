@@ -21,7 +21,7 @@ public class Level3 extends Level {
      * Constructs Level 3.
      */
     private Level3() {
-        super(19, 19);
+        super(15, 15);
         Music music = Gdx.audio.newMusic(Gdx.files.internal("src/main/resources/music/TempoOfTheTides.wav"));
         this.musicHandler = new MusicHandler(music, 100);
         this.musicHandler.startLoop();
@@ -66,7 +66,7 @@ public class Level3 extends Level {
 
     @Override
     protected void spawnBarriers() {
-        // TODO: Add barrier placements once Barrier extends Entity
+        placeBarrier(0, 1);
     }
 
     private void placeEnemy(int x, int y,

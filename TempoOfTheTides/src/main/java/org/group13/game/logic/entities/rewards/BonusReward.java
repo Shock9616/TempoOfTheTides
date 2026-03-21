@@ -70,4 +70,9 @@ public class BonusReward extends Reward {
      * Rewrite method for lifeTime.
      */
     public void setLifeTime(int lifeTime) { this.lifeTime = lifeTime;}
+
+    /**
+     * This method is used for checking the bonus reward should be appeared or not
+     */
+    public boolean appeared(){ return this.lifeTime <= 0;}
 }
