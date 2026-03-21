@@ -369,10 +369,10 @@ public class Renderer {
                 x + spriteScoreboard.getWidth()/7f,
                 y + spriteScoreboard.getHeight()/4f);
 
+        drawBar();
+
         spriteHeart.setPosition(heartX,heartY);
         spriteHeart.draw(batch);
-
-        drawBar();
     }
 
     /**
@@ -384,8 +384,8 @@ public class Renderer {
 
         moveTime += delta;
         float progress = Math.min(moveTime / secondsPerBeat, 1f);
-        float offsetLeft = (heartX - 4) + progress;
-        float offsetRight = (heartX + 4) - progress;
+        float offsetLeft = (heartX - 3.3f) + progress;
+        float offsetRight = (heartX + 3.3f) - progress;
 
         //left
         for(int x = 0; x < 4; x++){
