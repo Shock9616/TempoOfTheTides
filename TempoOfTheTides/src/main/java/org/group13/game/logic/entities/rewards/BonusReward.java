@@ -7,8 +7,11 @@ import org.group13.game.logic.Position;
 import org.group13.game.logic.entities.Enemy;
 import org.group13.game.logic.tiles.Tile;
 
+import java.util.Random;
+
 public class BonusReward extends Reward {
     private float lifeTime;
+    private float startTime;
 
     /**
      * Construct a new entity and place it on the {@link Tile} at the provided {@link Position}.
@@ -22,6 +25,8 @@ public class BonusReward extends Reward {
         Sprite bonusReward_sprite = new Sprite(new Texture("textures/bonus reward.png"));
         super(bonusReward_sprite, position, level, rewardAmount);
         this.lifeTime = lifeTime;
+        Random rand = new Random();
+        this.startTime = rand.nextFloat(15);
     }
 
     /**
@@ -37,13 +42,16 @@ public class BonusReward extends Reward {
      */
     @Override
     public void process(float delta) {
-        Level l = Level.getCurrentLevel();
-        if(Enemy.containsPlayer(this.currentTile())){
-            l.setScore(l.getScore() + this.rewardAmount);
-            l.removeEntity(this);
-        }else{
-            this.lifeTime -= delta;
-            if(this.lifeTime <= 0) l.removeEntity(this);
+        if(startTime > 0) startTime -= delta;
+        else {
+            Level l = Level.getCurrentLevel();
+            if (Enemy.containsPlayer(this.currentTile())) {
+                l.setScore(l.getScore() + this.rewardAmount);
+                l.removeEntity(this);
+            } else {
+                this.lifeTime -= delta;
+                if (this.lifeTime <= 0) l.removeEntity(this);
+            }
         }
     }
 
