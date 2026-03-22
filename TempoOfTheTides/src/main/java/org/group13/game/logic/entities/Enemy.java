@@ -79,7 +79,7 @@ public class Enemy extends Entity {
         if(switch_check != this.tracing){
             animeCounter = 0;
             if(this.tracing){
-                this.setSprite(new Sprite(new Texture("textures/piratelegup2.png")));
+                this.setSprite(new Sprite(new Texture("textures/madpiratelegup2.png")));
                 this.left = true;
             }
             else this.setSprite(new Sprite(new Texture("textures/piratelegup1.png")));
@@ -88,10 +88,10 @@ public class Enemy extends Entity {
             else{
                 if(this.tracing) {
                     if (this.left){
-                        this.setSprite(new Sprite(new Texture("textures/piratelegup1.png")));
+                        this.setSprite(new Sprite(new Texture("textures/madpiratelegup1.png")));
                         this.left = false;
                     }else{
-                        this.setSprite(new Sprite(new Texture("textures/piratelegup2.png")));
+                        this.setSprite(new Sprite(new Texture("textures/madpiratelegup2.png")));
                         this.left = true;
                     }
                 }else{
