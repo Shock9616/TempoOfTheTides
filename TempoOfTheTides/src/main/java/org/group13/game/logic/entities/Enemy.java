@@ -24,6 +24,10 @@ public class Enemy extends Entity {
     //this variable store the target for enemy to find the path back to range
     //it should be a movable tile
     private final Tile midTile;
+    //this variable is for the anime counter
+    private int animeCounter;
+    //this variable is to store the current picture state
+    private boolean left;
 
     /**
      * Construct a new enemy and place it on the {@link Tile} at the provided {@link Position}.
@@ -35,13 +39,15 @@ public class Enemy extends Entity {
      * @param midTile       the {@link Tile} the tile that used for enemy to move back to the range
      */
     public Enemy(Position position, Level level, Position rangeStartPos, Position rangeEndPos, Tile midTile) {
-        Sprite enemy_sprite = new Sprite(new Texture("textures/pirate.png"));
+        Sprite enemy_sprite = new Sprite(new Texture("textures/piratelegup1.png"));
         super(enemy_sprite, position, level);
         moveTime = 0;
         tracing = false;
         this.rangeStartPos = rangeStartPos;
         this.rangeEndPos = rangeEndPos;
         this.midTile = midTile;
+        this.animeCounter = 0;
+        this.left = true;
     }
 
     /**
@@ -57,17 +63,50 @@ public class Enemy extends Entity {
      */
     @Override
     public void process(float delta) {
+        boolean switch_check = this.tracing;
         Level l = Level.getCurrentLevel();
-        if (moveTime < (60.0 / l.getMusicHandler().getBpm())){
-          moveTime += delta;
-        }else {
+
+        if (this.moveTime < (60.0 / l.getMusicHandler().getBpm())) this.moveTime += delta;
+        else {
             Tile newTile = nextTile();
             Tile current = currentTile();
             current.removeEntity(this);
             newTile.addEntity(this);
             this.position = newTile.getPosition();
-            moveTime = 0;
+            this.moveTime = 0;
         }
+
+        if(switch_check != this.tracing){
+            animeCounter = 0;
+            if(this.tracing){
+                this.setSprite(new Sprite(new Texture("textures/piratelegup2.png")));
+                this.left = true;
+            }
+            else this.setSprite(new Sprite(new Texture("textures/piratelegup1.png")));
+        }else{
+            if(animeCounter < 30) animeCounter++;
+            else{
+                if(this.tracing) {
+                    if (this.left){
+                        this.setSprite(new Sprite(new Texture("textures/piratelegup1.png")));
+                        this.left = false;
+                    }else{
+                        this.setSprite(new Sprite(new Texture("textures/piratelegup2.png")));
+                        this.left = true;
+                    }
+                }else{
+                    if (this.left){
+                        this.setSprite(new Sprite(new Texture("textures/piratelegup2.png")));
+                        this.left = false;
+                    }else{
+                        this.setSprite(new Sprite(new Texture("textures/piratelegup1.png")));
+                        this.left = true;
+                    }
+                }
+                this.animeCounter = 0;
+            }
+        }
+
     }
 
     /**
