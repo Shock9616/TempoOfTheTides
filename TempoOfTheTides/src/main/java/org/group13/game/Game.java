@@ -154,6 +154,19 @@ public class Game implements ApplicationListener {
      * they have won the game</p>
      * */
     private void logic(){
+        // Check if the player won the game on the last frame
+        if (currentLevel.isWon()) {
+            updateSave();
+            updateMusic();
+            currentLevel = Menu.getInstance();
+        }
+
+        // Check if the player has lost the game on the last frame
+        if (currentLevel.isLost()) {
+            updateMusic();
+            currentLevel = Menu.getInstance();
+        }
+
         float delta = Gdx.graphics.getDeltaTime();
         for(Entity e : enemies){
             e.process(delta);
@@ -167,13 +180,6 @@ public class Game implements ApplicationListener {
         }
         if(player.getState() instanceof TripState){
             renderer.setOffBeat(true);
-        }
-
-        // Check if the player has won the game
-        if (currentLevel.isWon()) {
-            updateSave();
-            updateMusic();
-            currentLevel = Menu.getInstance();
         }
     }
     /**
