@@ -1,14 +1,14 @@
 package org.group13.game.levels;
 
-import com.badlogic.gdx.graphics.g2d.Sprite;
 import org.group13.game.inputHandler.InputHandler;
-import org.group13.game.music.MusicHandler;
 import org.group13.game.logic.Position;
 import org.group13.game.logic.entities.Entity;
 import org.group13.game.logic.entities.player.Player;
+import org.group13.game.logic.entities.rewards.RegularReward;
 import org.group13.game.logic.tiles.EndTile;
 import org.group13.game.logic.tiles.StartTile;
 import org.group13.game.logic.tiles.Tile;
+import org.group13.game.music.MusicHandler;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -21,43 +21,61 @@ import java.util.List;
  */
 public abstract class Level {
 
-    /** The globally accessible current level instance. */
+    /**
+     * The globally accessible current level instance.
+     */
     protected static Level instance;
-
-    /** Current score for the level. */
-    protected int score;
-
-    /** Indicates whether the player has completed the level. */
-    protected boolean won = false;
-
-    /** Indicates whether the player has lost the level. */
-    protected boolean lost = false;
-
-    /** Width of the level in tiles. */
+    /**
+     * Width of the level in tiles.
+     */
     protected final int width;
-
-    /** Height of the level in tiles. */
+    /**
+     * Height of the level in tiles.
+     */
     protected final int height;
-
-    /** 2D grid representing the tiles in the level. */
-    protected Tile[][] grid;
-
-    /** List of all entities currently in the level. */
+    /**
+     * List of all entities currently in the level.
+     */
     protected final List<Entity> entities;
-
-    /** Music handler used by the level. */
+    /**
+     * Current score for the level.
+     */
+    protected int score;
+    /**
+     * Indicates whether the player has completed the level.
+     */
+    protected boolean won = false;
+    /**
+     * Indicates whether the player has lost the level.
+     */
+    protected boolean lost = false;
+    /**
+     * 2D grid representing the tiles in the level.
+     */
+    protected Tile[][] grid;
+    /**
+     * Music handler used by the level.
+     */
     protected MusicHandler musicHandler;
 
-    /** Tile where the player begins. */
+    /**
+     * Tile where the player begins.
+     */
     protected StartTile startTile;
 
-    /** Tile that represents the level exit. */
+    /**
+     * Tile that represents the level exit.
+     */
     protected EndTile endTile;
 
-    /** Top-left position of the playable area within the level grid. */
+    /**
+     * Top-left position of the playable area within the level grid.
+     */
     protected Position playableAreaStart;
 
-    /** Bottom-right position of the playable area within the level grid. */
+    /**
+     * Bottom-right position of the playable area within the level grid.
+     */
     protected Position playableAreaEnd;
 
     /**
@@ -101,7 +119,9 @@ public abstract class Level {
         instance = level;
     }
 
-    /** Initializes the tile grid with default tiles. */
+    /**
+     * Initializes the tile grid with default tiles.
+     */
     private void initGrid() {
         grid = new Tile[width][height];
 
@@ -162,7 +182,7 @@ public abstract class Level {
      * @return true if the player has won the level
      */
     public boolean isWon() {
-        return won;
+        return playerOnEndTile() && allKeysCollected();
     }
 
     /**
@@ -319,7 +339,7 @@ public abstract class Level {
      * Returns the top-left tile of the playable area.
      *
      * @return the starting playable tile, or {@code null} if the playable area
-     *         has not been set
+     * has not been set
      */
     public Tile getPlayableAreaStartTile() {
         if (playableAreaStart == null) return null;
@@ -330,7 +350,7 @@ public abstract class Level {
      * Returns the bottom-right tile of the playable area.
      *
      * @return the ending playable tile, or {@code null} if the playable area
-     *         has not been set
+     * has not been set
      */
     public Tile getPlayableAreaEndTile() {
         if (playableAreaEnd == null) return null;
@@ -365,17 +385,29 @@ public abstract class Level {
         entities.add(player);
     }
 
-    /** Spawns enemies for the level. Subclasses should override. */
-    protected void spawnEnemies() {}
+    /**
+     * Spawns enemies for the level. Subclasses should override.
+     */
+    protected void spawnEnemies() {
+    }
 
-    /** Spawns rewards for the level. Subclasses should override. */
-    protected void spawnRewards() {}
+    /**
+     * Spawns rewards for the level. Subclasses should override.
+     */
+    protected void spawnRewards() {
+    }
 
-    /** Spawns traps for the level. Subclasses should override. */
-    protected void spawnTraps() {}
+    /**
+     * Spawns traps for the level. Subclasses should override.
+     */
+    protected void spawnTraps() {
+    }
 
-    /** Spawns barriers for the level. Subclasses should override. */
-    protected void spawnBarriers() {}
+    /**
+     * Spawns barriers for the level. Subclasses should override.
+     */
+    protected void spawnBarriers() {
+    }
 
     /**
      * Called when the player completes the level.
@@ -443,5 +475,35 @@ public abstract class Level {
      */
     public MusicHandler getMusicHandler() {
         return this.musicHandler;
+    }
+
+    /**
+     * Check if the player is currently standing on the end tile
+     *
+     * @return true if the player is on the end tile, otherwise false
+     */
+    private boolean playerOnEndTile() {
+        for (Entity e : this.endTile.getEntities()) {
+            if (e instanceof Player) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Check if all keys (regular rewards) have been collected
+     *
+     * @return true if all keys are collected, otherwise false
+     */
+    private boolean allKeysCollected() {
+        for (Entity e : this.entities) {
+            if (e instanceof RegularReward) {
+                return false;
+            }
+        }
+
+        return true;
     }
 }

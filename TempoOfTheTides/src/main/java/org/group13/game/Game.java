@@ -150,9 +150,23 @@ public class Game implements ApplicationListener {
      * Calculates all logic
      *
      * <p>processes enemies movement logic, and updates lists of
-     * entities on map. Also checks if player has tripped</p>
+     * entities on map. Also checks if player has tripped and if
+     * they have won the game</p>
      * */
     private void logic(){
+        // Check if the player won the game on the last frame
+        if (currentLevel.isWon()) {
+            updateSave();
+            updateMusic();
+            currentLevel = Menu.getInstance();
+        }
+
+        // Check if the player has lost the game on the last frame
+        if (currentLevel.isLost()) {
+            updateMusic();
+            currentLevel = Menu.getInstance();
+        }
+
         float delta = Gdx.graphics.getDeltaTime();
         for(Entity e : enemies){
             e.process(delta);
@@ -259,22 +273,20 @@ public class Game implements ApplicationListener {
      * updates {@link this.save} by checking if levels were beat
      * or if new highscore obtained
      * */
-    //TODO: test actual implementation,
-    //TODO: revise algorithm to not call getInstance()
     private void updateSave(){
-        if (Level1.getInstance().isWon()){
+        if (currentLevel instanceof Level1 && currentLevel.isWon()){
             System.out.println("level 2 unlocked game.java");
             save.setLevel2Locked(false);
         }
-        /*
-        if (Level2.getInstance().isLost()){
+        if (currentLevel instanceof Level2 && currentLevel.isWon()){
             System.out.println("level 3 is unlocked game.java");
             save.setLevel3Locked(false);
-        } */
+        }
         if(highScore < currentLevel.getScore()){
             System.out.println("new high score game.java");
             save.setHighScore(currentLevel.getScore());
         }
+        saveManager.writeSave(save);
     }
 
     /**
