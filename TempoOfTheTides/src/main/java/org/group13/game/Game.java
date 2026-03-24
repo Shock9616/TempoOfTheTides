@@ -150,7 +150,8 @@ public class Game implements ApplicationListener {
      * Calculates all logic
      *
      * <p>processes enemies movement logic, and updates lists of
-     * entities on map. Also checks if player has tripped</p>
+     * entities on map. Also checks if player has tripped and if
+     * they have won the game</p>
      * */
     private void logic(){
         float delta = Gdx.graphics.getDeltaTime();
@@ -166,6 +167,13 @@ public class Game implements ApplicationListener {
         }
         if(player.getState() instanceof TripState){
             renderer.setOffBeat(true);
+        }
+
+        // Check if the player has won the game
+        if (currentLevel.isWon()) {
+            updateSave();
+            updateMusic();
+            currentLevel = Menu.getInstance();
         }
     }
     /**
