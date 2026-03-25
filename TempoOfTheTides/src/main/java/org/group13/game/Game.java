@@ -277,14 +277,17 @@ public class Game implements ApplicationListener {
         if (currentLevel instanceof Level1 && currentLevel.isWon()){
             System.out.println("level 2 unlocked game.java");
             save.setLevel2Locked(false);
+            renderer.setLevel2Lock(false);
         }
         if (currentLevel instanceof Level2 && currentLevel.isWon()){
             System.out.println("level 3 is unlocked game.java");
             save.setLevel3Locked(false);
+            renderer.setLevel3Lock(false);
         }
         if(highScore < currentLevel.getScore()){
             System.out.println("new high score game.java");
             save.setHighScore(currentLevel.getScore());
+            renderer.setHighScore(currentLevel.getScore());
         }
         saveManager.writeSave(save);
     }

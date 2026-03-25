@@ -17,7 +17,7 @@ public class SaveManager {
      * */
     public SaveManager(){
         save = new Save();
-        saveFile = new File("saves/save.csv");
+        saveFile = new File("TempoOfTheTides/saves/save.csv");
     }
 
     /**
