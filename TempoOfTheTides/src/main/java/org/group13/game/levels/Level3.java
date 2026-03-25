@@ -74,14 +74,14 @@ public class Level3 extends Level {
 
     @Override
     protected void spawnTraps() {
-        placeTrap(2, 5, 2);
+        placeTrap(2, 6, 2);
         placeTrap(4, 9, 2);
         placeTrap(5, 4, 2);
-        placeTrap(5, 12, 2);
-        placeTrap(9, 2, 2);
+        placeTrap(6, 12, 2);
+        placeTrap(8, 2, 2);
         placeTrap(9, 10, 2);
         placeTrap(10, 5, 2);
-        placeTrap(12, 9, 2);
+        placeTrap(12, 8, 2);
 
     }
 
@@ -98,7 +98,7 @@ public class Level3 extends Level {
         // Row 2
         placeBarrier(2, 2);
         placeBarrier(2, 4);
-        placeBarrier(2, 6);
+        placeBarrier(2, 5);
         placeBarrier(2, 7);
         placeBarrier(2, 9);
         placeBarrier(2, 11);
@@ -117,12 +117,12 @@ public class Level3 extends Level {
 
         // Row 5
         placeBarrier(5, 2);
+        placeBarrier(5, 12);
 
         // Row 6
         placeBarrier(6, 4);
         placeBarrier(6, 7);
         placeBarrier(6, 10);
-        placeBarrier(6, 12);
 
         // Row 7
         placeBarrier(7, 0);
@@ -134,12 +134,12 @@ public class Level3 extends Level {
         placeBarrier(7, 14);
 
         // Row 8
-        placeBarrier(8, 2);
         placeBarrier(8, 4);
         placeBarrier(8, 7);
         placeBarrier(8, 10);
 
         // Row 9
+        placeBarrier(9, 2);
         placeBarrier(9, 12);
 
         // Row 10
@@ -158,7 +158,7 @@ public class Level3 extends Level {
         placeBarrier(12, 3);
         placeBarrier(12, 5);
         placeBarrier(12, 7);
-        placeBarrier(12, 8);
+        placeBarrier(12, 9);
         placeBarrier(12, 10);
         placeBarrier(12, 12);
         placeBarrier(12, 13);
