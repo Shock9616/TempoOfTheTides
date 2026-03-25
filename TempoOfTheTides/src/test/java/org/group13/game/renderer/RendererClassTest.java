@@ -36,10 +36,7 @@ class RendererClassTest {
         // Start headless LibGDX application
         new HeadlessApplication(new ApplicationAdapter() {});
 
-        // File handling in headless mode
         Gdx.files = new HeadlessFiles();
-
-        // Create a GL20 proxy that safely returns defaults for all primitive methods
         Gdx.gl = (GL20) Proxy.newProxyInstance(
                 GL20.class.getClassLoader(),
                 new Class[]{ GL20.class },
@@ -56,12 +53,9 @@ class RendererClassTest {
                     if (returnType == double.class) return 0d;
                     if (returnType == long.class) return 0L;
 
-                    // For objects, null is safe
                     return null;
                 }
         );
-
-        // GL20 and GL30 references
         Gdx.gl20 = Gdx.gl;
     }
 
