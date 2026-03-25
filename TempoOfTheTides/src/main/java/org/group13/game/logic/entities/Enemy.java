@@ -489,11 +489,4 @@ public class Enemy extends Entity {
             return result.firstTile;
         }
     }
-
-    /**
-     * This function the state of enemy. Whether the enemy is randomly moving or tracing the player
-     *
-     * @return  the state of the variable tracing.
-     */
-    public boolean isTracing() { return tracing;}
 }
