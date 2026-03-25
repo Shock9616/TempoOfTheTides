@@ -50,7 +50,7 @@ class EnemyTest{
         if(test.getTileAt(e.getPosition().getX(),e.getPosition().getY()) == test.getTileAt(3,4) || test.getTileAt(e.getPosition().getX(),e.getPosition().getY()) == test.getTileAt(4,3)){
             System.out.println("Test 1 OK.");
         }else{
-            System.out.println("Test 1 FAILED.");
+            System.out.println("Test 1 FAILED.  Enemy at: (" + e.getPosition().getX() + ", " + e.getPosition().getY() + ")");
         }
     }
 
@@ -73,7 +73,7 @@ class EnemyTest{
         if(test.getTileAt(e.getPosition().getX(),e.getPosition().getY()) == test.getTileAt(4,4)){
             System.out.println("Test 2 OK.");
         }else{
-            System.out.println("Test 2 FAILED.");
+            System.out.println("Test 2 FAILED.  Enemy at: (" + e.getPosition().getX() + ", " + e.getPosition().getY() + ")");
         }
     }
 
@@ -119,7 +119,7 @@ class EnemyTest{
         if(test.getTileAt(e.getPosition().getX(),e.getPosition().getY()) == test.getTileAt(3,4)){
             System.out.println("Test 4 OK.");
         }else{
-            System.out.println("Test 4 FAILED.");
+            System.out.println("Test 4 FAILED. Enemy at: (" + e.getPosition().getX() + ", " + e.getPosition().getY() + ")");
         }
     }
 
