@@ -66,6 +66,7 @@ public class Enemy extends Entity {
         boolean switch_check = this.tracing;
         Level l = Level.getCurrentLevel();
 
+        if(l.isLost() || l.isWon()) return;
         if (this.moveTime < (60.0 / l.getMusicHandler().getBpm())) this.moveTime += delta;
         else {
             Tile newTile = nextTile();
