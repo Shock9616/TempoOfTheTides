@@ -158,12 +158,16 @@ public class Game implements ApplicationListener {
         if (currentLevel.isWon()) {
             updateSave();
             updateMusic();
+            isLevel2Lock = save.getLevel2();
+            isLevel3Lock = save.getLevel3();
             currentLevel = Menu.getInstance();
         }
 
         // Check if the player has lost the game on the last frame
         if (currentLevel.isLost()) {
             updateMusic();
+            isLevel2Lock = save.getLevel2();
+            isLevel3Lock = save.getLevel3();
             currentLevel = Menu.getInstance();
         }
 
