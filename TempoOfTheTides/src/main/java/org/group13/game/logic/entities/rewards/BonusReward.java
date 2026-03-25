@@ -74,5 +74,5 @@ public class BonusReward extends Reward {
     /**
      * This method is used for checking the bonus reward should be appeared or not
      */
-    public boolean appeared(){ return this.lifeTime <= 0;}
+    public boolean appeared(){ return this.startTime <= 0;}
 }
