@@ -22,7 +22,7 @@ public class Level3 extends Level {
      */
     private Level3() {
         super(15, 15);
-        Music music = Gdx.audio.newMusic(Gdx.files.internal("src/main/resources/music/TempoOfTheTides.wav"));
+        Music music = Gdx.audio.newMusic(Gdx.files.internal("music/TempoOfTheTides.wav"));
         this.musicHandler = new MusicHandler(music, 100);
         this.musicHandler.startLoop();
     }
