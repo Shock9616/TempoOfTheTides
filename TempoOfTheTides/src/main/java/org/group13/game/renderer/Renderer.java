@@ -15,6 +15,7 @@ import com.badlogic.gdx.utils.viewport.Viewport;
 import org.group13.game.levels.Level;
 import org.group13.game.logic.Position;
 import org.group13.game.logic.entities.Entity;
+import org.group13.game.logic.entities.rewards.BonusReward;
 import org.group13.game.logic.tiles.Tile;
 import org.group13.game.levels.Menu;
 
@@ -337,6 +338,9 @@ public class Renderer {
         Entity[] entities = level.getEntities();
 
         for (Entity entity : entities) {
+            if(entity instanceof BonusReward b)
+                if(!b.appeared())
+                    continue;
             pos = entity.getPosition();
             x = pos.getX();
             y = pos.getY();
