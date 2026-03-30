@@ -44,7 +44,7 @@ public class testLevel1 extends Level {
 
     @Override
     protected void spawnEnemies() {
-        placeEnemy(4, 4, 0, 0, 4, 4, 2, 2);
+        placeEnemy(4, 3, 0, 0, 4, 4, 2, 2);
     }
 
     @Override

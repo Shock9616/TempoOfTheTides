@@ -455,7 +455,7 @@ public class Enemy extends Entity {
         //get distance if the virtual distance is smaller or equal to the setting of trace distance
         Tile playerTile = p.currentTile();
         storeSearchResult result = null;
-        if(l.getDistance(this.position, p.getPosition()) < l.getTraceDistance()) result = getDistance(playerTile);
+        if(l.getDistance(this.position, p.getPosition()) <= l.getTraceDistance()) result = getDistance(playerTile);
 
         //check whether the distance reach the tracing point or not
         if(result == null || result.distance > l.getTraceDistance()) {
@@ -489,4 +489,18 @@ public class Enemy extends Entity {
             return result.firstTile;
         }
     }
+
+    /**
+     * Test used method.
+     *
+     * @return  left value
+     */
+    public Boolean isLeft(){ return this.left;}
+
+    /**
+     * Test used method.
+     *
+     * @return  tracing value
+     */
+    public Boolean isTracing(){ return this.tracing;}
 }

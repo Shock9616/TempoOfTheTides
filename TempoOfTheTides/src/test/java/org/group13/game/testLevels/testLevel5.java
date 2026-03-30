@@ -1,7 +1,5 @@
 package org.group13.game.testLevels;
 
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.audio.Music;
 import org.group13.game.levels.Level;
 import org.group13.game.logic.Position;
 import org.group13.game.logic.entities.Barrier;
@@ -9,8 +7,6 @@ import org.group13.game.logic.entities.Enemy;
 import org.group13.game.logic.entities.Trap;
 import org.group13.game.logic.entities.rewards.BonusReward;
 import org.group13.game.logic.entities.rewards.RegularReward;
-import org.group13.game.music.MusicHandler;
-import org.group13.game.testObjects.TestMusicHandler;
 
 /**
  * Test containsPlayer and containsUnmovableEntities method.
@@ -21,10 +17,6 @@ public class testLevel5 extends Level {
      */
     protected testLevel5() {
         super(10, 10);
-        // Adding a test music handler for some player tests
-        Music music = Gdx.audio.newMusic(Gdx.files.internal("music/TempoOfTheTides.wav"));
-        this.musicHandler = new TestMusicHandler(music, 100, 0.5);
-        this.musicHandler.startLoop();
     }
     /**
      * Returns the singleton instance as testLevel1.

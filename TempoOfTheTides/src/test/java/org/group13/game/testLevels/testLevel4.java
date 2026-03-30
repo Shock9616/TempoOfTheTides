@@ -22,9 +22,9 @@ public class testLevel4 extends Level {
         this.musicHandler.startLoop();
     }
     /**
-     * Returns the singleton instance as testLevel1.
+     * Returns the singleton instance as testLevel4.
      *
-     * @return the current testLevel1 instance
+     * @return the current testLevel4 instance
      */
     public static testLevel4 getInstance() {
         if (!(instance instanceof testLevel4)) {
@@ -34,18 +34,18 @@ public class testLevel4 extends Level {
     }
 
     /**
-     * Defines the playable area and start/end tiles for testLevel1.
+     * Defines the playable area and start/end tiles for testLevel4.
      */
     @Override
     protected void buildLayout() {
         setPlayableArea(0, 0, width - 1, height - 1);
-        setStartTile(4, 1);
+        setStartTile(4, 3);
         setEndTile(9, 9);
     }
 
     @Override
     protected void spawnEnemies() {
-        placeEnemy(4, 4, 0, 0, 4, 4, 2, 2);
+        placeEnemy(4, 1, 0, 0, 9, 9, 5, 5);
     }
 
     @Override
@@ -56,7 +56,7 @@ public class testLevel4 extends Level {
 
     @Override
     protected void spawnBarriers() {
-        placeBarrier(4, 3);
+        placeBarrier(4, 2);
     }
 
     private void placeEnemy(int x, int y,

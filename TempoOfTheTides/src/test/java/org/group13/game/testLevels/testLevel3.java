@@ -21,9 +21,9 @@ public class testLevel3 extends Level {
         this.musicHandler.startLoop();
     }
     /**
-     * Returns the singleton instance as testLevel1.
+     * Returns the singleton instance as testLevel3.
      *
-     * @return the current testLevel1 instance
+     * @return the current testLevel3 instance
      */
     public static testLevel3 getInstance() {
         if (!(instance instanceof testLevel3)) {
@@ -33,7 +33,7 @@ public class testLevel3 extends Level {
     }
 
     /**
-     * Defines the playable area and start/end tiles for testLevel1.
+     * Defines the playable area and start/end tiles for testLevel3.
      */
     @Override
     protected void buildLayout() {
