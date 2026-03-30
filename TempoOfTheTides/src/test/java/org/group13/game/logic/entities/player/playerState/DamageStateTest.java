@@ -10,7 +10,6 @@ import org.group13.game.inputHandler.InputHandler;
 import org.group13.game.logic.Position;
 import org.group13.game.logic.entities.player.Player;
 import org.group13.game.testLevels.testLevel0;
-import org.group13.game.testLevels.testLevel1;
 import org.group13.game.testLevels.testLevel5;
 import org.group13.game.testObjects.TestInputHandler;
 import org.junit.jupiter.api.BeforeAll;
