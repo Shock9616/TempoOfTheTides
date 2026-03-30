@@ -9,6 +9,7 @@ import org.group13.game.Direction;
 import org.group13.game.inputHandler.InputHandler;
 import org.group13.game.logic.Position;
 import org.group13.game.logic.entities.player.Player;
+import org.group13.game.testLevels.testLevel0;
 import org.group13.game.testLevels.testLevel2;
 import org.group13.game.testLevels.testLevel5;
 import org.group13.game.testObjects.TestInputHandler;
@@ -61,7 +62,7 @@ class IdleStateTest {
     @Test
     void processCaptureTest() {
         InputHandler inputHandler = new TestInputHandler(Direction.NONE);
-        Player player = new Player(new Position(4, 4), testLevel1.getInstance(), inputHandler);
+        Player player = new Player(new Position(4, 3), testLevel0.getInstance(), inputHandler);
 
         player.process(0);
 
