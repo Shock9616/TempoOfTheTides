@@ -20,15 +20,18 @@ mvn -f TempoOfTheTides clean package
 
 ## Running the Game
 
-If you are on Windows or Linux, you can run the game with the following:
+### Windows and Linux
+
+On Windows and Linux you can run the game with the following:
 
 ```sh
 cd CMPT276S26_Group13/
 java -jar TempoOfTheTides/target/TempoOfTheTides-1.0.jar
 ```
 
-If you are on macOS, you need to add an additional JVM flag so that the game
-starts properly:
+### macOS
+
+On macOS the game requires an additional JVM flag to start properly
 
 ```sh
 cd CMPT276S26_Group13/
