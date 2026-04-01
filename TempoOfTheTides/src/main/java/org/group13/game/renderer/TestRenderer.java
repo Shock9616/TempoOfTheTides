@@ -1,9 +1,13 @@
 package org.group13.game.renderer;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import org.group13.game.levels.Level;
+import org.group13.game.logic.Position;
+import org.group13.game.logic.entities.Entity;
+import org.group13.game.logic.tiles.Tile;
 
 import java.util.ArrayList;
 
@@ -13,19 +17,36 @@ public class TestRenderer{
     public float marginSide = 3f;
     public float marginTop = 4f;
 
+    public float heartX = 1f;
+    public float heartY = 1f;
+    public float spriteHeartWidth = 1f;
+
     public float playableWidth;
     public float playableHeight;
+
+    public float spriteScoreboardWidth;
+    public float spriteScoreboardHeight;
 
     public OrthographicCamera camera;
     public FitViewport viewport;
 
-    public int bpm;
+    public int bpm = 100;
+
+    public float delta;
+
+    public boolean offBeat;
+    public boolean drawBox;
+    public float drawTimer;
+    public float drawDuration = 0.1f;
 
 
     /**
      * Constructs a new TestRenderer with specified world dimensions.
+     * TestRenderer is used to simulate calculations of Renderer without
+     * calls to LibGDX's rendering, allowing for automatic testing. Note,
+     * wrapper methods calling libGDX's methods are not included to reduce
+     * redundancy
      *
-     * <p>Camera is initialized and positioned at center of world</p>
      *
      * @param worldWidth  The width of the game in world units.
      * @param worldHeight The height of the game in world units.
@@ -33,10 +54,17 @@ public class TestRenderer{
      */
     public TestRenderer(float worldWidth, float worldHeight) {
         worldWidth = 0;
+        spriteScoreboardWidth = 1;
+        spriteScoreboardHeight = 0.5f;
 
     }
 
-
+    /**
+     * calculates new {@link this.worldWidth} and {@link this.worldHeight} according to
+     * new level specifications
+     *
+     * @param level passes a reference to get new level parameters
+     * */
     public void setLevelParameters(Level level) {
         playableWidth = level.getWidth();
         playableHeight = level.getHeight();
@@ -45,7 +73,11 @@ public class TestRenderer{
         worldHeight = playableHeight + marginTop * 2f;
        }
 
-
+    /**
+     * Calculates new positions to place background tiles.
+     *
+     * @return an arrayList<float[]> for test verification
+     * */
     public ArrayList<float[]> drawBackground() {
         ArrayList<float[]> xy = new ArrayList<>();
 
@@ -88,5 +120,130 @@ public class TestRenderer{
         }
     return xy;
     }
+
+    /**
+     * Calculates all tiles x and y values
+     *
+     * @return an arrayList<float[]> for test verification
+     * */
+    public ArrayList<float[]> drawTiles(Level level) {
+        ArrayList<float[]> xy = new ArrayList<>();
+        Position pos;
+        float x;
+        float y;
+        Tile[] tiles = level.getTiles();
+
+        for (Tile tile : tiles) {
+            pos = tile.getPosition();
+            x = pos.getX();
+            y = pos.getY();
+
+            xy.add(new float[]{x + marginSide,y + marginTop});
+        }
+
+        return xy;
+    }
+
+    /**
+     * Calculates all entities x and y values
+     *
+     * @return an arrayList<float[]> for test verification
+     * */
+    public ArrayList<float[]> drawEntities(Level level) {
+        Position pos;
+        ArrayList<float[]> xy = new ArrayList<>();
+        float x;
+        float y;
+        Entity[] entities = level.getEntities();
+
+        for (Entity entity : entities) {
+            pos = entity.getPosition();
+            x = pos.getX();
+            y = pos.getY();
+
+            xy.add(new float[]{x + marginSide,y + marginTop});
+        }
+        return xy;
+    }
+
+/**
+ * calculates scoreboard x and y values
+ *
+ * @return an arrayList<float[]> for test verification
+ * */
+    public ArrayList<float[]> drawHUD(Level level) {
+        ArrayList<float[]> xy = new ArrayList<>();
+
+        float x = worldWidth/2f - spriteScoreboardWidth/2f;
+        float y = marginTop - 2.25f;
+
+        xy.add(new float[]{x + spriteScoreboardWidth/7f,
+                y + spriteScoreboardHeight/4f});
+
+        return xy;
+    }
+
+    /**
+     * calculates new position of bars after 1 frame
+     *
+     * @return an arrayList<float[]>[] for test verification
+     * */
+    public ArrayList<float[]>[] drawBar(){
+        float secondsPerBeat = 60f / bpm;
+        this.delta = Gdx.graphics.getDeltaTime();
+        float moveTime = 0;
+        ArrayList<float[]> leftBar = new ArrayList<>();
+        ArrayList<float[]> rightBar = new ArrayList<>();
+        ArrayList<float[]>[] arrayOfLists = new ArrayList[2];
+
+        arrayOfLists[0] = leftBar;
+        arrayOfLists[1] = rightBar;
+
+        moveTime += delta;
+        float progress = Math.min(moveTime / secondsPerBeat, 1f);
+        float offsetLeft = (heartX - 3.3f) + progress;
+        float offsetRight = (heartX + 3.3f) - progress;
+
+        //left
+        for(int x = 0; x < 4; x++){
+            leftBar.add(new float[]{offsetLeft + x, heartY + 0.25f});
+        }
+
+        //right
+        for(int x = 0; x < 4; x++){
+            rightBar.add(new float[]{offsetRight - x + spriteHeartWidth, heartY + 0.25f});
+        }
+
+        if(moveTime >= secondsPerBeat){
+            moveTime -= secondsPerBeat;
+        }
+
+        return arrayOfLists;
+    }
+
+    /**
+     * sets flags based on player state
+     * */
+    public void checkOffBeat(){
+        //get if player tripped
+        if(offBeat){
+            drawBox = true;
+            drawTimer = drawDuration;
+            offBeat = false;
+        }
+
+        if(drawBox){
+            drawTimer -= Gdx.graphics.getDeltaTime();
+            if(drawTimer <= 0){
+                drawBox = false;
+            } else {
+                System.out.println("call drawBox()");
+                //calls draw method
+            }
+        }
+    }
+
+
+
 
 }
