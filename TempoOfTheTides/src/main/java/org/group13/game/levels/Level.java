@@ -1,5 +1,7 @@
 package org.group13.game.levels;
 
+import java.util.ArrayList;
+import java.util.List;
 import org.group13.game.inputHandler.InputHandler;
 import org.group13.game.logic.Position;
 import org.group13.game.logic.entities.Entity;
@@ -10,9 +12,6 @@ import org.group13.game.logic.tiles.StartTile;
 import org.group13.game.logic.tiles.Tile;
 import org.group13.game.music.MusicHandler;
 
-import java.util.ArrayList;
-import java.util.List;
-
 /**
  * Base class for all levels in the game.
  *
@@ -20,7 +19,6 @@ import java.util.List;
  * and the start/end tiles for the player.</p>
  */
 public abstract class Level {
-
     /**
      * The globally accessible current level instance.
      */
@@ -166,7 +164,8 @@ public abstract class Level {
      */
     public void addScore(int amount) {
         score += amount;
-        if (score < 0) score = 0;
+        if (score < 0)
+            score = 0;
     }
 
     /**
@@ -342,7 +341,8 @@ public abstract class Level {
      * has not been set
      */
     public Tile getPlayableAreaStartTile() {
-        if (playableAreaStart == null) return null;
+        if (playableAreaStart == null)
+            return null;
         return getTileAt(playableAreaStart.getX(), playableAreaStart.getY());
     }
 
@@ -353,7 +353,8 @@ public abstract class Level {
      * has not been set
      */
     public Tile getPlayableAreaEndTile() {
-        if (playableAreaEnd == null) return null;
+        if (playableAreaEnd == null)
+            return null;
         return getTileAt(playableAreaEnd.getX(), playableAreaEnd.getY());
     }
 
@@ -366,7 +367,8 @@ public abstract class Level {
      */
     protected void placeEntity(Entity entity, int x, int y) {
         Tile tile = getTileAt(x, y);
-        if (tile == null) return;
+        if (tile == null)
+            return;
 
         tile.addEntity(entity);
         entities.add(entity);
@@ -380,7 +382,9 @@ public abstract class Level {
             throw new IllegalStateException("StartTile not set.");
         }
 
-        Player player = new Player(new Position(startTile.getPosition().getX(), startTile.getPosition().getY()), this, new InputHandler());
+        Player player =
+            new Player(new Position(startTile.getPosition().getX(), startTile.getPosition().getY()),
+                       this, new InputHandler());
         startTile.addEntity(player);
         entities.add(player);
     }
@@ -422,7 +426,6 @@ public abstract class Level {
      */
     public void lose() {
         lost = true;
-        System.out.println("Game Over!");
     }
 
     /**
@@ -436,10 +439,12 @@ public abstract class Level {
      */
     public int getTraceDistance() {
         int smallerSide = Math.min(width, height);
-        int d = (int) Math.ceil(smallerSide / 2.5);
+        int d = (int)Math.ceil(smallerSide / 2.5);
 
-        if (d < 3) d = 3;
-        if (d > 8) d = 8;
+        if (d < 3)
+            d = 3;
+        if (d > 8)
+            d = 8;
 
         return d;
     }
