@@ -39,7 +39,6 @@ public class TripState extends PlayerState {
     @Override
     public void process(Player player, float delta) {
         if (!this.alreadyTripped) {
-            System.out.println("Tripped");
             this.alreadyTripped = true;
         }
 

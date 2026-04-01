@@ -7,7 +7,9 @@ import org.group13.game.logic.Position;
 import org.group13.game.logic.entities.Barrier;
 import org.group13.game.logic.entities.Enemy;
 import org.group13.game.logic.entities.Trap;
-import org.group13.game.music.MusicHandler;
+import org.group13.game.logic.entities.rewards.BonusReward;
+import org.group13.game.logic.entities.rewards.RegularReward;
+import org.group13.game.testObjects.TestMusicHandler;
 
 /**
  * Test containsPlayer and containsUnmovableEntities method.
@@ -18,14 +20,15 @@ public class testLevel5 extends Level {
      */
     protected testLevel5() {
         super(10, 10);
+        // Adding a test music handler for some player tests
         Music music = Gdx.audio.newMusic(Gdx.files.internal("music/TempoOfTheTides.wav"));
-        this.musicHandler = new MusicHandler(music, 100);
+        this.musicHandler = new TestMusicHandler(music, 100, 0.5);
         this.musicHandler.startLoop();
     }
     /**
-     * Returns the singleton instance as testLevel5.
+     * Returns the singleton instance as testLevel1.
      *
-     * @return the current testLevel5 instance
+     * @return the current testLevel1 instance
      */
     public static testLevel5 getInstance() {
         if (!(instance instanceof testLevel5)) {
@@ -35,7 +38,7 @@ public class testLevel5 extends Level {
     }
 
     /**
-     * Defines the playable area and start/end tiles for testLevel5.
+     * Defines the playable area and start/end tiles for testLevel1.
      */
     @Override
     protected void buildLayout() {
@@ -46,7 +49,7 @@ public class testLevel5 extends Level {
 
     @Override
     protected void spawnEnemies() {
-        placeEnemy(4, 4, 0, 0, 9, 9, 5, 5);
+        placeEnemy(4, 4, 0, 0, 4, 4, 2, 2);
     }
 
     @Override
