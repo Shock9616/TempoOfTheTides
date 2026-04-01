@@ -6,11 +6,10 @@ import org.group13.game.levels.Level;
 import org.group13.game.logic.Position;
 import org.group13.game.logic.entities.Barrier;
 import org.group13.game.logic.entities.Enemy;
+import org.group13.game.logic.entities.rewards.BonusReward;
+import org.group13.game.logic.entities.rewards.RegularReward;
 import org.group13.game.music.MusicHandler;
 
-/**
- * Test normal state enemy limited moving.
- */
 public class testLevel2 extends Level {
     /**
      * Constructs a new test level with the specified dimensions.
@@ -49,7 +48,9 @@ public class testLevel2 extends Level {
     }
 
     @Override
-    protected void spawnRewards() {}
+    protected void spawnRewards() {
+        placeRegularReward(0, 0, 10);
+    }
 
     @Override
     protected void spawnTraps() { }
@@ -79,5 +80,9 @@ public class testLevel2 extends Level {
 
     private void placeBarrier(int x, int y) {
         placeEntity(new Barrier(new Position(x, y), this), x, y);
+    }
+
+    private void placeRegularReward(int x, int y, int amount) {
+        placeEntity(new RegularReward(new Position(x, y), this, amount), x, y);
     }
 }

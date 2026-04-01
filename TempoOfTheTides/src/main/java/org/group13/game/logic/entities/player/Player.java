@@ -36,10 +36,6 @@ public class Player extends Entity {
     }
 
     @Override
-    public void ready() {
-    }
-
-    @Override
     public void process(float delta) {
         this.state.process(this, delta);
     }

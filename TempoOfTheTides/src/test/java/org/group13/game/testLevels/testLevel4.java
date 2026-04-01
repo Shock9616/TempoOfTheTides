@@ -8,9 +8,6 @@ import org.group13.game.logic.entities.Barrier;
 import org.group13.game.logic.entities.Enemy;
 import org.group13.game.music.MusicHandler;
 
-/**
- * Test tracing state enemy limited moving.
- */
 public class testLevel4 extends Level {
     /**
      * Constructs a new test level with the specified dimensions.

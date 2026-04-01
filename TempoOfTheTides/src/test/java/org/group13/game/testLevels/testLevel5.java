@@ -11,9 +11,6 @@ import org.group13.game.logic.entities.rewards.BonusReward;
 import org.group13.game.logic.entities.rewards.RegularReward;
 import org.group13.game.testObjects.TestMusicHandler;
 
-/**
- * Test containsPlayer and containsUnmovableEntities method.
- */
 public class testLevel5 extends Level {
     /**
      * Constructs a new test level with the specified dimensions.

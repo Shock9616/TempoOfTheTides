@@ -5,11 +5,9 @@ import com.badlogic.gdx.audio.Music;
 import org.group13.game.levels.Level;
 import org.group13.game.logic.Position;
 import org.group13.game.logic.entities.Enemy;
+import org.group13.game.logic.entities.rewards.BonusReward;
 import org.group13.game.music.MusicHandler;
 
-/**
- * Test tracing state enemy moving.
- */
 public class testLevel3 extends Level {
     /**
      * Constructs a new test level with the specified dimensions.
@@ -48,7 +46,9 @@ public class testLevel3 extends Level {
     }
 
     @Override
-    protected void spawnRewards() {}
+    protected void spawnRewards() {
+        placeBonusReward(4, 1, 25, 10);
+    }
 
     @Override
     protected void spawnTraps() { }
@@ -71,5 +71,9 @@ public class testLevel3 extends Level {
                 x,
                 y
         );
+    }
+
+    private void placeBonusReward(int x, int y, int amount, int lifeTime) {
+        placeEntity(new BonusReward(new Position(x, y), this, amount, lifeTime), x, y);
     }
 }

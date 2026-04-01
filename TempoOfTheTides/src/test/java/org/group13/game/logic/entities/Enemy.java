@@ -48,7 +48,6 @@ class EnemyTest{
             }
         assert(e != null);
         e.process(1);
-        e.process(1);
         return e;
     }
 
@@ -116,9 +115,6 @@ class EnemyTest{
     @Test
     void test5(){
         testLevel5 test = testLevel5.getInstance();
-
-        if(Enemy.containsPlayer(test.getTileAt(4,5))) System.out.println("Test 5 Player OK.");
-        else System.out.println("Test 5 Player FAILED.");
 
         if(Enemy.containsUnmovableEntities(test.getTileAt(2,7), false)) System.out.println("Test 5 Trap OK.");
         else System.out.println("Test 5 Trap FAILED.");

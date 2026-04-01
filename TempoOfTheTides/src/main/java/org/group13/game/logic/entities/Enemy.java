@@ -16,6 +16,7 @@ import java.util.Random;
 public class Enemy extends Entity {
     //this variable store the time start from last movement
     private float moveTime;
+    private int steps;
     //this variable store the state of enemy (random move or tracing the player
     private boolean tracing;
     //this variable store the range of randomly moving
@@ -42,6 +43,7 @@ public class Enemy extends Entity {
         Sprite enemy_sprite = new Sprite(new Texture("textures/piratelegup1.png"));
         super(enemy_sprite, position, level);
         moveTime = 0;
+        steps = 1;
         tracing = false;
         this.rangeStartPos = rangeStartPos;
         this.rangeEndPos = rangeEndPos;
@@ -49,12 +51,6 @@ public class Enemy extends Entity {
         this.animeCounter = 0;
         this.left = true;
     }
-
-    /**
-     * Called when an entity is done being loaded into the game.
-     */
-    @Override
-    public void ready() {}
 
     /**
      * Called before every frame of the game. Contains all logic related to the entity such as movement, collision, etc.
@@ -67,14 +63,15 @@ public class Enemy extends Entity {
         Level l = Level.getCurrentLevel();
 
         if(l.isLost() || l.isWon()) return;
-        if (this.moveTime < (60.0 / l.getMusicHandler().getBpm())) this.moveTime += delta;
-        else {
+
+        this.moveTime += delta;
+        if (this.moveTime > (60.0 / l.getMusicHandler().getBpm()) * steps) {
             Tile newTile = nextTile();
             Tile current = currentTile();
             current.removeEntity(this);
             newTile.addEntity(this);
             this.position = newTile.getPosition();
-            this.moveTime = 0;
+            steps++;
         }
 
         if(switch_check != this.tracing){
@@ -136,20 +133,6 @@ public class Enemy extends Entity {
                     return true;
             return false;
         }
-    }
-
-    /**
-     * This is a global accessible helper function to find whether the player is on the tile or not.
-     *
-     * @param t The searched tile
-     * @return  If the player exists, return true. If not, return false.
-     */
-    public static boolean containsPlayer(Tile t){
-        ArrayList<Entity> entities = t.getEntities();
-        for (Entity entity : entities)
-            if (entity instanceof Player)
-                return true;
-        return false;
     }
 
     /**

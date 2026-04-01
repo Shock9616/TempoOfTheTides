@@ -6,11 +6,9 @@ import org.group13.game.levels.Level;
 import org.group13.game.logic.Position;
 import org.group13.game.logic.entities.Barrier;
 import org.group13.game.logic.entities.Enemy;
+import org.group13.game.logic.entities.Trap;
 import org.group13.game.music.MusicHandler;
 
-/**
- * Test enemy trapped by another enemy
- */
 public class testLevel6 extends Level {
     /**
      * Constructs a new test level with the specified dimensions.
@@ -53,7 +51,9 @@ public class testLevel6 extends Level {
     protected void spawnRewards() {}
 
     @Override
-    protected void spawnTraps() {}
+    protected void spawnTraps() {
+        placeTrap(0, 0, 1);
+    }
 
     @Override
     protected void spawnBarriers() {
@@ -77,6 +77,10 @@ public class testLevel6 extends Level {
                 x,
                 y
         );
+    }
+
+    private void placeTrap(int x, int y, int damage) {
+        placeEntity(new Trap(new Position(x, y), this, damage), x, y);
     }
 
     private void placeBarrier(int x, int y) {
