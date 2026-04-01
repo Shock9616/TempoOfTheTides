@@ -17,7 +17,7 @@ class SaveTest {
     }
 
     /**
-     * Verifies that the default constructor initializes fields to expected values.
+     * Verifies setters/getters change fields accordingly.
      */
     @Test
     void testSetAndGetHighScore() {
