@@ -44,6 +44,7 @@ class TrapTest {
                 break;
             }
         assert(e != null);
+        e.process(1);
         assertEquals(e.dealDamage(), 1);
         System.out.println("Trap test passed");
     }
