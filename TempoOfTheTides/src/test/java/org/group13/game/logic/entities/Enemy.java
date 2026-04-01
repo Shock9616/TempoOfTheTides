@@ -63,7 +63,6 @@ class EnemyTest{
         assertTrue(test.getTileAt(e.getPosition().getX(),e.getPosition().getY()) == test.getTileAt(4,4)
                 || test.getTileAt(e.getPosition().getX(),e.getPosition().getY()) == test.getTileAt(3,3)
                 || test.getTileAt(e.getPosition().getX(),e.getPosition().getY()) == test.getTileAt(4,2));
-        System.out.println("Test 1 OK.");
     }
 
     /**
@@ -74,7 +73,6 @@ class EnemyTest{
         testLevel2 test = testLevel2.getInstance();
         Enemy e = enemyProcessing(test);
         assertTrue(test.getTileAt(e.getPosition().getX(),e.getPosition().getY()) == test.getTileAt(4,4));
-        System.out.println("Test 2 OK.");
     }
 
     /**
@@ -85,7 +83,6 @@ class EnemyTest{
         testLevel3 test = testLevel3.getInstance();
         Enemy e = enemyProcessing(test);
         assertTrue(test.getTileAt(e.getPosition().getX(),e.getPosition().getY()) == test.getTileAt(4,3));
-        System.out.println("Test 3 OK.");
     }
 
     /**
@@ -96,7 +93,6 @@ class EnemyTest{
         testLevel4 test = testLevel4.getInstance();
         Enemy e = enemyProcessing(test);
         assertTrue(test.getTileAt(e.getPosition().getX(),e.getPosition().getY()) == test.getTileAt(3,1) || test.getTileAt(e.getPosition().getX(),e.getPosition().getY()) == test.getTileAt(5,1));
-        System.out.println("Test 4 OK.");
     }
 
     /**
@@ -109,7 +105,6 @@ class EnemyTest{
         assertTrue(Enemy.containsUnmovableEntities(test.getTileAt(2,7), false));
         assertTrue(Enemy.containsUnmovableEntities(test.getTileAt(4,3), false));
         assertTrue(Enemy.containsUnmovableEntities(test.getTileAt(4,4), true));
-        System.out.println("Test 5 OK.");
     }
 
     /**
@@ -120,7 +115,6 @@ class EnemyTest{
         testLevel6 test = testLevel6.getInstance();
         Enemy e = enemyProcessing(test);
         assertTrue(test.getTileAt(e.getPosition().getX(),e.getPosition().getY()) == test.getTileAt(4,4));
-        System.out.println("Test 6 OK.");
     }
 
     /**
@@ -131,7 +125,6 @@ class EnemyTest{
         testLevel7 test = testLevel7.getInstance();
         Enemy e = enemyProcessing(test);
         assertTrue(test.getTileAt(e.getPosition().getX(),e.getPosition().getY()) == test.getTileAt(6,5));
-        System.out.println("Test 7 OK.");
     }
 
     /**
@@ -145,7 +138,6 @@ class EnemyTest{
         assertFalse(e.isLeft());
         for (int i = 0; i < 31; i++) e.process(0.005F);
         assertTrue(e.isLeft());
-        System.out.println("Test 8 OK.");
     }
 
     /**
@@ -159,7 +151,6 @@ class EnemyTest{
         assertFalse(e.isLeft());
         for (int i = 0; i < 31; i++) e.process(0.05F);
         assertTrue(e.isLeft());
-        System.out.println("Test 9 OK.");
     }
 
     /**
@@ -180,7 +171,6 @@ class EnemyTest{
         e.process(1);
         e.process(1);
         assertFalse(e.isTracing() == previous);
-        System.out.println("Test 10 OK.");
     }
 
     /**
@@ -191,7 +181,6 @@ class EnemyTest{
         testLevel11 test = testLevel11.getInstance();
         Enemy e = enemyProcessing(test);
         assertTrue(test.getTileAt(e.getPosition().getX(),e.getPosition().getY()) == test.getTileAt(7,5));
-        System.out.println("Test 11 OK.");
     }
 
     /**
@@ -204,6 +193,5 @@ class EnemyTest{
         test.lose();
         e.process(1);
         assertTrue(test.getTileAt(e.getPosition().getX(),e.getPosition().getY()) == test.getTileAt(5,5));
-        System.out.println("Test 12 OK.");
     }
 }
