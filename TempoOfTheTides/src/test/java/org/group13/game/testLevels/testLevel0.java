@@ -8,9 +8,6 @@ import org.group13.game.logic.entities.Enemy;
 import org.group13.game.logic.entities.Trap;
 import org.group13.game.music.MusicHandler;
 
-/**
- * Test normal state enemy moving.
- */
 public class testLevel0 extends Level {
     /**
      * Constructs a new test level with the specified dimensions.

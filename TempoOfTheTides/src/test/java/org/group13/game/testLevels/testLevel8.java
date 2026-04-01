@@ -7,9 +7,6 @@ import org.group13.game.logic.Position;
 import org.group13.game.logic.entities.Enemy;
 import org.group13.game.music.MusicHandler;
 
-/**
- * Test normal state enemy anime logic
- */
 public class testLevel8 extends Level {
     /**
      * Constructs a new test level with the specified dimensions.

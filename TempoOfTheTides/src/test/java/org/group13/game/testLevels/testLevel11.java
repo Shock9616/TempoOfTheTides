@@ -7,9 +7,6 @@ import org.group13.game.logic.Position;
 import org.group13.game.logic.entities.Enemy;
 import org.group13.game.music.MusicHandler;
 
-/**
- * Test enemy back to range logic
- */
 public class testLevel11 extends Level {
     /**
      * Constructs a new test level with the specified dimensions.

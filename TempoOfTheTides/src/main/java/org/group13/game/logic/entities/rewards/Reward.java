@@ -4,7 +4,10 @@ import com.badlogic.gdx.graphics.g2d.Sprite;
 import org.group13.game.levels.Level;
 import org.group13.game.logic.Position;
 import org.group13.game.logic.entities.Entity;
+import org.group13.game.logic.entities.player.Player;
 import org.group13.game.logic.tiles.Tile;
+
+import java.util.ArrayList;
 
 public abstract class Reward extends Entity {
     protected int rewardAmount;
@@ -22,12 +25,6 @@ public abstract class Reward extends Entity {
     }
 
     /**
-     * Called when an entity is done being loaded into the game.
-     */
-    @Override
-    public abstract void ready();
-
-    /**
      * Called before every frame of the game. Contains all logic related to the entity such as movement, collision, etc.
      *
      * @param delta the amount of time that has passed since the last frame
@@ -39,4 +36,18 @@ public abstract class Reward extends Entity {
      * Called when the reward is a key.
      */
     public abstract int collect();
+
+    /**
+     * This is a global accessible helper function to find whether the player is on the tile or not.
+     *
+     * @param t The searched tile
+     * @return  If the player exists, return true. If not, return false.
+     */
+    public boolean containsPlayer(Tile t){
+        ArrayList<Entity> entities = t.getEntities();
+        for (Entity entity : entities)
+            if (entity instanceof Player)
+                return true;
+        return false;
+    }
 }

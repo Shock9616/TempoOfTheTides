@@ -7,9 +7,6 @@ import org.group13.game.logic.Position;
 import org.group13.game.logic.entities.Enemy;
 import org.group13.game.music.MusicHandler;
 
-/**
- * Test tracing state enemy limited by other enemies
- */
 public class testLevel7 extends Level {
     /**
      * Constructs a new test level with the specified dimensions.

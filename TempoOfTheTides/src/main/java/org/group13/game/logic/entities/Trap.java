@@ -23,12 +23,6 @@ public class Trap extends Entity {
     }
 
     /**
-     * Called when an entity is done being loaded into the game.
-     */
-    @Override
-    public void ready() {}
-
-    /**
      * Called before every frame of the game. Contains all logic related to the entity such as movement, collision, etc.
      *
      * @param delta the amount of time that has passed since the last frame

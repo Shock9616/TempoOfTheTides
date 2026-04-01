@@ -31,11 +31,6 @@ public abstract class Entity implements Drawable {
     }
 
     /**
-     * Called when an entity is done being loaded into the game.
-     */
-    public abstract void ready();
-
-    /**
      * Called before every frame of the game. Contains all logic related to the entity such as movement, collision, etc.
      *
      * @param delta the amount of time that has passed since the last frame
