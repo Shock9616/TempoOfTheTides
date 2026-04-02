@@ -300,8 +300,6 @@ public class Enemy extends Entity {
             if(found) break;
         }
 
-        if(!found) throw new RuntimeException("Wrong map design. Enemy is blocked.");
-
         //If the nextTile on the path contains enemy
         if(firstTile == null){
             Tile tNext;
