@@ -44,7 +44,6 @@ public class SaveManager {
             return this.save;
 
         } catch (IOException e) {
-            e.printStackTrace();
             return save;
         }
     }
@@ -61,7 +60,6 @@ public class SaveManager {
 
             return save;
         } catch (IOException e) {
-            e.printStackTrace();
             return null;
         }
     }
