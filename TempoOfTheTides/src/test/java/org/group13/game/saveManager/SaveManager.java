@@ -17,8 +17,9 @@ class SaveManagerTest {
      */
     @BeforeEach
     void setUp() {
-        manager = new SaveManager();
-        testFile = new File("TempoOfTheTides/saves/save.csv");
+        manager = new TestSaveManager();
+        testFile = new File("src/test/saves/save.csv");
+        testFile.getParentFile().mkdirs();
         testFile.delete(); // ensure clean state
     }
 
