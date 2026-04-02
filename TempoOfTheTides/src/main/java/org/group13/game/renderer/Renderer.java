@@ -33,11 +33,18 @@ import java.util.ArrayList;
 public class Renderer {
     private final float marginSide = 3f;
     private final float marginTop = 4f;
+
+    private final float scoreboardOffsetY = 2.25f;
+    private final float scoreboardScaleFactorX = 7f;
+    private final float ScoreboardScaleFactorY = 4f;
+
+    private final float heartOffsetX = 3.3f;
+
+
     private final OrthographicCamera camera;
     private final FitViewport viewport;
     private final SpriteBatch batch;
     private Level currentLevel;
-    private int currentLevelNum;
     private float worldWidth;
     private float worldHeight;
 
@@ -361,14 +368,14 @@ public class Renderer {
         String scoreText = "Score: " + score;
 
         float x = worldWidth/2f - spriteScoreboard.getWidth()/2f;
-        float y = marginTop - 2.25f;
+        float y = marginTop - scoreboardOffsetY;
 
         spriteScoreboard.setPosition(x,y);
         spriteScoreboard.draw(batch);
 
         font.draw(batch, scoreText,
-                x + spriteScoreboard.getWidth()/7f,
-                y + spriteScoreboard.getHeight()/4f);
+                x + spriteScoreboard.getWidth()/scoreboardScaleFactorX,
+                y + spriteScoreboard.getHeight()/ScoreboardScaleFactorY);
 
         drawBar();
         drawHeart();
@@ -383,18 +390,18 @@ public class Renderer {
 
         moveTime += delta;
         float progress = Math.min(moveTime / secondsPerBeat, 1f);
-        float offsetLeft = (heartX - 3.3f) + progress;
-        float offsetRight = (heartX + 3.3f) - progress;
+        float offsetLeft = (heartX - heartOffsetX) + progress;
+        float offsetRight = (heartX + heartOffsetX) - progress;
 
         //left
         for(int x = 0; x < 4; x++){
-            spriteBar.setPosition(offsetLeft + x, heartY + 0.25f);
+            spriteBar.setPosition(offsetLeft + x, heartY + 1/4f);
             spriteBar.draw(batch);
         }
 
         //right
         for(int x = 0; x < 4; x++){
-            spriteBar.setPosition(offsetRight - x + spriteHeart.getWidth(), heartY + 0.25f);
+            spriteBar.setPosition(offsetRight - x + spriteHeart.getWidth(), heartY + 1/4f);
             spriteBar.draw(batch);
         }
 
@@ -486,8 +493,21 @@ public class Renderer {
         BitmapFont highScoreFont = menu.getHighScoreFont();
         int highScore = this.highScore;
         String scoreText = "High Score: " + highScore;
+        setLevelButtonOpacity(sprites);
 
-        //turns level button sprite opaque or not depending on lock status
+        for(Sprite s : sprites){
+            s.draw(batch);
+        }
+        highScoreFont.draw(batch, scoreText, 0, 0);
+    }
+
+    /**
+     * Helper method that switches opacity of level buttons in menu
+     * depending on unlock status of level.
+     *
+     * @param sprites reference to button sprites stored as array
+     * */
+    private void setLevelButtonOpacity(ArrayList<Sprite> sprites){
         Color c = sprites.get(2).getColor();
         float opacity;
         opacity = isLevel2Lock ? 0.3f : 1f;
@@ -495,12 +515,6 @@ public class Renderer {
 
         opacity = isLevel3Lock ? 0.3f : 1f;
         sprites.get(3).setColor(c.r, c.g, c.b, opacity);
-
-        //draw all sprites assuming size/pos have been set
-        for(Sprite s : sprites){
-            s.draw(batch);
-        }
-        highScoreFont.draw(batch, scoreText, 0, 0);
     }
 
     /**
