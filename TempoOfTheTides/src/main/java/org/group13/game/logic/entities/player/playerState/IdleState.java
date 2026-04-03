@@ -55,12 +55,8 @@ public class IdleState extends PlayerState {
         //if user haven't pressed any button
         if (target == player.currentTile()) validMove = false;
 
-        // Check if the target tile has a barrier on it
-        for (Entity e : target.getEntities()) {
-            if (e instanceof Barrier) {
-                validMove = false;
-                break;
-            }
+        if (target.containsBarrier()) {
+            validMove = false;
         }
 
         // Check if the player tried to move off the beat of the music

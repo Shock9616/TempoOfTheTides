@@ -64,6 +64,7 @@ public class Tile implements Drawable {
     public void removeEntity(Entity entity) {
         this.entities.remove(entity);
     }
+
     /**
      * Check the requested {@link Entity} exist or not from the tile's {@code entities} list.
      *
@@ -71,6 +72,16 @@ public class Tile implements Drawable {
      */
     public boolean containEntity(Entity entity) {
         return this.entities.contains(entity);
+    }
+
+    public boolean containsBarrier() {
+        for (Entity e : this.entities) {
+            if (e instanceof Barrier) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     @Override
