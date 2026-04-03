@@ -10,6 +10,9 @@ import org.group13.game.logic.entities.Entity;
 import org.group13.game.logic.entities.player.playerState.IdleState;
 import org.group13.game.logic.entities.player.playerState.PlayerState;
 import org.group13.game.logic.tiles.Tile;
+import org.group13.game.music.NotPlayingException;
+
+import java.time.Instant;
 
 /**
  * Represents the player entity, and through {@link PlayerState}s, encapsulates all logic related to movement,
@@ -108,5 +111,15 @@ public class Player extends Entity {
      */
     public PlayerState getState() {
         return this.state;
+    }
+
+    public boolean didTrip() {
+        try {
+            double offBeatBy = this.level.getMusicHandler().offBeatBy(Instant.now());
+            return offBeatBy > 0.4;
+        } catch (NotPlayingException e) {
+            System.out.println(e.getMessage());
+            return false;
+        }
     }
 }

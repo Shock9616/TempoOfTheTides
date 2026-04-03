@@ -4,16 +4,12 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import org.group13.game.Direction;
 import org.group13.game.levels.Level;
-import org.group13.game.logic.entities.Barrier;
 import org.group13.game.logic.entities.Enemy;
 import org.group13.game.logic.entities.Entity;
 import org.group13.game.logic.entities.Trap;
 import org.group13.game.logic.entities.player.Player;
 import org.group13.game.logic.entities.rewards.Reward;
 import org.group13.game.logic.tiles.Tile;
-import org.group13.game.music.NotPlayingException;
-
-import java.time.Instant;
 
 /**
  * Encapsulates logic that has to do with the {@link Player} standing still.
@@ -50,31 +46,20 @@ public class IdleState extends PlayerState {
         Tile target = player.tileInDirection(d);
 
         boolean validMove = true;
-        boolean tripped = false;
+        boolean tripped = player.didTrip();
 
         //if user haven't pressed any button
-        if (target == player.currentTile()) validMove = false;
+        if (target == player.currentTile()) {
+            validMove = false;
+        }
 
         if (target.containsBarrier()) {
             validMove = false;
         }
 
-        // Check if the player tried to move off the beat of the music
-        try {
-            double offBeatBy = player.getLevel().getMusicHandler().offBeatBy(Instant.now());
-            if (d != Direction.NONE && offBeatBy > 0.4) {
-                tripped = true;
-            }
-        } catch (NotPlayingException e) {
-            System.out.println(e.getMessage());
-            return;
-        }
-
         if (validMove && tripped) {
-            // Player tripped while moving onto a tile with no barrier
             player.changeState(new TripState());
         } else if (validMove) {
-            // Player successfully moved onto a tile with no barrier
             player.changeState(new MoveState(target, player.currentTile()));
         }
 
