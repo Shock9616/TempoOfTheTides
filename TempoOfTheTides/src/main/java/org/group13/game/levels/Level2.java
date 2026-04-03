@@ -39,16 +39,6 @@ public class Level2 extends Level {
         return (Level2) instance;
     }
 
-    /**
-     * Defines the playable area and start/end tiles for Level 2.
-     */
-    @Override
-    protected void buildLayout() {
-        setPlayableArea(0, 0, width - 1, height - 1);
-        setStartTile(0, 0);
-        setEndTile(width - 1, height - 1);
-    }
-
     @Override
     protected void spawnEnemies() {
         placeEnemy(10,4, 7,2,11,6, 10, 4);

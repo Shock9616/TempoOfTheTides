@@ -32,13 +32,6 @@ public class Level1 extends Level {
     }
 
     @Override
-    protected void buildLayout() {
-        setPlayableArea(0, 0, width - 1, height - 1);
-        setStartTile(0, 0);
-        setEndTile(width - 1, height - 1);
-    }
-
-    @Override
     protected void spawnEnemies() {
         // spawn enemy at (2,3)
         // moves inside (1,2) to (4,5)

@@ -140,7 +140,11 @@ public abstract class Level {
      *
      * <p>Implementations should set start/end tiles and place entities.</p>
      */
-    protected abstract void buildLayout();
+    protected void buildLayout() {
+        setPlayableArea(0, 0, width - 1, height - 1);
+        setStartTile(0, 0);
+        setEndTile(width - 1, height - 1);
+    }
 
     /**
      * Returns the current score.
