@@ -27,6 +27,7 @@ public abstract class Level {
     private static final double TRACE_DISTANCE_DIVISOR = 2.5;
     private static final int MIN_TRACE_DISTANCE = 3;
     private static final int MAX_TRACE_DISTANCE = 8;
+    private static final int INITIAL_SCORE = 5;
 
     /**
      * Width of the level in tiles.
@@ -93,7 +94,7 @@ public abstract class Level {
         this.entities = new ArrayList<>();
 
         // Initialize score for the level
-        this.score = 5;
+        this.score = INITIAL_SCORE;
 
         initGrid();
         buildLayout();
