@@ -70,35 +70,26 @@ public class Player extends Entity {
             case UP -> {
                 if (y > 0) {
                     return level.getTileAt(x, y - 1);
-                } else {
-                    return this.currentTile();
                 }
             }
             case DOWN -> {
                 if (y < boardHeight) {
                     return level.getTileAt(x, y + 1);
-                } else {
-                    return this.currentTile();
                 }
             }
             case LEFT -> {
                 if (x > 0) {
                     return level.getTileAt(x - 1, y);
-                } else {
-                    return this.currentTile();
                 }
             }
             case RIGHT -> {
                 if (x < boardWidth) {
                     return level.getTileAt(x + 1, y);
-                } else {
-                    return this.currentTile();
                 }
             }
-            default -> {
-                return this.currentTile();
-            }
         }
+
+        return this.currentTile();
     }
 
     /**
