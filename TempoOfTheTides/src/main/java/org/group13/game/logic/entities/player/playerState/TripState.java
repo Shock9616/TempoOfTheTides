@@ -43,10 +43,8 @@ public class TripState extends PlayerState {
         }
 
         // If the player tripped while attempting to move off of a trap, they take damage again
-        for (Entity e : player.currentTile().getEntities()) {
-            if (e instanceof Trap) {
-                player.changeState(new DamageState());
-            }
+        if (player.currentTile().containsInstanceOf(Trap.class)) {
+            player.changeState(new DamageState());
         }
 
         this.tripTimer -= delta;
