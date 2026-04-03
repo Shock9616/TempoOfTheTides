@@ -166,26 +166,6 @@ public abstract class Level {
     }
 
     /**
-     * Adds the specified amount to the score.
-     *
-     * <p>Ensures score does not go below zero.</p>
-     *
-     * @param amount value to add (can be negative)
-     */
-    public void addScore(int amount) {
-        score += amount;
-        if (score < 0)
-            score = 0;
-    }
-
-    /**
-     * Resets the score to zero.
-     */
-    public void resetScore() {
-        score = 0;
-    }
-
-    /**
      * Returns whether the player has completed the level.
      *
      * @return true if the player has won the level
@@ -421,14 +401,6 @@ public abstract class Level {
      * Spawns barriers for the level. Subclasses should override.
      */
     protected void spawnBarriers() {
-    }
-
-    /**
-     * Called when the player completes the level.
-     */
-    public void win() {
-        won = true;
-        System.out.println("Level complete!");
     }
 
     /**
