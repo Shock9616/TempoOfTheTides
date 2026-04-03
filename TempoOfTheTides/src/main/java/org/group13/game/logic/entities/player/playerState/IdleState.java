@@ -6,7 +6,6 @@ import org.group13.game.Direction;
 import org.group13.game.levels.Level;
 import org.group13.game.logic.entities.Barrier;
 import org.group13.game.logic.entities.Enemy;
-import org.group13.game.logic.entities.Entity;
 import org.group13.game.logic.entities.Trap;
 import org.group13.game.logic.entities.player.Player;
 import org.group13.game.logic.entities.rewards.Reward;
@@ -77,7 +76,6 @@ public class IdleState extends PlayerState {
                     waitBeatTime = 0;
                     player.changeState(new DamageState());
                 }
-                return;
             } else {
                 waitBeatTime += delta;
             }
