@@ -113,6 +113,11 @@ public class Player extends Entity {
         return this.state;
     }
 
+    /**
+     * Check if the player would trip if they moved at this instant
+     *
+     * @return true if the player would trip, otherwise false
+     */
     public boolean didTrip() {
         try {
             double offBeatBy = this.level.getMusicHandler().offBeatBy(Instant.now());

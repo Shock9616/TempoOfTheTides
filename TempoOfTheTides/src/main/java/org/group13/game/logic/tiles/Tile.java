@@ -74,13 +74,18 @@ public class Tile implements Drawable {
         return this.entities.contains(entity);
     }
 
-    public boolean containsBarrier() {
+    /**
+     * Check if the tile contains any instances of the given class.
+     *
+     * @param clazz the class to check for instances of
+     * @return true if the tile contains an instance of the class, otherwise false
+     */
+    public boolean containsInstanceOf(Class<?> clazz) {
         for (Entity e : this.entities) {
-            if (e instanceof Barrier) {
+            if (clazz.isInstance(e)) {
                 return true;
             }
         }
-
         return false;
     }
 

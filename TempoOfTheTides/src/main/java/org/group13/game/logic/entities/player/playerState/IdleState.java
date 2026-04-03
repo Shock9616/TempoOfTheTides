@@ -4,6 +4,7 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import org.group13.game.Direction;
 import org.group13.game.levels.Level;
+import org.group13.game.logic.entities.Barrier;
 import org.group13.game.logic.entities.Enemy;
 import org.group13.game.logic.entities.Entity;
 import org.group13.game.logic.entities.Trap;
@@ -53,7 +54,7 @@ public class IdleState extends PlayerState {
             validMove = false;
         }
 
-        if (target.containsBarrier()) {
+        if (target.containsInstanceOf(Barrier.class)) {
             validMove = false;
         }
 
@@ -63,26 +64,22 @@ public class IdleState extends PlayerState {
             player.changeState(new MoveState(target, player.currentTile()));
         }
 
-        // Check for other entities on the current tile
-        for (Entity e : player.currentTile().getEntities()) {
-            if (e instanceof Enemy) {
-                // If an enemy is on the same tile as the player, get captured (game over)
-                player.changeState(new CaptureState());
+        if (player.currentTile().containsInstanceOf(Enemy.class)) {
+            player.changeState(new CaptureState());
+        }
 
-            } else if (e instanceof Trap) {
-                // If the player is on the same tile as a trap, take damage every beat
-                Level l = Level.getCurrentLevel();
-                if (waitBeatTime != 0) {
-                    if (waitBeatTime <= l.getMusicHandler().getBeatPeriod()) {
-                        waitBeatTime += delta;
-                    } else {
-                        waitBeatTime = 0;
-                        player.changeState(new DamageState());
-                    }
-                    return;
-                } else {
+        if (player.currentTile().containsInstanceOf(Trap.class)) {
+            Level l = Level.getCurrentLevel();
+            if (waitBeatTime != 0) {
+                if (waitBeatTime <= l.getMusicHandler().getBeatPeriod()) {
                     waitBeatTime += delta;
+                } else {
+                    waitBeatTime = 0;
+                    player.changeState(new DamageState());
                 }
+                return;
+            } else {
+                waitBeatTime += delta;
             }
         }
     }
