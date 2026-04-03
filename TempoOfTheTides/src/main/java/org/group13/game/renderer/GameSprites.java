@@ -13,6 +13,9 @@ public class GameSprites {
     public Sprite heart;
     public Sprite bar;
 
+    /**
+     * Initializes all sprites and sets their sizes in world units
+     * */
     public GameSprites(){
         background = new Sprite(new Texture(Gdx.files.internal("textures/background.png")));
         barrier = new Sprite(new Texture(Gdx.files.internal("textures/barrier.png")));
@@ -31,7 +34,9 @@ public class GameSprites {
         heart.setOriginCenter();
         bar.setSize(0.2f, 1f);
     }
-
+    /**
+     * Disposes all sprites
+     * */
     public void dispose(){
         background.getTexture().dispose();
         barrier.getTexture().dispose();
