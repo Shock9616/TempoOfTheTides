@@ -23,6 +23,11 @@ public abstract class Level {
      * The globally accessible current level instance.
      */
     protected static Level instance;
+
+    private static final double TRACE_DISTANCE_DIVISOR = 2.5;
+    private static final int MIN_TRACE_DISTANCE = 3;
+    private static final int MAX_TRACE_DISTANCE = 8;
+
     /**
      * Width of the level in tiles.
      */
@@ -439,12 +444,12 @@ public abstract class Level {
      */
     public int getTraceDistance() {
         int smallerSide = Math.min(width, height);
-        int d = (int)Math.ceil(smallerSide / 2.5);
+        int d = (int)Math.ceil(smallerSide / TRACE_DISTANCE_DIVISOR);
 
-        if (d < 3)
-            d = 3;
-        if (d > 8)
-            d = 8;
+        if (d < MIN_TRACE_DISTANCE)
+            d = MIN_TRACE_DISTANCE;
+        if (d > MAX_TRACE_DISTANCE)
+            d = MAX_TRACE_DISTANCE;
 
         return d;
     }
