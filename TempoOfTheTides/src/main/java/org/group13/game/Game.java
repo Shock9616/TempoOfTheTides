@@ -350,6 +350,6 @@ public class Game implements ApplicationListener {
 
     @Override
     public void dispose() {
-
+        renderer.dispose();
     }
 }
