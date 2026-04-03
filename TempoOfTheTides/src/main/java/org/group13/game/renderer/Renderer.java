@@ -12,6 +12,7 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
+import org.group13.game.Drawable;
 import org.group13.game.levels.Level;
 import org.group13.game.logic.Position;
 import org.group13.game.logic.entities.Entity;
@@ -147,8 +148,8 @@ public class Renderer {
             drawMenu();
         } else {
             drawBackground();
-            drawTiles(level);
-            drawEntities(level);
+            drawDrawables(level.getTiles());
+            drawDrawables(level.getEntities());
             drawHUD(level);
         }
         batch.end();
@@ -260,53 +261,27 @@ public class Renderer {
     }
 
     /**
-     * Renders all Tile objects within the level
+     * Renders all drawable objects within the level
      *
-     * @param level contains tile data to be rendered
+     * @param drawables contains list of all drawables to be drawn
      *
      */
-    private void drawTiles(Level level) {
+    private <T extends Drawable> void drawDrawables(T[] drawables) {
         Position pos;
         Sprite sprite;
 
         float x;
         float y;
-        Tile[] tiles = level.getTiles();
 
-        for (Tile tile : tiles) {
-            pos = tile.getPosition();
-            x = pos.getX();
-            y = pos.getY();
-            sprite = tile.getSprite();
-            sprite.setSize(1, 1);
-            sprite.setPosition(x + marginSide, y + marginTop);
-            sprite.draw(batch);
-        }
-    }
-
-    /**
-     * Renders all Entity objects within the level
-     *
-     * @param level contains tile data to be rendered
-     *
-     */
-    private void drawEntities(Level level) {
-        Position pos;
-        Sprite sprite;
-
-        float x;
-        float y;
-        Entity[] entities = level.getEntities();
-
-        for (Entity entity : entities) {
-            if(entity instanceof BonusReward b)
+        for(T drawable : drawables){
+            if(drawable instanceof BonusReward b)
                 if(!b.appeared())
                     continue;
-            pos = entity.getPosition();
+            pos = drawable.getPosition();
             x = pos.getX();
             y = pos.getY();
-            sprite = entity.getSprite();
-            sprite.setSize(1, 1);
+            sprite = drawable.getSprite();
+            sprite.setSize(1,1);
             sprite.setPosition(x + marginSide, y + marginTop);
             sprite.draw(batch);
         }
