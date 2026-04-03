@@ -28,7 +28,7 @@ public class TripState extends PlayerState {
         Sprite tripSprite = new Sprite(tripTexture);
         player.setSprite(tripSprite);
 
-        this.tripTimer = (float) (60.0 / player.getLevel().getMusicHandler().getBpm());
+        this.tripTimer = player.getLevel().getMusicHandler().getBeatPeriod();
     }
 
     @Override

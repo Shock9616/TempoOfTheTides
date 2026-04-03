@@ -95,8 +95,6 @@ public class Renderer {
         isLevel3Lock = true;
         highScore = 0;
 
-        bpm = 0;
-
         camera = new OrthographicCamera();
         camera.setToOrtho(true, worldWidth, worldHeight);
         viewport = new FitViewport(worldWidth, worldHeight, camera);
@@ -175,8 +173,6 @@ public class Renderer {
         //defines where to place heart sprite
         heartX = worldWidth/2f - sprites.heart.getWidth()/2f;
         heartY = worldHeight - marginTop + sprites.heart.getHeight();
-
-        bpm = currentLevel.getMusicHandler().getBpm();
 
         camera.viewportWidth = worldWidth;
         camera.viewportHeight = worldHeight;
@@ -314,7 +310,7 @@ public class Renderer {
      * Handles smooth animation of rhythm bars
      * */
     private void drawBar(){
-        float secondsPerBeat = 60f / bpm;
+        float secondsPerBeat = currentLevel.getMusicHandler().getBeatPeriod();
         float delta = Gdx.graphics.getDeltaTime();
 
         moveTime += delta;
@@ -343,7 +339,7 @@ public class Renderer {
      * Handles drawing the animation of the beating heart
      */
     private void drawHeart() {
-        float secondsPerBeat = 60f / bpm;
+        float secondsPerBeat = currentLevel.getMusicHandler().getBeatPeriod();
         float bufferBefore = 0.005f;
         float bufferAfter = 0.125f;
         float beatScale = 1.25f;

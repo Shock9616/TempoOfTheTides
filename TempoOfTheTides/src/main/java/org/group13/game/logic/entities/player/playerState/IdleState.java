@@ -92,7 +92,7 @@ public class IdleState extends PlayerState {
                 // If the player is on the same tile as a trap, take damage every beat
                 Level l = Level.getCurrentLevel();
                 if (waitBeatTime != 0) {
-                    if (waitBeatTime <= 60.0 / l.getMusicHandler().getBpm()) {
+                    if (waitBeatTime <= l.getMusicHandler().getBeatPeriod()) {
                         waitBeatTime += delta;
                     } else {
                         waitBeatTime = 0;

@@ -69,10 +69,12 @@ public class MusicHandler {
     }
 
     /**
-     * Returns the bpm
+     * Get the period of the beat (number of seconds per beat).
      *
-     * @return the bpm variable
+     * @return a float representing how many seconds pass per beat
      */
-    public int getBpm() { return this.bpm;}
+    public float getBeatPeriod() {
+        return (float) (60.0 / this.bpm);
+    }
 }
 
