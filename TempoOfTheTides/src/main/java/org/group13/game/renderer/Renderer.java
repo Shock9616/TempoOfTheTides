@@ -12,6 +12,7 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
+import org.group13.game.Drawable;
 import org.group13.game.levels.Level;
 import org.group13.game.logic.Position;
 import org.group13.game.logic.entities.Entity;
@@ -33,11 +34,17 @@ import java.util.ArrayList;
 public class Renderer {
     private final float marginSide = 3f;
     private final float marginTop = 4f;
+
+    private final float scoreboardOffsetY = 2.25f;
+    private final float scoreboardScaleFactorX = 7f;
+    private final float ScoreboardScaleFactorY = 4f;
+
+    private final float heartOffsetX = 3.3f;
+
     private final OrthographicCamera camera;
     private final FitViewport viewport;
     private final SpriteBatch batch;
     private Level currentLevel;
-    private int currentLevelNum;
     private float worldWidth;
     private float worldHeight;
 
@@ -57,27 +64,8 @@ public class Renderer {
     private boolean isLevel3Lock;
     private int highScore;
 
-    private Texture background;
-    private Sprite spriteBackground;
-
-    private Texture barrier;
-    private Sprite spriteBarrier;
-
-    private Texture barrierGreen;
-    private Sprite spriteBarrierGreen;
-
-    private Texture floor;
-    private Sprite spriteFloor;
-
-    private Texture scoreboard;
-    private Sprite spriteScoreboard;
-
-    private Texture heart;
-    private Sprite spriteHeart;
-
-    private Texture bar;
-    private Sprite spriteBar;
-
+    private GameSprites sprites;
+    
     private BitmapFont font;
     private ShapeRenderer shapeRenderer;
 
@@ -118,35 +106,13 @@ public class Renderer {
         camera.update();
 
         batch = new SpriteBatch();
-
-        background = new Texture("textures/background.png");
-        spriteBackground = new Sprite(background);
-
-        barrier = new Texture("textures/barrier.png");
-        spriteBarrier = new Sprite(barrier);
-
-        barrierGreen = new Texture("textures/greenbarrier.png");
-        spriteBarrierGreen = new Sprite(barrierGreen);
-
-        floor = new Texture("textures/floor.png");
-        spriteFloor = new Sprite(floor);
-
-        scoreboard = new Texture("textures/scoreboard.png");
-        spriteScoreboard = new Sprite(scoreboard);
-        spriteScoreboard.setSize(3, 1);
-
-        heart = new Texture("textures/heart.png");
-        spriteHeart = new Sprite(heart);
-        spriteHeart.setSize(1.5f, 1.5f);
-        spriteHeart.setOriginCenter();
+        
+        sprites = new GameSprites();
+        
 
         //defines where to place heart sprite
-        heartX = worldWidth/2f - spriteHeart.getWidth()/2f;
-        heartY = worldHeight - marginTop + spriteHeart.getHeight();
-
-        bar = new Texture("textures/bar.png");
-        spriteBar = new Sprite(bar);
-        spriteBar.setSize(0.2f, 1f);
+        heartX = worldWidth/2f - sprites.heart.getWidth()/2f;
+        heartY = worldHeight - marginTop + sprites.heart.getHeight();
 
         font = new BitmapFont(); // Use default font for now
         font.setUseIntegerPositions(false);
@@ -182,8 +148,8 @@ public class Renderer {
             drawMenu();
         } else {
             drawBackground();
-            drawTiles(level);
-            drawEntities(level);
+            drawDrawables(level.getTiles());
+            drawDrawables(level.getEntities());
             drawHUD(level);
         }
         batch.end();
@@ -207,8 +173,8 @@ public class Renderer {
         worldHeight = playableHeight + marginTop * 2f;
 
         //defines where to place heart sprite
-        heartX = worldWidth/2f - spriteHeart.getWidth()/2f;
-        heartY = worldHeight - marginTop + spriteHeart.getHeight();
+        heartX = worldWidth/2f - sprites.heart.getWidth()/2f;
+        heartY = worldHeight - marginTop + sprites.heart.getHeight();
 
         bpm = currentLevel.getMusicHandler().getBpm();
 
@@ -235,33 +201,29 @@ public class Renderer {
      * allowing for more optimized performance.
      */
     private void drawBackground() {
-        spriteBackground.setSize(1,1);
-        spriteBarrier.setSize(1,1);
-        spriteBarrierGreen.setSize(1,1);
-        spriteFloor.setSize(1,1);
 
         //draw blue background
         for(int x = 0; x < worldWidth; x++){
             for(int y = 0; y < marginTop - 1; y++){
                 //top
-                spriteBackground.setPosition(x, y);
-                spriteBackground.draw(batch);
+                sprites.background.setPosition(x, y);
+                sprites.background.draw(batch);
 
                 //bottom
-                spriteBackground.setPosition(x, y + 1 + worldHeight - marginTop );
-                spriteBackground.draw(batch);
+                sprites.background.setPosition(x, y + 1 + worldHeight - marginTop );
+                sprites.background.draw(batch);
             }
         }
 
         for(int y = (int) marginTop - 1; y < worldHeight - marginTop + 1; y++){
             for(int x = 0; x < marginSide - 1; x++){
                 //left
-                spriteBackground.setPosition(x, y);
-                spriteBackground.draw(batch);
+                sprites.background.setPosition(x, y);
+                sprites.background.draw(batch);
 
                 //right
-                spriteBackground.setPosition(x + 1 + worldWidth - marginSide, y);
-                spriteBackground.draw(batch);
+                sprites.background.setPosition(x + 1 + worldWidth - marginSide, y);
+                sprites.background.draw(batch);
             }
         }
 
@@ -271,12 +233,12 @@ public class Renderer {
         int counter = 0;
         for(int x = (int) marginSide - 1; x < worldWidth - marginSide + 1; x++){
             //top
-            current = (counter % 3 == 0) ? spriteBarrierGreen : spriteBarrier;
+            current = (counter % 3 == 0) ? sprites.barrierGreen : sprites.barrier;
             current.setPosition(x, marginTop - 1);
             current.draw(batch);
 
             //bottom
-            current = ((counter + 2) % 3 == 0) ? spriteBarrierGreen : spriteBarrier;
+            current = ((counter + 2) % 3 == 0) ? sprites.barrierGreen : sprites.barrier;
             current.setPosition(x, worldHeight - marginTop);
             current.draw(batch);
 
@@ -285,12 +247,12 @@ public class Renderer {
         counter = 0;
         for(int y = (int) marginTop; y < worldHeight - marginTop; y++){
             //left
-            current = (counter % 3 == 0) ? spriteBarrierGreen : spriteBarrier;
+            current = (counter % 3 == 0) ? sprites.barrierGreen : sprites.barrier;
             current.setPosition(marginSide - 1, y);
             current.draw(batch);
 
             //right
-            current = ((counter + 2) % 3 == 0) ? spriteBarrierGreen : spriteBarrier;
+            current = ((counter + 2) % 3 == 0) ? sprites.barrierGreen : sprites.barrier;
             current.setPosition(worldWidth - marginSide, y);
             current.draw(batch);
 
@@ -299,53 +261,27 @@ public class Renderer {
     }
 
     /**
-     * Renders all Tile objects within the level
+     * Renders all drawable objects within the level
      *
-     * @param level contains tile data to be rendered
+     * @param drawables contains list of all drawables to be drawn
      *
      */
-    private void drawTiles(Level level) {
+    private <T extends Drawable> void drawDrawables(T[] drawables) {
         Position pos;
         Sprite sprite;
 
         float x;
         float y;
-        Tile[] tiles = level.getTiles();
 
-        for (Tile tile : tiles) {
-            pos = tile.getPosition();
-            x = pos.getX();
-            y = pos.getY();
-            sprite = tile.getSprite();
-            sprite.setSize(1, 1);
-            sprite.setPosition(x + marginSide, y + marginTop);
-            sprite.draw(batch);
-        }
-    }
-
-    /**
-     * Renders all Entity objects within the level
-     *
-     * @param level contains tile data to be rendered
-     *
-     */
-    private void drawEntities(Level level) {
-        Position pos;
-        Sprite sprite;
-
-        float x;
-        float y;
-        Entity[] entities = level.getEntities();
-
-        for (Entity entity : entities) {
-            if(entity instanceof BonusReward b)
+        for(T drawable : drawables){
+            if(drawable instanceof BonusReward b)
                 if(!b.appeared())
                     continue;
-            pos = entity.getPosition();
+            pos = drawable.getPosition();
             x = pos.getX();
             y = pos.getY();
-            sprite = entity.getSprite();
-            sprite.setSize(1, 1);
+            sprite = drawable.getSprite();
+            sprite.setSize(1,1);
             sprite.setPosition(x + marginSide, y + marginTop);
             sprite.draw(batch);
         }
@@ -360,15 +296,15 @@ public class Renderer {
         int score = level.getScore();
         String scoreText = "Score: " + score;
 
-        float x = worldWidth/2f - spriteScoreboard.getWidth()/2f;
-        float y = marginTop - 2.25f;
+        float x = worldWidth/2f - sprites.scoreboard.getWidth()/2f;
+        float y = marginTop - scoreboardOffsetY;
 
-        spriteScoreboard.setPosition(x,y);
-        spriteScoreboard.draw(batch);
+        sprites.scoreboard.setPosition(x,y);
+        sprites.scoreboard.draw(batch);
 
         font.draw(batch, scoreText,
-                x + spriteScoreboard.getWidth()/7f,
-                y + spriteScoreboard.getHeight()/4f);
+                x + sprites.scoreboard.getWidth()/scoreboardScaleFactorX,
+                y + sprites.scoreboard.getHeight()/ScoreboardScaleFactorY);
 
         drawBar();
         drawHeart();
@@ -383,19 +319,19 @@ public class Renderer {
 
         moveTime += delta;
         float progress = Math.min(moveTime / secondsPerBeat, 1f);
-        float offsetLeft = (heartX - 3.3f) + progress;
-        float offsetRight = (heartX + 3.3f) - progress;
+        float offsetLeft = (heartX - heartOffsetX) + progress;
+        float offsetRight = (heartX + heartOffsetX) - progress;
 
         //left
         for(int x = 0; x < 4; x++){
-            spriteBar.setPosition(offsetLeft + x, heartY + 0.25f);
-            spriteBar.draw(batch);
+            sprites.bar.setPosition(offsetLeft + x, heartY + 1/4f);
+            sprites.bar.draw(batch);
         }
 
         //right
         for(int x = 0; x < 4; x++){
-            spriteBar.setPosition(offsetRight - x + spriteHeart.getWidth(), heartY + 0.25f);
-            spriteBar.draw(batch);
+            sprites.bar.setPosition(offsetRight - x + sprites.heart.getWidth(), heartY + 1/4f);
+            sprites.bar.draw(batch);
         }
 
         if(moveTime >= secondsPerBeat){
@@ -409,15 +345,15 @@ public class Renderer {
     private void drawHeart() {
         float secondsPerBeat = 60f / bpm;
 
-        spriteHeart.setPosition(heartX,heartY);
+        sprites.heart.setPosition(heartX,heartY);
 
         if(moveTime <= 0.125f || moveTime >= secondsPerBeat - 0.005){
-            spriteHeart.setScale(1.25f);
+            sprites.heart.setScale(1.25f);
         } else {
-            spriteHeart.setScale(1);
+            sprites.heart.setScale(1);
         }
 
-        spriteHeart.draw(batch);
+        sprites.heart.draw(batch);
     }
 
 
@@ -486,8 +422,21 @@ public class Renderer {
         BitmapFont highScoreFont = menu.getHighScoreFont();
         int highScore = this.highScore;
         String scoreText = "High Score: " + highScore;
+        setLevelButtonOpacity(sprites);
 
-        //turns level button sprite opaque or not depending on lock status
+        for(Sprite s : sprites){
+            s.draw(batch);
+        }
+        highScoreFont.draw(batch, scoreText, 0, 0);
+    }
+
+    /**
+     * Helper method that switches opacity of level buttons in menu
+     * depending on unlock status of level.
+     *
+     * @param sprites reference to button sprites stored as array
+     * */
+    private void setLevelButtonOpacity(ArrayList<Sprite> sprites){
         Color c = sprites.get(2).getColor();
         float opacity;
         opacity = isLevel2Lock ? 0.3f : 1f;
@@ -495,12 +444,6 @@ public class Renderer {
 
         opacity = isLevel3Lock ? 0.3f : 1f;
         sprites.get(3).setColor(c.r, c.g, c.b, opacity);
-
-        //draw all sprites assuming size/pos have been set
-        for(Sprite s : sprites){
-            s.draw(batch);
-        }
-        highScoreFont.draw(batch, scoreText, 0, 0);
     }
 
     /**
@@ -524,7 +467,7 @@ public class Renderer {
      */
     public void dispose() {
         batch.dispose();
-        background.dispose();
+        sprites.dispose();
     }
 
     /**
@@ -562,6 +505,3 @@ public class Renderer {
         this.highScore = highScore;
     }
 }
-
-
-
