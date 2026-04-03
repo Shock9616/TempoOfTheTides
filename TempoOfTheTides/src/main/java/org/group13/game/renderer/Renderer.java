@@ -65,7 +65,7 @@ public class Renderer {
     private int highScore;
 
     private GameSprites sprites;
-    
+
     private BitmapFont font;
     private ShapeRenderer shapeRenderer;
 
@@ -106,9 +106,9 @@ public class Renderer {
         camera.update();
 
         batch = new SpriteBatch();
-        
+
         sprites = new GameSprites();
-        
+
 
         //defines where to place heart sprite
         heartX = worldWidth/2f - sprites.heart.getWidth()/2f;
@@ -344,11 +344,14 @@ public class Renderer {
      */
     private void drawHeart() {
         float secondsPerBeat = 60f / bpm;
+        float bufferBefore = 0.005f;
+        float bufferAfter = 0.125f;
+        float beatScale = 1.25f;
 
         sprites.heart.setPosition(heartX,heartY);
 
-        if(moveTime <= 0.125f || moveTime >= secondsPerBeat - 0.005){
-            sprites.heart.setScale(1.25f);
+        if(moveTime >= secondsPerBeat - bufferBefore || moveTime <= bufferAfter){
+            sprites.heart.setScale(beatScale);
         } else {
             sprites.heart.setScale(1);
         }
