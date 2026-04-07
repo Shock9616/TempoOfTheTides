@@ -54,8 +54,6 @@ public class MoveState extends PlayerState {
 
     @Override
     public void process(Player player, float delta) {
-        // TODO: Animate moving between tiles (polish)
-
         // Prevent button spamming to move more than one tile per beat
         if (!alreadyMoved) {
             player.getPosition().setX(target.getPosition().getX());
@@ -72,17 +70,12 @@ public class MoveState extends PlayerState {
             return;
         }
 
-        // Switch state based on entities on new tile
-        for (Entity e : target.getEntities()) {
-            if (e instanceof Trap) {
-                player.changeState(new DamageState());
-                break;
-            } else if (e instanceof Enemy) {
-                player.changeState(new CaptureState());
-                break;
-            } else {
-                player.changeState(new IdleState());
-            }
+        if (target.containsInstanceOf(Trap.class)) {
+            player.changeState(new DamageState());
+        } else if (target.containsInstanceOf(Enemy.class)) {
+            player.changeState(new CaptureState());
+        } else {
+            player.changeState(new IdleState());
         }
     }
 }

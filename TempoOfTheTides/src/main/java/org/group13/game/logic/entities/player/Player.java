@@ -10,6 +10,9 @@ import org.group13.game.logic.entities.Entity;
 import org.group13.game.logic.entities.player.playerState.IdleState;
 import org.group13.game.logic.entities.player.playerState.PlayerState;
 import org.group13.game.logic.tiles.Tile;
+import org.group13.game.music.NotPlayingException;
+
+import java.time.Instant;
 
 /**
  * Represents the player entity, and through {@link PlayerState}s, encapsulates all logic related to movement,
@@ -70,35 +73,26 @@ public class Player extends Entity {
             case UP -> {
                 if (y > 0) {
                     return level.getTileAt(x, y - 1);
-                } else {
-                    return this.currentTile();
                 }
             }
             case DOWN -> {
                 if (y < boardHeight) {
                     return level.getTileAt(x, y + 1);
-                } else {
-                    return this.currentTile();
                 }
             }
             case LEFT -> {
                 if (x > 0) {
                     return level.getTileAt(x - 1, y);
-                } else {
-                    return this.currentTile();
                 }
             }
             case RIGHT -> {
                 if (x < boardWidth) {
                     return level.getTileAt(x + 1, y);
-                } else {
-                    return this.currentTile();
                 }
             }
-            default -> {
-                return this.currentTile();
-            }
         }
+
+        return this.currentTile();
     }
 
     /**
@@ -117,5 +111,20 @@ public class Player extends Entity {
      */
     public PlayerState getState() {
         return this.state;
+    }
+
+    /**
+     * Check if the player would trip if they moved at this instant
+     *
+     * @return true if the player would trip, otherwise false
+     */
+    public boolean didTrip() {
+        try {
+            double offBeatBy = this.level.getMusicHandler().offBeatBy(Instant.now());
+            return offBeatBy > 0.4;
+        } catch (NotPlayingException e) {
+            System.out.println(e.getMessage());
+            return false;
+        }
     }
 }

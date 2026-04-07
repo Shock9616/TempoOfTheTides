@@ -65,7 +65,7 @@ public class Enemy extends Entity {
         if(l.isLost() || l.isWon()) return;
 
         this.moveTime += delta;
-        if (this.moveTime > (60.0 / l.getMusicHandler().getBpm()) * steps) {
+        if (this.moveTime > l.getMusicHandler().getBeatPeriod() * steps) {
             Tile newTile = nextTile();
             Tile current = currentTile();
             current.removeEntity(this);

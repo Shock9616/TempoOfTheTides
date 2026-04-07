@@ -64,6 +64,7 @@ public class Tile implements Drawable {
     public void removeEntity(Entity entity) {
         this.entities.remove(entity);
     }
+
     /**
      * Check the requested {@link Entity} exist or not from the tile's {@code entities} list.
      *
@@ -71,6 +72,21 @@ public class Tile implements Drawable {
      */
     public boolean containEntity(Entity entity) {
         return this.entities.contains(entity);
+    }
+
+    /**
+     * Check if the tile contains any instances of the given class.
+     *
+     * @param clazz the class to check for instances of
+     * @return true if the tile contains an instance of the class, otherwise false
+     */
+    public boolean containsInstanceOf(Class<?> clazz) {
+        for (Entity e : this.entities) {
+            if (clazz.isInstance(e)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
