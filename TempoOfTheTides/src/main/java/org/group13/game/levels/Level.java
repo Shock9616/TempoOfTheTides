@@ -23,6 +23,12 @@ public abstract class Level {
      * The globally accessible current level instance.
      */
     protected static Level instance;
+
+    private static final double TRACE_DISTANCE_DIVISOR = 2.5;
+    private static final int MIN_TRACE_DISTANCE = 3;
+    private static final int MAX_TRACE_DISTANCE = 8;
+    private static final int INITIAL_SCORE = 5;
+
     /**
      * Width of the level in tiles.
      */
@@ -88,7 +94,7 @@ public abstract class Level {
         this.entities = new ArrayList<>();
 
         // Initialize score for the level
-        this.score = 5;
+        this.score = INITIAL_SCORE;
 
         initGrid();
         buildLayout();
@@ -135,7 +141,11 @@ public abstract class Level {
      *
      * <p>Implementations should set start/end tiles and place entities.</p>
      */
-    protected abstract void buildLayout();
+    protected void buildLayout() {
+        setPlayableArea(0, 0, width - 1, height - 1);
+        setStartTile(0, 0);
+        setEndTile(width - 1, height - 1);
+    }
 
     /**
      * Returns the current score.
@@ -153,26 +163,6 @@ public abstract class Level {
      */
     public void setScore(int score) {
         this.score = score;
-    }
-
-    /**
-     * Adds the specified amount to the score.
-     *
-     * <p>Ensures score does not go below zero.</p>
-     *
-     * @param amount value to add (can be negative)
-     */
-    public void addScore(int amount) {
-        score += amount;
-        if (score < 0)
-            score = 0;
-    }
-
-    /**
-     * Resets the score to zero.
-     */
-    public void resetScore() {
-        score = 0;
     }
 
     /**
@@ -414,14 +404,6 @@ public abstract class Level {
     }
 
     /**
-     * Called when the player completes the level.
-     */
-    public void win() {
-        won = true;
-        System.out.println("Level complete!");
-    }
-
-    /**
      * Called when the player loses the level.
      */
     public void lose() {
@@ -439,12 +421,12 @@ public abstract class Level {
      */
     public int getTraceDistance() {
         int smallerSide = Math.min(width, height);
-        int d = (int)Math.ceil(smallerSide / 2.5);
+        int d = (int)Math.ceil(smallerSide / TRACE_DISTANCE_DIVISOR);
 
-        if (d < 3)
-            d = 3;
-        if (d > 8)
-            d = 8;
+        if (d < MIN_TRACE_DISTANCE)
+            d = MIN_TRACE_DISTANCE;
+        if (d > MAX_TRACE_DISTANCE)
+            d = MAX_TRACE_DISTANCE;
 
         return d;
     }

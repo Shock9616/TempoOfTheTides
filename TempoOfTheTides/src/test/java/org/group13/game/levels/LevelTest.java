@@ -129,33 +129,6 @@ class LevelTest {
     }
 
     /**
-     * Test addScore.
-     */
-    @Test
-    void addScore_increasesScore() {
-        level.addScore(3);
-        assertEquals(8, level.getScore());
-    }
-
-    /**
-     * Test score floor.
-     */
-    @Test
-    void addScore_doesNotLetScoreGoBelowZero() {
-        level.addScore(-100);
-        assertEquals(0, level.getScore());
-    }
-
-    /**
-     * Test resetScore.
-     */
-    @Test
-    void resetScore_setsScoreToZero() {
-        level.resetScore();
-        assertEquals(0, level.getScore());
-    }
-
-    /**
      * Test playable area coords.
      */
     @Test
