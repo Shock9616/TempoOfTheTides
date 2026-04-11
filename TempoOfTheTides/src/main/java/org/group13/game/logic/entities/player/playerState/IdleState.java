@@ -22,9 +22,13 @@ import org.group13.game.logic.tiles.Tile;
  *     <li>be captured if an {@link Enemy} moves onto the same tile (transitioning to the {@link CaptureState})</li>
  *     <li>collect a {@link Reward} if one exists on the same tile</li>
  * </ul>
- * </p>
  */
 public class IdleState extends PlayerState {
+    /**
+     * Create new IdleState
+     */
+    public IdleState() {
+    }
     private float waitBeatTime = 0;
 
     @Override

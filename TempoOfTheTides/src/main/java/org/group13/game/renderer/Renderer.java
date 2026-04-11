@@ -157,8 +157,8 @@ public class Renderer {
     /**
      * Called once at the start of every level change.
      *
-     * <p></p>Used when new level is loaded in order to recalculate total map size
-     * and updates camera position </p>
+     * <p>Used when new level is loaded in order to recalculate total map size
+     * and updates camera position
      *
      * @param level contains a reference to level used to find level's settings
      *
@@ -404,7 +404,7 @@ public class Renderer {
     }
 
     /**
-     * sets {@link this.offBeat} to new state
+     * sets this.offBeat to new state
      *
      * @param state new state to change to
      * */
@@ -471,6 +471,8 @@ public class Renderer {
 
     /**
      * returns camera object
+     *
+     * @return this renderer's {@link Camera} object
      * */
     public Camera getCamera() {
         return camera;
@@ -478,26 +480,28 @@ public class Renderer {
 
     /**
      * returns viewport object
+     *
+     * @return this renderer's {@link Viewport} object
      * */
     public Viewport getViewport() {
         return viewport;
     }
     /**
-     * sets {@link this.isLevel2Lock} to
+     * sets this.isLevel2Lock to
      * @param level2Lock value to be set
      * */
     public void setLevel2Lock(boolean level2Lock) {
         isLevel2Lock = level2Lock;
     }
     /**
-     * sets {@link this.isLevel3Lock} to
+     * sets this.isLevel3Lock to
      * @param level3Lock value to be set
      * */
     public void setLevel3Lock(boolean level3Lock) {
         isLevel3Lock = level3Lock;
     }
     /**
-     * sets {@link this.highScore} to
+     * sets this.highScore to
      * @param highScore value to be set
      * */
     public void setHighScore(int highScore){

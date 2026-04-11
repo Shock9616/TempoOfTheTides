@@ -11,32 +11,54 @@ import org.group13.game.logic.tiles.Tile;
 
 import java.util.ArrayList;
 
+/**
+ * A mock version of a {@link Renderer} for testing render calculations
+ */
 public class TestRenderer{
+    /// The width of the world in world units
     public float worldWidth;
+    /// The width of the world in world units
     public float worldHeight;
+    /// The margin outside the playable area on the sides
     public float marginSide = 3f;
+    /// The margin outside the playable area on the top
     public float marginTop = 4f;
 
+    /// The x coordinate of the heart
     public float heartX = 1f;
+    /// The y coordinate of the heart
     public float heartY = 1f;
+    /// The width of the heart
     public float spriteHeartWidth = 1f;
 
+    /// The width of the playable area
     public float playableWidth;
+    /// The height of the playable area
     public float playableHeight;
 
+    /// The width of the scoreboard sprite
     public float spriteScoreboardWidth;
+    /// The height of the scoreboard sprite
     public float spriteScoreboardHeight;
 
+    /// The camera for the renderer
     public OrthographicCamera camera;
+    /// The viewport for the renderer
     public FitViewport viewport;
 
+    /// The bpm of the currently playing song
     public int bpm = 100;
 
+    /// The amount of time that has passed since the last frame
     public float delta;
 
+    /// Indicates whether a player input happened on or off the beat of the music
     public boolean offBeat;
+    /// Whether the box should be drawn
     public boolean drawBox;
+    /// Whether the timer should be drawn
     public float drawTimer;
+    /// How long the draw should be
     public float drawDuration = 0.1f;
 
 
@@ -60,7 +82,7 @@ public class TestRenderer{
     }
 
     /**
-     * calculates new {@link this.worldWidth} and {@link this.worldHeight} according to
+     * calculates new this.worldWidth and this.worldHeight according to
      * new level specifications
      *
      * @param level passes a reference to get new level parameters
@@ -76,7 +98,7 @@ public class TestRenderer{
     /**
      * Calculates new positions to place background tiles.
      *
-     * @return an arrayList<float[]> for test verification
+     * @return an arrayList of arrays of floats for test verification
      * */
     public ArrayList<float[]> drawBackground() {
         ArrayList<float[]> xy = new ArrayList<>();
@@ -124,7 +146,8 @@ public class TestRenderer{
     /**
      * Calculates all tiles x and y values
      *
-     * @return an arrayList<float[]> for test verification
+     * @param level the {@link Level} being rendered
+     * @return an arrayList of arrays of float for test verification
      * */
     public ArrayList<float[]> drawTiles(Level level) {
         ArrayList<float[]> xy = new ArrayList<>();
@@ -147,7 +170,8 @@ public class TestRenderer{
     /**
      * Calculates all entities x and y values
      *
-     * @return an arrayList<float[]> for test verification
+     * @param level the {@link Level} being rendered
+     * @return an arrayList of arrays of floats for test verification
      * */
     public ArrayList<float[]> drawEntities(Level level) {
         Position pos;
@@ -169,7 +193,8 @@ public class TestRenderer{
 /**
  * calculates scoreboard x and y values
  *
- * @return an arrayList<float[]> for test verification
+ * @param level the {@link Level} being rendered
+ * @return an arrayList of lists of floats for test verification
  * */
     public ArrayList<float[]> drawHUD(Level level) {
         ArrayList<float[]> xy = new ArrayList<>();
@@ -186,7 +211,7 @@ public class TestRenderer{
     /**
      * calculates new position of bars after 1 frame
      *
-     * @return an arrayList<float[]>[] for test verification
+     * @return an array of arrayLists of arrays of floats for test verification
      * */
     public ArrayList<float[]>[] drawBar(){
         float secondsPerBeat = 60f / bpm;

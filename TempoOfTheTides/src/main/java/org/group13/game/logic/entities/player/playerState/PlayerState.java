@@ -10,6 +10,12 @@ import org.group13.game.logic.entities.player.Player;
  */
 public abstract class PlayerState {
     /**
+     * Create new PlayerState
+     */
+    public PlayerState() {
+    }
+
+    /**
      * Called when the state is entered
      *
      * <p>Used to set up animations and other things related to a {@link Player}'s state</p>

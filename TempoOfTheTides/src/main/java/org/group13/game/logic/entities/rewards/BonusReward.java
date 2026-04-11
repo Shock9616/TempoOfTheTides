@@ -9,6 +9,10 @@ import org.group13.game.logic.tiles.Tile;
 
 import java.util.Random;
 
+/**
+ * A bonus reward shows up at a random time and then disappears after a set time. It is not required for completing a
+ * {@link Level}.
+ */
 public class BonusReward extends Reward {
     private float lifeTime;
     private float startTime;
@@ -57,11 +61,15 @@ public class BonusReward extends Reward {
 
     /**
      * Access method for lifeTime.
+     *
+     * @return the amount of time that the bonus reward should be visible for
      */
     public float getLifeTime() { return this.lifeTime;}
 
     /**
      * This method is used for checking the bonus reward should be appeared or not
+     *
+     * @return true if the reward has appeared, otherwise false
      */
     public boolean appeared(){ return this.startTime <= 0;}
 }

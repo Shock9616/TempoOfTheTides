@@ -6,6 +6,9 @@ import org.group13.game.levels.Level;
 import org.group13.game.logic.Position;
 import org.group13.game.logic.tiles.Tile;
 
+/**
+ * A trap is a static entity that damages the player (reduces their score) when they move onto it
+ */
 public class Trap extends Entity {
     private final int damage;
 

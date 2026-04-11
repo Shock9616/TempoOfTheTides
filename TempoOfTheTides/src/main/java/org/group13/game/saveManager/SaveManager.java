@@ -23,6 +23,8 @@ public class SaveManager {
     /**
      * reads save.csv file and returns results as {@link Save} object
      * if unable to open, creates a new save.csv with default attributes
+     *
+     * @return the {@link Save} read from the save file
      * */
     public Save readSave(){
         if (!saveFile.exists()){
@@ -50,6 +52,9 @@ public class SaveManager {
 
     /**
      * reads a {@link Save} object and writes to a save.csv file
+     *
+     * @param save the {@link Save} to write to the save file
+     * @return the {@link Save} that was written
      * */
     public Save writeSave(Save save){
         try (FileWriter writer = new FileWriter(saveFile)) {

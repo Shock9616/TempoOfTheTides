@@ -3,7 +3,6 @@ package org.group13.game.logic.entities.player.playerState;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import org.group13.game.logic.entities.Enemy;
-import org.group13.game.logic.entities.Entity;
 import org.group13.game.logic.entities.Trap;
 import org.group13.game.logic.entities.player.Player;
 
@@ -16,11 +15,16 @@ import org.group13.game.logic.entities.player.Player;
  *     <li>take damage if they attempted to move off of a {@link Trap} (transitioning to the {@link DamageState}</li>
  *     <li>return to idling after the trip animation finishes (transitioning back to the {@link IdleState})</li>
  * </ul>
- * </p>
  */
 public class TripState extends PlayerState {
     private boolean alreadyTripped = false;
     private float tripTimer;
+
+    /**
+     * Create new TripState
+     */
+    public TripState() {
+    }
 
     @Override
     public void enter(Player player) {

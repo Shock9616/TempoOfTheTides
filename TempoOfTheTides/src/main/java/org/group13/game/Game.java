@@ -31,7 +31,8 @@ import java.util.Iterator;
  *
  * <p>Implements {@link ApplicationListener} to coordinate between draw calls,
  * logic processes and save file management and initializes primary game objects. </p>
- * */
+ *
+ */
 public class Game implements ApplicationListener {
     private Level currentLevel;
     private boolean updateEntities; //check if {@link enemies,rewards} need to be updated
@@ -55,13 +56,20 @@ public class Game implements ApplicationListener {
     private SpriteBatch batch;
 
     /**
+     * The base class that brings together all game logic and rendering
+     */
+    public Game() {
+    }
+
+    /**
      * Initializes the core objects and variables.
      *
      * <p>This method is called once when the application is created. It retrieves
      * the current screen dimensions initializes key components of the application
      * such as {@link InputHandler} for input processing and the {@link Renderer}
      * for rendering game elements.</p>
-     * */
+     *
+     */
     @Override
     public void create() {
         currentLevel = Menu.getInstance();
@@ -93,10 +101,11 @@ public class Game implements ApplicationListener {
      *
      * @param x the new width of the window in pixels
      * @param y the new height of the window in pixels
-     *  */
+     *
+     */
     @Override
     public void resize(int x, int y) {
-        renderer.resize(x,y);
+        renderer.resize(x, y);
     }
 
     /**
@@ -108,31 +117,31 @@ public class Game implements ApplicationListener {
     @Override
     public void render() {
         //updates all entities, if the if statement passes, means level has changed
-        if(updateEntities){
+        if (updateEntities) {
             //updateMusic();
             updateRendererState();
             updateEntitiesArray();
             //updateSave();
         }
 
-        if(currentLevel instanceof Menu){
+        if (currentLevel instanceof Menu) {
             //updateSave();
             draw();
             inputMenu();
-        }
-        else{
+        } else {
             input();
             logic();
             draw();
             updateEntities = false;
 
-            if(Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)){
+            if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
                 currentLevel.getMusicHandler().stopLoop();
                 currentLevel = Menu.getInstance();
                 updateEntities = true;
             }
         }
     }
+
     /**
      * Renders all drawable elements to the screen.
      *
@@ -140,7 +149,7 @@ public class Game implements ApplicationListener {
      * for drawing all drawables, and then ends the batch to submit the draw calls
      * to the GPU.</p>
      */
-    private void draw(){
+    private void draw() {
         batch.begin();
         renderer.renderFrame(currentLevel);
         batch.end();
@@ -152,8 +161,9 @@ public class Game implements ApplicationListener {
      * <p>processes enemies movement logic, and updates lists of
      * entities on map. Also checks if player has tripped and if
      * they have won the game</p>
-     * */
-    private void logic(){
+     *
+     */
+    private void logic() {
         // Check if the player won the game on the last frame
         if (currentLevel.isWon()) {
             updateSave();
@@ -172,24 +182,26 @@ public class Game implements ApplicationListener {
         }
 
         float delta = Gdx.graphics.getDeltaTime();
-        for(Entity e : enemies){
+        for (Entity e : enemies) {
             e.process(delta);
         }
         Iterator<Entity> it = rewards.iterator();
-        while (it.hasNext()){
+        while (it.hasNext()) {
             Entity e = it.next();
             e.process(delta);
             if (!e.currentTile().containEntity(e))
                 it.remove();
         }
-        if(player.getState() instanceof TripState){
+        if (player.getState() instanceof TripState) {
             renderer.setOffBeat(true);
         }
     }
+
     /**
      * Applies player movement from inputs
-     * */
-    private void input(){
+     *
+     */
+    private void input() {
         float delta = Gdx.graphics.getDeltaTime();
         player.process(delta);
     }
@@ -199,7 +211,8 @@ public class Game implements ApplicationListener {
      *
      * <p>creates and checks if user clicks on button in menu.
      * Updates {@link this.currentLevel} accordingly if new level selected</p>
-     * */
+     *
+     */
     private void inputMenu() {
         Camera camera = renderer.getCamera();
         Viewport viewport = renderer.getViewport();
@@ -250,22 +263,22 @@ public class Game implements ApplicationListener {
         Level newLevel = null;
 
         //check if mouse in button and is left-clicked
-        if (l1Box && Gdx.input.isButtonJustPressed(Input.Buttons.LEFT)){
+        if (l1Box && Gdx.input.isButtonJustPressed(Input.Buttons.LEFT)) {
             System.out.println("select level 1 Game.java");
             newLevel = Level1.getInstance();
 
         }
-        if (l2Box && Gdx.input.isButtonJustPressed(Input.Buttons.LEFT) && !isLevel2Lock){
+        if (l2Box && Gdx.input.isButtonJustPressed(Input.Buttons.LEFT) && !isLevel2Lock) {
             System.out.println("select level 2 Game.java");
             newLevel = Level2.getInstance();
         }
 
-        if (l3Box && Gdx.input.isButtonJustPressed(Input.Buttons.LEFT) && !isLevel3Lock){
+        if (l3Box && Gdx.input.isButtonJustPressed(Input.Buttons.LEFT) && !isLevel3Lock) {
             System.out.println("select level 3 Game.java");
             newLevel = Level3.getInstance();
         }
 
-        if(newLevel != null){
+        if (newLevel != null) {
             this.updateMusic();
             currentLevel = newLevel;
             updateEntities = true; //tell game to update entities since level change
@@ -276,19 +289,20 @@ public class Game implements ApplicationListener {
     /**
      * updates {@link this.save} by checking if levels were beat
      * or if new highscore obtained
-     * */
-    private void updateSave(){
-        if (currentLevel instanceof Level1 && currentLevel.isWon()){
+     *
+     */
+    private void updateSave() {
+        if (currentLevel instanceof Level1 && currentLevel.isWon()) {
             System.out.println("level 2 unlocked game.java");
             save.setLevel2Locked(false);
             renderer.setLevel2Lock(false);
         }
-        if (currentLevel instanceof Level2 && currentLevel.isWon()){
+        if (currentLevel instanceof Level2 && currentLevel.isWon()) {
             System.out.println("level 3 is unlocked game.java");
             save.setLevel3Locked(false);
             renderer.setLevel3Lock(false);
         }
-        if(highScore < currentLevel.getScore()){
+        if (highScore < currentLevel.getScore()) {
             System.out.println("new high score game.java");
             save.setHighScore(currentLevel.getScore());
             renderer.setHighScore(currentLevel.getScore());
@@ -301,9 +315,10 @@ public class Game implements ApplicationListener {
      *
      * <p>when new level loaded, this method should be called in order
      * to load all new entities</p>
-     * */
-    private void updateEntitiesArray(){
-        if(this.currentLevel instanceof Menu){
+     *
+     */
+    private void updateEntitiesArray() {
+        if (this.currentLevel instanceof Menu) {
             return;
         }
         Level currentLevel = this.currentLevel;
@@ -311,14 +326,13 @@ public class Game implements ApplicationListener {
         enemies.clear();
         rewards.clear();
 
-        for (Entity e : currentLevel.getEntities()){
-            if (e instanceof Player){
+        for (Entity e : currentLevel.getEntities()) {
+            if (e instanceof Player) {
                 player = (Player) e;
                 System.out.println("Player found Game.java");
-            }
-            else if (e instanceof Enemy){
+            } else if (e instanceof Enemy) {
                 enemies.add(e);
-            }else if (e instanceof Reward){
+            } else if (e instanceof Reward) {
                 rewards.add(e);
             }
         }
@@ -327,14 +341,15 @@ public class Game implements ApplicationListener {
     /**
      * Updates all local variables of {@link this.renderer} to match
      * that of {@link Game}
-     * */
-    private void updateRendererState(){
+     *
+     */
+    private void updateRendererState() {
         renderer.setLevel2Lock(isLevel2Lock);
         renderer.setLevel3Lock(isLevel3Lock);
         renderer.setHighScore(highScore);
     }
 
-    private void updateMusic(){
+    private void updateMusic() {
         currentLevel.getMusicHandler().stopLoop();
     }
 

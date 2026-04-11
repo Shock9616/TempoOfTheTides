@@ -4,13 +4,23 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 
+/**
+ * Manages all {@link Sprite}s for the game
+ */
 public class GameSprites {
+    ///  The {@link Sprite} to use for the background
     public Sprite background;
+    ///  A {@link Sprite} to use for barriers
     public Sprite barrier;
+    /// An alternative {@link Sprite} to use for barriers
     public Sprite barrierGreen;
+    ///  The {@link Sprite} to use for the floor
     public Sprite floor;
+    ///  The {@link Sprite} to use for the scoreboard
     public Sprite scoreboard;
+    ///  The {@link Sprite} to use for the beating heart
     public Sprite heart;
+    ///  The {@link Sprite} to use for the beat indicator bars
     public Sprite bar;
 
     /**

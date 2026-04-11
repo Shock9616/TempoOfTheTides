@@ -10,6 +10,9 @@ import org.group13.game.Direction;
 public class InputHandler {
     boolean[] keyLocked = new boolean[256];
 
+    /**
+     * Create new InputHandler
+     */
     public InputHandler(){
     }
 

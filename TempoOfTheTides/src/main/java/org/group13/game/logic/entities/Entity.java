@@ -12,9 +12,11 @@ import java.util.UUID;
  * Abstract base class for all entities in the game
  */
 public abstract class Entity implements Drawable {
+    ///  The level that the entity is in
     protected final Level level;
     private final UUID id;
     private Sprite sprite;
+    ///  The Position of the entity
     protected Position position;
 
     /**
@@ -22,6 +24,7 @@ public abstract class Entity implements Drawable {
      *
      * @param sprite   the {@link Sprite} to use when drawing this entity
      * @param position the {@link Position} the new entity should be placed
+     * @param level the {@link Level} the level that the entity is in
      */
     public Entity(Sprite sprite, Position position, Level level) {
         this.id = UUID.randomUUID();
@@ -46,14 +49,29 @@ public abstract class Entity implements Drawable {
         return this.level.getTileAt(this.position.getX(), this.position.getY());
     }
 
+    /**
+     * Get the currently set {@link Sprite} for this entity
+     *
+     * @return the currently set {@link Sprite}
+     */
     public Sprite getSprite() {
         return this.sprite;
     }
 
+    /**
+     * Set the entity's {@link Sprite} to the provided {@link Sprite}
+     *
+     * @param sprite the {@link Sprite} to set
+     */
     public void setSprite(Sprite sprite) {
         this.sprite = sprite;
     }
 
+    /**
+     * Get the {@link Position} of this entity
+     *
+     * @return this entity's {@link Position}
+     */
     public Position getPosition() {
         return this.position;
     }

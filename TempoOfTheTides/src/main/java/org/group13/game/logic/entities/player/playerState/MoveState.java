@@ -19,7 +19,6 @@ import org.group13.game.logic.tiles.Tile;
  *     <li>take damage if moving onto the same tile as a {@link Trap} (transitioning to the {@link DamageState})</li>
  *     <li>be captured if moving onto the same tile as an {@link Enemy} (transitioning to the {@link CaptureState})</li>
  * </ul>
- * </p>
  */
 public class MoveState extends PlayerState {
     private final Tile target;

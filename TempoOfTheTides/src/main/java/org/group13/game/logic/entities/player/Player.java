@@ -27,6 +27,7 @@ public class Player extends Entity {
      *
      * @param position     the {@link Position} to place the player at
      * @param inputHandler a reference to the {@link InputHandler} to use to read player inputs
+     * @param level        the {@link Level} the player is in
      */
     public Player(Position position, Level level, InputHandler inputHandler) {
         // Idle is initial state, so use it by default
