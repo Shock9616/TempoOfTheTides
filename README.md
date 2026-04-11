@@ -20,6 +20,8 @@ mvn -f TempoOfTheTides clean package
 
 ## Running the Game
 
+After building the game, you can now run it!
+
 ### Windows and Linux
 
 On Windows and Linux you can run the game with the following:
@@ -46,3 +48,13 @@ You can build the game and run the full suite of tests with the following:
 cd CMPT276S26_Group13/
 mvn -f TempoOfTheTides test
 ```
+
+## Generating Documentation
+
+```sh
+cd CMPT276S26_Group13/
+mvn -f TempoOfTheTides javadoc:javadoc
+```
+
+After generating documentation, it can be found at
+`TempoOfTheTides/target/reports/apidocs/index.html`
