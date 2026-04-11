@@ -15,9 +15,9 @@ import java.util.ArrayList;
  * A mock version of a {@link Renderer} for testing render calculations
  */
 public class TestRenderer{
-    /// The width of the world in pixels
+    /// The width of the world in world units
     public float worldWidth;
-    /// The width of the world in pixels
+    /// The width of the world in world units
     public float worldHeight;
     /// The margin outside the playable area on the sides
     public float marginSide = 3f;
