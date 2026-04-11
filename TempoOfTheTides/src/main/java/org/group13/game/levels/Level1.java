@@ -24,6 +24,11 @@ public class Level1 extends Level {
         this.musicHandler.startLoop();
     }
 
+    /**
+     * Return the single instance for Level1 (singleton pattern)
+     *
+     * @return the single Level1 instance
+     */
     public static Level1 getInstance() {
         if (!(instance instanceof Level1)) {
             changeLevel(new Level1());

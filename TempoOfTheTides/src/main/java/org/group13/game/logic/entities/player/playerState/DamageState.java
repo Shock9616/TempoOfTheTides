@@ -11,14 +11,17 @@ import org.group13.game.logic.entities.player.Player;
  *
  * <p>Upon taking damage, the score is reduced and one of the following happens:
  * <ul>
- *     <li>If the score is still > 0, the player is transitioned back into the {@link IdleState} to attempt to move off
- *     of the tile</li>
- *     <li>If the score is <= 0, the player loses so they are transitioned to the {@link CaptureState} to handle game
- *     over logic</li>
+ *     <li>If the score is still greater than 0, the player is transitioned back into the {@link IdleState} to attempt
+ *     to move off of the tile</li>
+ *     <li>If the score is less than or equal to 0, the player loses so they are transitioned to the {@link CaptureState} to handle game over logic</li>
  * </ul>
- * </p>
  */
 public class DamageState extends PlayerState {
+    /**
+     * Create new DamageState
+     */
+    public DamageState() {}
+
     @Override
     public void enter(Player player) {
         Texture damageTexture = new Texture("textures/robber.png"); // TODO: Update texture for DamageState

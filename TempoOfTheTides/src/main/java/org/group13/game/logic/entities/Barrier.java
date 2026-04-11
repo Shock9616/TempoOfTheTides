@@ -6,6 +6,9 @@ import org.group13.game.levels.Level;
 import org.group13.game.logic.Position;
 import org.group13.game.logic.tiles.Tile;
 
+/**
+ * A barrier is a static entity that only serves to block players and enemies from accessing a tile
+ */
 public class Barrier extends Entity {
 
     /**

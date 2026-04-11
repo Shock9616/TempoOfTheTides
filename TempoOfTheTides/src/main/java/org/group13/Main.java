@@ -5,7 +5,21 @@ import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration;
 import org.group13.game.Game;
 
 
+/**
+ * The main class for the game
+ */
 public class Main {
+    /**
+     * Create a new Main class
+     */
+    public Main() {
+    }
+
+    /**
+     * The main entry point for the game
+     *
+     * @param args a list of command line arguments
+     */
     public static void main(String[] args) {
         createApplication();
     }

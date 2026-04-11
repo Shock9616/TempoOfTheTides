@@ -7,6 +7,10 @@ import org.group13.game.logic.Position;
 import org.group13.game.logic.entities.Enemy;
 import org.group13.game.logic.tiles.Tile;
 
+/**
+ * A regular reward is spawned at the beginning of the level and stays until it is collected. It is required for
+ * completing a {@link Level}.
+ */
 public class RegularReward extends Reward {
 
     /**

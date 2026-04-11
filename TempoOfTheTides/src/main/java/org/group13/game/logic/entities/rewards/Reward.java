@@ -9,7 +9,11 @@ import org.group13.game.logic.tiles.Tile;
 
 import java.util.ArrayList;
 
+/**
+ * Abstract base class for a reward
+ */
 public abstract class Reward extends Entity {
+    ///  The amount to be added to the score on collecting this reward
     protected int rewardAmount;
 
     /**
@@ -17,6 +21,7 @@ public abstract class Reward extends Entity {
      *
      * @param sprite   the {@link Sprite} to use when drawing this entity
      * @param position the {@link Position} the new entity should be placed
+     * @param level the {@link Level} the level that the reward is in
      * @param rewardAmount the amount of score this reward would give
      */
     public Reward(Sprite sprite, Position position, Level level, int rewardAmount) {
@@ -34,6 +39,8 @@ public abstract class Reward extends Entity {
 
     /**
      * Called when the reward is a key.
+     *
+     * @return the amount to be added to the score
      */
     public abstract int collect();
 

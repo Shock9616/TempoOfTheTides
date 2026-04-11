@@ -4,8 +4,12 @@ package org.group13.game.saveManager;
  * Contains the high score and the locked/unlocked status of levels.
  */
 public class Save {
+    /// The player's high score
     protected int highScore;
+    ///  Whether level 2 is locked
     protected boolean level2Locked;
+
+    ///  Whether level 3 is locked
     protected boolean level3Locked;
 
     /**

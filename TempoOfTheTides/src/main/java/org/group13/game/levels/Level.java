@@ -413,7 +413,7 @@ public abstract class Level {
     /**
      * Returns the tracing radius (in tiles).
      *
-     * <p>Enemies should start tracing when distance(player, enemy) <= this value.</p>
+     * <p>Enemies should start tracing when distance(player, enemy) is less than or equal to this value.</p>
      *
      * <p>Scaled by map size so different levels feel consistent.</p>
      *

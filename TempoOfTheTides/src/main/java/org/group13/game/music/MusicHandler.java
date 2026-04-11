@@ -55,6 +55,7 @@ public class MusicHandler {
      * @param instant the exact moment in time that an event happened
      * @return an integer representing how close that even was to the beat of the currently playing song, or null if the
      * song isn't currently playing
+     * @throws NotPlayingException if there is no song currently playing
      */
     public double offBeatBy(Instant instant) throws NotPlayingException {
         if (this.startedAt == null) {

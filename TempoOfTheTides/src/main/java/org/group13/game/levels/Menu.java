@@ -10,6 +10,9 @@ import org.group13.game.music.MusicHandler;
 
 import java.util.ArrayList;
 
+/**
+ * The main menu for the game
+ */
 public class Menu extends Level{
     private Texture tMenu;
     private Sprite spriteMenu;
@@ -45,6 +48,8 @@ public class Menu extends Level{
      * singleton design pattern
      *
      * <p>returns an instance of Menu</p>
+     *
+     * @return an instance of Menu
      * */
     public static Menu getInstance() {
         if (!(instance instanceof Menu)) {
@@ -101,14 +106,18 @@ public class Menu extends Level{
     }
 
     /**
-     * returns {@link this.spriteList}
+     * Get the Menu's list of {@link Sprite}s
+     *
+     * @return this.spriteList
      * */
     public ArrayList<Sprite> getSprites(){
         return spriteList;
     }
 
     /**
-     * returns {@link this.font}
+     * Get the {@linkplain BitmapFont Font} for the high score display
+     *
+     * @return this.font
      * */
     public BitmapFont getHighScoreFont(){
         return font;

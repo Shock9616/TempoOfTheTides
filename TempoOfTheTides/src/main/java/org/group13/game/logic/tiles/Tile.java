@@ -21,8 +21,11 @@ import java.util.ArrayList;
  * can also move onto any tile not containing a {@link Barrier}.</p>
  */
 public class Tile implements Drawable {
+    /// The {@link Sprite} for this tile
     protected Sprite sprite;
+    /// The {@link Position} for this tile
     protected Position position;
+    ///  The {@linkplain Entity Entities} currently on this tile
     protected ArrayList<Entity> entities;
 
     /**
@@ -69,6 +72,7 @@ public class Tile implements Drawable {
      * Check the requested {@link Entity} exist or not from the tile's {@code entities} list.
      *
      * @param entity the entity to remove from the list
+     * @return true if the tile contains the provided {@link Entity}, otherwise false
      */
     public boolean containEntity(Entity entity) {
         return this.entities.contains(entity);

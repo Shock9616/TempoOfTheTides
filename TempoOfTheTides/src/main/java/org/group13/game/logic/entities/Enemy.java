@@ -13,6 +13,9 @@ import java.util.ArrayList;
 import java.util.Deque;
 import java.util.Random;
 
+/**
+ * An enemy is a dynamic {@link Entity} that chases the {@link Player} through the level
+ */
 public class Enemy extends Entity {
     //this variable store the time start from last movement
     private float moveTime;
@@ -116,7 +119,9 @@ public class Enemy extends Entity {
      * This is an inner helper class to package the direction identification of getDistance function.
      */
     protected class intPair{
+        ///  The x difference of a certain direction
         protected int a;
+        ///  The y difference of a certain direction
         protected int b;
 
         /**
